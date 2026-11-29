@@ -26,7 +26,9 @@ import {
 } from './telegram.template';
 import { UserFromJwt } from '../auth/jwt.strategy';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { OperatorCreateOrderDto } from './dto/operator-create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
+import { roundCurrencyAmount } from '../common/currency.utils';
 import { SubmitEstimateDto } from './dto/submit-estimate.dto';
 import { RespondEstimateDto, EstimateAction } from './dto/respond-estimate.dto';
 
@@ -34,20 +36,15 @@ const CUSTOMER_EDITABLE_FIELDS = [
   'fromOfficeId',
   'toOfficeId',
   'receiverId',
-  'pieceCount',
-  'productPrice',
   'price',
   'currency',
   'marketName',
-  'productDescription',
   'comment',
-  'weight',
-  'length',
-  'width',
-  'height',
   'isNew',
   'invoice',
   'invoiceUrl',
+  'packages',
+  'products',
 ];
 
 const ALLOWED_MIME_TYPES = [
@@ -73,12 +70,32 @@ const ORDER_DETAIL_INCLUDE = {
   fromOffice: { include: { country: true } },
   toOffice: { include: { country: true } },
   receiver: true,
+  packages: {
+    orderBy: {
+      sortOrder: 'asc',
+    },
+  },
+  products: {
+    orderBy: {
+      sortOrder: 'asc',
+    },
+  },
+  payments: true,
   estimatedBy: {
     select: {
       id: true,
       firstName: true,
       lastName: true,
       email: true,
+    },
+  },
+  createdBy: {
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      role: true,
     },
   },
   user: {
@@ -118,48 +135,58 @@ export class OrdersService implements OnModuleInit {
   // ──────────────────────────────────────────────────────────
 
   /**
-   * Calculates volumetric weight, billable weight (with 5kg minimum), and total shipping price.
-   * - volumetricWeight = (length * width * height) / volumetricDivisor
-   * - chargeableWeight = max(physicalWeight, volumetricWeight)
-   * - billableWeight = max(chargeableWeight, 5)
-   * - totalPrice = round(billableWeight * tariffPerKg)
+   * Computes each package's winnerWeight = max(weight, (length * width * height) / divisor)
+   * using the system setting volumetric divisor, and sums winnerWeight across packages to get totalBillableWeight.
    */
-  private async calculateShippingPrice(
-    weight: number,
-    length: number,
-    width: number,
-    height: number,
-    tariffPerKg: number,
-  ): Promise<{
-    volumetricWeight: number;
-    chargeableWeight: number;
-    billableWeight: number;
-    totalPrice: number;
-  }> {
+  private async calculatePackagesWinnerWeight(
+    packages: Array<{
+      weight: number | Prisma.Decimal | string;
+      length: number | Prisma.Decimal | string;
+      width: number | Prisma.Decimal | string;
+      height: number | Prisma.Decimal | string;
+    }>,
+  ): Promise<number> {
     const setting = await this.prisma.systemSetting.findFirst();
     const divisor =
       setting && setting.volumetricDivisor > 0
         ? setting.volumetricDivisor
-        : 5000;
+        : 6000;
 
-    const numL = Number(length) || 0;
-    const numW = Number(width) || 0;
-    const numH = Number(height) || 0;
-    const numWeight = Number(weight) || 0;
+    let totalWinnerWeight = 0;
+    for (const pkg of packages) {
+      const w = Number(pkg.weight) || 0;
+      const l = Number(pkg.length) || 0;
+      const wi = Number(pkg.width) || 0;
+      const h = Number(pkg.height) || 0;
 
-    const vol = (numL * numW * numH) / divisor;
-    const volumetricWeight = Math.round(vol * 100) / 100;
-    const actualWeight = Math.round(numWeight * 1000) / 1000;
+      const volumetricWeight = (l * wi * h) / divisor;
+      const winnerWeight = Math.max(w, volumetricWeight);
+      totalWinnerWeight += winnerWeight;
+    }
 
-    const chargeableWeight =
-      Math.round(Math.max(actualWeight, volumetricWeight) * 100) / 100;
+    return Math.round(totalWinnerWeight * 100) / 100;
+  }
+
+  /**
+   * Calculates billable weight (with 5kg minimum) and total shipping price from totalBillableWeight.
+   * - chargeableWeight = totalBillableWeight
+   * - billableWeight = max(chargeableWeight, 5)
+   * - totalPrice = round(billableWeight * tariffPerKg)
+   */
+  private async calculateShippingPrice(
+    totalBillableWeight: number,
+    tariffPerKg: number,
+  ): Promise<{
+    chargeableWeight: number;
+    billableWeight: number;
+    totalPrice: number;
+  }> {
+    const chargeableWeight = Math.round(Number(totalBillableWeight) * 100) / 100;
     const billableWeight = Math.max(chargeableWeight, 5);
-
-    const rawTotal = billableWeight * tariffPerKg;
-    const totalPrice = Math.round(rawTotal);
+    const rawTotal = billableWeight * Number(tariffPerKg);
+    const totalPrice = roundCurrencyAmount(rawTotal, 'AMD');
 
     return {
-      volumetricWeight,
       chargeableWeight,
       billableWeight,
       totalPrice,
@@ -279,21 +306,14 @@ export class OrdersService implements OnModuleInit {
           ? dto.receiverId.trim()
           : null;
     }
-    if (dto.pieceCount !== undefined) data.pieceCount = dto.pieceCount;
-    if (dto.productPrice !== undefined) data.productPrice = dto.productPrice;
     if (dto.price !== undefined) data.price = dto.price;
     if (dto.currency !== undefined) data.currency = dto.currency;
-    if (dto.marketName !== undefined) data.marketName = dto.marketName.trim();
-    if (dto.productDescription !== undefined) {
-      data.productDescription = dto.productDescription.trim();
+    if (dto.marketName !== undefined) {
+      data.marketName = dto.marketName ? dto.marketName.trim() : null;
     }
     if (dto.comment !== undefined) {
       data.comment = dto.comment?.trim() || null;
     }
-    if (dto.weight !== undefined) data.weight = dto.weight;
-    if (dto.length !== undefined) data.length = dto.length;
-    if (dto.width !== undefined) data.width = dto.width;
-    if (dto.height !== undefined) data.height = dto.height;
     if (dto.isNew !== undefined) data.isNew = dto.isNew;
     if (invoiceUrl !== undefined) data.invoiceUrl = invoiceUrl;
 
@@ -440,12 +460,30 @@ export class OrdersService implements OnModuleInit {
   private async createOrderWithUniqueTrackingNumber(
     fromOfficeId: string,
     toOfficeId: string,
-    userId: string,
+    userId: string | null,
     dto: CreateOrderDto,
     invoiceUrl: string | null,
     status: OrderStatus = OrderStatus.UNDER_REVIEW,
     tariffRateAtBooking: Prisma.Decimal | null = null,
     price: number = 0,
+    options?: {
+      createdById?: string | null;
+      receiverId?: string | null;
+      guestFirstName?: string | null;
+      guestLastName?: string | null;
+      guestPhoneNumber?: string | null;
+      guestEmail?: string | null;
+      guestHyDocumentType?: string | null;
+      guestEnDocumentType?: string | null;
+      guestRuDocumentType?: string | null;
+      guestDocumentNumber?: string | null;
+      guestIsIndividual?: boolean;
+      guestCompanyName?: string | null;
+      guestTaxpayerId?: string | null;
+      guestReceiverFirstName?: string | null;
+      guestReceiverLastName?: string | null;
+      guestReceiverPhoneNumber?: string | null;
+    },
   ) {
     let attempts = 0;
 
@@ -459,29 +497,52 @@ export class OrdersService implements OnModuleInit {
             trackingNumber,
             fromOfficeId,
             toOfficeId,
-            receiverId: dto.receiverId || null,
+            receiverId: options?.receiverId !== undefined ? options.receiverId : (dto.receiverId || null),
             userId,
-            productPrice: dto.productPrice,
+            createdById: options?.createdById ?? null,
             currency: dto.currency,
+            rate: dto.rate,
             price,
             tariffRateAtBooking,
-            marketName: dto.marketName,
-            productDescription: dto.productDescription,
-            pieceCount: dto.pieceCount,
-            comment: dto.comment,
-            weight: dto.weight,
-            length: dto.length,
-            width: dto.width,
-            height: dto.height,
+            marketName: dto.marketName ? dto.marketName.trim() : null,
+            comment: dto.comment ? dto.comment.trim() : null,
             isNew: dto.isNew !== undefined ? dto.isNew : true,
             invoiceUrl,
             status,
+            guestFirstName: options?.guestFirstName ?? null,
+            guestLastName: options?.guestLastName ?? null,
+            guestPhoneNumber: options?.guestPhoneNumber ?? null,
+            guestEmail: options?.guestEmail ?? null,
+            guestHyDocumentType: options?.guestHyDocumentType ?? null,
+            guestEnDocumentType: options?.guestEnDocumentType ?? null,
+            guestRuDocumentType: options?.guestRuDocumentType ?? null,
+            guestDocumentNumber: options?.guestDocumentNumber ?? null,
+            guestIsIndividual: options?.guestIsIndividual !== undefined ? options.guestIsIndividual : true,
+            guestCompanyName: options?.guestCompanyName ?? null,
+            guestTaxpayerId: options?.guestTaxpayerId ?? null,
+            guestReceiverFirstName: options?.guestReceiverFirstName ?? null,
+            guestReceiverLastName: options?.guestReceiverLastName ?? null,
+            guestReceiverPhoneNumber: options?.guestReceiverPhoneNumber ?? null,
+            packages: {
+              create: dto.packages.map((pkg, index) => ({
+                sortOrder: pkg.sortOrder !== undefined ? pkg.sortOrder : index,
+                weight: pkg.weight,
+                length: pkg.length,
+                width: pkg.width,
+                height: pkg.height,
+              })),
+            },
+            products: {
+              create: dto.products.map((prod, index) => ({
+                sortOrder: prod.sortOrder !== undefined ? prod.sortOrder : index,
+                name: prod.name.trim(),
+                weight: prod.weight,
+                price: prod.price !== undefined && prod.price !== null ? prod.price : null,
+                tnVedCode: prod.tnVedCode?.trim() || null,
+              })),
+            },
           },
-          include: {
-            fromOffice: true,
-            toOffice: true,
-            receiver: true,
-          },
+          include: ORDER_DETAIL_INCLUDE,
         });
         return order;
       } catch (error: any) {
@@ -567,11 +628,9 @@ export class OrdersService implements OnModuleInit {
       initialStatus = OrderStatus.UNDER_REVIEW;
       tariffRateAtBooking = activeTariff.pricePerKg;
 
+      const totalBillableWeight = await this.calculatePackagesWinnerWeight(dto.packages);
       const { totalPrice } = await this.calculateShippingPrice(
-        Number(dto.weight),
-        Number(dto.length),
-        Number(dto.width),
-        Number(dto.height),
+        totalBillableWeight,
         Number(activeTariff.pricePerKg),
       );
       finalPrice = totalPrice;
@@ -612,6 +671,9 @@ export class OrdersService implements OnModuleInit {
       initialStatus,
       tariffRateAtBooking,
       finalPrice,
+      {
+        createdById: user.id,
+      },
     );
 
     // 6. Generate QR code in backend and upload to Cloudinary
@@ -621,12 +683,7 @@ export class OrdersService implements OnModuleInit {
       finalOrder = await this.prisma.order.update({
         where: { id: order.id },
         data: { qrCode: qrCodeUrl },
-        include: {
-          fromOffice: true,
-          toOffice: true,
-          receiver: true,
-          user: true,
-        },
+        include: ORDER_DETAIL_INCLUDE,
       });
     }
 
@@ -635,6 +692,231 @@ export class OrdersService implements OnModuleInit {
 
     // 8. Notify customer of order submission via Telegram and Email (dual-channel, non-blocking)
     await this.notifyCustomerOfStatusUpdate(finalOrder, finalOrder.status);
+
+    return finalOrder;
+  }
+
+  async createByOperator(
+    operator: UserFromJwt,
+    dto: OperatorCreateOrderDto,
+    invoiceFile?: Express.Multer.File,
+  ) {
+    const fromOfficeId = dto.fromOfficeId?.trim();
+    const toOfficeId = dto.toOfficeId?.trim();
+
+    // 1. Verify fromOffice and toOffice exist
+    const [fromOffice, toOffice] = await Promise.all([
+      this.prisma.office.findUnique({ where: { id: fromOfficeId } }),
+      this.prisma.office.findUnique({ where: { id: toOfficeId } }),
+    ]);
+
+    if (!fromOffice) {
+      throw new NotFoundException(
+        `From office with id "${dto.fromOfficeId}" not found`,
+      );
+    }
+
+    if (!toOffice) {
+      throw new NotFoundException(
+        `To office with id "${dto.toOfficeId}" not found`,
+      );
+    }
+
+    // 2. Registered client (dto.userId provided) vs. Guest client (!dto.userId)
+    let targetUserId: string | null = null;
+    let receiverId: string | null = null;
+
+    let guestFirstName: string | null = null;
+    let guestLastName: string | null = null;
+    let guestPhoneNumber: string | null = null;
+    let guestEmail: string | null = null;
+    let guestHyDocumentType: string | null = null;
+    let guestEnDocumentType: string | null = null;
+    let guestRuDocumentType: string | null = null;
+    let guestDocumentNumber: string | null = null;
+    let guestIsIndividual = true;
+    let guestCompanyName: string | null = null;
+    let guestTaxpayerId: string | null = null;
+
+    let guestReceiverFirstName: string | null = null;
+    let guestReceiverLastName: string | null = null;
+    let guestReceiverPhoneNumber: string | null = null;
+
+    if (dto.userId && dto.userId.trim() !== '') {
+      const trimmedUserId = dto.userId.trim();
+      const targetUser = await this.prisma.user.findUnique({
+        where: { id: trimmedUserId },
+      });
+      if (!targetUser) {
+        throw new NotFoundException(`User with id "${dto.userId}" not found`);
+      }
+      targetUserId = targetUser.id;
+
+      if (dto.receiverId && dto.receiverId.trim() !== '') {
+        const trimmedReceiverId = dto.receiverId.trim();
+        const receiver = await this.prisma.receiver.findUnique({
+          where: { id: trimmedReceiverId },
+        });
+        if (!receiver) {
+          throw new NotFoundException(
+            `Receiver with id "${dto.receiverId}" not found`,
+          );
+        }
+        if (receiver.userId !== targetUser.id) {
+          throw new ForbiddenException(
+            'Receiver does not belong to the selected user',
+          );
+        }
+        receiverId = receiver.id;
+      }
+
+      if (dto.guestReceiverFirstName?.trim()) {
+        guestReceiverFirstName = dto.guestReceiverFirstName.trim();
+      }
+      if (dto.guestReceiverLastName?.trim()) {
+        guestReceiverLastName = dto.guestReceiverLastName.trim();
+      }
+      if (dto.guestReceiverPhoneNumber?.trim()) {
+        guestReceiverPhoneNumber = dto.guestReceiverPhoneNumber.trim();
+      }
+    } else {
+      // Guest client flow
+      const isIndividual =
+        dto.guestIsIndividual !== false &&
+        (dto.guestIsIndividual as any) !== 'false';
+      const fName = dto.guestFirstName?.trim();
+      const pNumber = dto.guestPhoneNumber?.trim();
+      const cName = dto.guestCompanyName?.trim();
+
+      if (isIndividual && !fName) {
+        throw new BadRequestException('guestFirstName is required for guest orders');
+      }
+      if (!isIndividual && !cName) {
+        throw new BadRequestException('guestCompanyName is required for legal entity guest orders');
+      }
+      if (!pNumber) {
+        throw new BadRequestException('guestPhoneNumber is required for guest orders');
+      }
+      if (dto.receiverId && dto.receiverId.trim() !== '') {
+        throw new BadRequestException(
+          'receiverId cannot be specified for guest orders. Use guest receiver fields instead.',
+        );
+      }
+
+      targetUserId = null;
+      receiverId = null;
+
+      guestFirstName = isIndividual ? fName! : (fName || null);
+      guestPhoneNumber = pNumber;
+      guestLastName = isIndividual ? (dto.guestLastName?.trim() || null) : null;
+      guestEmail = dto.guestEmail?.trim() || null;
+      guestHyDocumentType = isIndividual ? (dto.guestHyDocumentType?.trim() || null) : null;
+      guestEnDocumentType = isIndividual ? (dto.guestEnDocumentType?.trim() || null) : null;
+      guestRuDocumentType = isIndividual ? (dto.guestRuDocumentType?.trim() || null) : null;
+      guestDocumentNumber = isIndividual ? (dto.guestDocumentNumber?.trim() || null) : null;
+      guestIsIndividual = isIndividual;
+      guestCompanyName = !isIndividual ? (cName || null) : null;
+      guestTaxpayerId = !isIndividual ? (dto.guestTaxpayerId?.trim() || null) : null;
+
+      guestReceiverFirstName = dto.guestReceiverFirstName?.trim() || null;
+      guestReceiverLastName = dto.guestReceiverLastName?.trim() || null;
+      guestReceiverPhoneNumber = dto.guestReceiverPhoneNumber?.trim() || null;
+    }
+
+    // 3. Tariff & pricing
+    const activeTariff = await this.prisma.tariff.findFirst({
+      where: { fromOfficeId, toOfficeId },
+    });
+
+    let initialStatus: OrderStatus;
+    let tariffRateAtBooking: Prisma.Decimal | null = null;
+    let finalPrice = 0;
+
+    if (activeTariff) {
+      initialStatus = OrderStatus.UNDER_REVIEW;
+      tariffRateAtBooking = activeTariff.pricePerKg;
+
+      const totalBillableWeight = await this.calculatePackagesWinnerWeight(dto.packages);
+      const { totalPrice } = await this.calculateShippingPrice(
+        totalBillableWeight,
+        Number(activeTariff.pricePerKg),
+      );
+      finalPrice = totalPrice;
+    } else {
+      initialStatus = OrderStatus.PENDING_ESTIMATE;
+      tariffRateAtBooking = null;
+      finalPrice = 0;
+    }
+
+    // 4. Upload invoice file if provided
+    let invoiceUrl: string | null = null;
+    if (invoiceFile) {
+      this.validateInvoiceFile(invoiceFile);
+      try {
+        const uploadResult = await this.uploadWithRetry(
+          invoiceFile,
+          'orders',
+          3,
+        );
+        invoiceUrl = uploadResult.secureUrl;
+      } catch (error: any) {
+        this.logger.error(
+          `Failed to upload invoice file for order: ${error?.message || error}`,
+        );
+        throw new InternalServerErrorException(
+          'Failed to upload invoice file to Cloudinary. Please try again.',
+        );
+      }
+    }
+
+    // 5. Create Order in database with unique trackingNumber and locked tariff snapshot
+    const order = await this.createOrderWithUniqueTrackingNumber(
+      fromOfficeId,
+      toOfficeId,
+      targetUserId,
+      dto,
+      invoiceUrl,
+      OrderStatus.ORIGIN_OFFICE,
+      tariffRateAtBooking,
+      finalPrice,
+      {
+        createdById: operator.id,
+        receiverId,
+        guestFirstName,
+        guestLastName,
+        guestPhoneNumber,
+        guestEmail,
+        guestHyDocumentType,
+        guestEnDocumentType,
+        guestRuDocumentType,
+        guestDocumentNumber,
+        guestIsIndividual,
+        guestCompanyName,
+        guestTaxpayerId,
+        guestReceiverFirstName,
+        guestReceiverLastName,
+        guestReceiverPhoneNumber,
+      },
+    );
+
+    // 6. Generate QR code in backend and upload to Cloudinary
+    let finalOrder = order;
+    const qrCodeUrl = await this.generateAndUploadQrCode(order.id);
+    if (qrCodeUrl) {
+      finalOrder = await this.prisma.order.update({
+        where: { id: order.id },
+        data: { qrCode: qrCodeUrl },
+        include: ORDER_DETAIL_INCLUDE,
+      });
+    }
+
+    // 7. Notify operators via Telegram only (non-blocking)
+    await this.notifyOperatorsViaTelegram(finalOrder);
+
+    // 8. Guard notifyCustomerOfStatusUpdate so it only runs when finalOrder.userId is present
+    if (finalOrder.userId) {
+      await this.notifyCustomerOfStatusUpdate(finalOrder, finalOrder.status);
+    }
 
     return finalOrder;
   }
@@ -651,6 +933,14 @@ export class OrdersService implements OnModuleInit {
 
     const order = await this.prisma.order.findUnique({
       where: { id: id.trim() },
+      include: {
+        packages: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        products: {
+          orderBy: { sortOrder: 'asc' },
+        },
+      },
     });
 
     if (!order) {
@@ -731,16 +1021,11 @@ export class OrdersService implements OnModuleInit {
 
         if (tariff) {
           // New route has a tariff: calculate price with new route tariff and lock tariffRateAtBooking
-          const effectiveW = dto.weight !== undefined ? Number(dto.weight) : Number(order.weight);
-          const effectiveL = dto.length !== undefined ? Number(dto.length) : Number(order.length);
-          const effectiveWi = dto.width !== undefined ? Number(dto.width) : Number(order.width);
-          const effectiveH = dto.height !== undefined ? Number(dto.height) : Number(order.height);
+          const packagesToCalculate = dto.packages ?? order.packages;
+          const totalBillableWeight = await this.calculatePackagesWinnerWeight(packagesToCalculate);
 
           const { totalPrice } = await this.calculateShippingPrice(
-            effectiveW,
-            effectiveL,
-            effectiveWi,
-            effectiveH,
+            totalBillableWeight,
             Number(tariff.pricePerKg),
           );
 
@@ -786,16 +1071,12 @@ export class OrdersService implements OnModuleInit {
     if (routeChangeResets) {
       Object.assign(data, routeChangeResets);
     } else {
-      // 6b. Route did not change: if weight, length, width, or height are modified,
+      // 6b. Route did not change: if packages are modified,
       // recalculate the price using the existing order's locked tariffRateAtBooking
       // (or fallback to estimatedPrice if tariffRateAtBooking is empty)
-      const dimensionsModified =
-        dto.weight !== undefined ||
-        dto.length !== undefined ||
-        dto.width !== undefined ||
-        dto.height !== undefined;
+      const packagesModified = dto.packages !== undefined;
 
-      if (dimensionsModified) {
+      if (packagesModified) {
         let lockedRate: number | null = null;
 
         if (order.tariffRateAtBooking !== null && order.tariffRateAtBooking !== undefined) {
@@ -804,17 +1085,11 @@ export class OrdersService implements OnModuleInit {
           lockedRate = Number(order.estimatedPrice);
         }
 
-        if (lockedRate !== null && !isNaN(lockedRate) && lockedRate > 0) {
-          const effectiveWeight = dto.weight !== undefined ? Number(dto.weight) : Number(order.weight);
-          const effectiveLength = dto.length !== undefined ? Number(dto.length) : Number(order.length);
-          const effectiveWidth = dto.width !== undefined ? Number(dto.width) : Number(order.width);
-          const effectiveHeight = dto.height !== undefined ? Number(dto.height) : Number(order.height);
+        const totalBillableWeight = await this.calculatePackagesWinnerWeight(dto.packages!);
 
+        if (lockedRate !== null && !isNaN(lockedRate) && lockedRate > 0) {
           const { totalPrice } = await this.calculateShippingPrice(
-            effectiveWeight,
-            effectiveLength,
-            effectiveWidth,
-            effectiveHeight,
+            totalBillableWeight,
             lockedRate,
           );
 
@@ -826,16 +1101,8 @@ export class OrdersService implements OnModuleInit {
           });
 
           if (activeTariff) {
-            const effectiveWeight = dto.weight !== undefined ? Number(dto.weight) : Number(order.weight);
-            const effectiveLength = dto.length !== undefined ? Number(dto.length) : Number(order.length);
-            const effectiveWidth = dto.width !== undefined ? Number(dto.width) : Number(order.width);
-            const effectiveHeight = dto.height !== undefined ? Number(dto.height) : Number(order.height);
-
             const { totalPrice } = await this.calculateShippingPrice(
-              effectiveWeight,
-              effectiveLength,
-              effectiveWidth,
-              effectiveHeight,
+              totalBillableWeight,
               Number(activeTariff.pricePerKg),
             );
 
@@ -857,10 +1124,48 @@ export class OrdersService implements OnModuleInit {
       }
     }
 
-    const updatedOrder = await this.prisma.order.update({
-      where: { id: id.trim() },
-      data,
-      include: ORDER_DETAIL_INCLUDE,
+    const updatedOrder = await this.prisma.$transaction(async (tx) => {
+      if (dto.packages !== undefined) {
+        await tx.orderPackage.deleteMany({
+          where: { orderId: id.trim() },
+        });
+        if (dto.packages.length > 0) {
+          await tx.orderPackage.createMany({
+            data: dto.packages.map((pkg, index) => ({
+              orderId: id.trim(),
+              sortOrder: pkg.sortOrder !== undefined ? pkg.sortOrder : index,
+              weight: pkg.weight,
+              length: pkg.length,
+              width: pkg.width,
+              height: pkg.height,
+            })),
+          });
+        }
+      }
+
+      if (dto.products !== undefined) {
+        await tx.orderProduct.deleteMany({
+          where: { orderId: id.trim() },
+        });
+        if (dto.products.length > 0) {
+          await tx.orderProduct.createMany({
+            data: dto.products.map((prod, index) => ({
+              orderId: id.trim(),
+              sortOrder: prod.sortOrder !== undefined ? prod.sortOrder : index,
+              name: prod.name.trim(),
+              weight: prod.weight,
+              price: prod.price !== undefined && prod.price !== null ? prod.price : null,
+              tnVedCode: prod.tnVedCode?.trim() || null,
+            })),
+          });
+        }
+      }
+
+      return tx.order.update({
+        where: { id: id.trim() },
+        data,
+        include: ORDER_DETAIL_INCLUDE,
+      });
     });
 
     if (data.status && data.status !== order.status) {
@@ -1168,12 +1473,28 @@ export class OrdersService implements OnModuleInit {
           },
         },
         receiver: true,
+        packages: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        products: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        payments: true,
         estimatedBy: {
           select: {
             id: true,
             firstName: true,
             lastName: true,
             email: true,
+          },
+        },
+        createdBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            role: true,
           },
         },
         user: {
@@ -1226,12 +1547,28 @@ export class OrdersService implements OnModuleInit {
           },
         },
         receiver: true,
+        packages: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        products: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        payments: true,
         estimatedBy: {
           select: {
             id: true,
             firstName: true,
             lastName: true,
             email: true,
+          },
+        },
+        createdBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            role: true,
           },
         },
         user: {
@@ -1259,17 +1596,19 @@ export class OrdersService implements OnModuleInit {
         id: true,
         trackingNumber: true,
         status: true,
-        productPrice: true,
         currency: true,
+        rate: true,
         marketName: true,
-        productDescription: true,
         tariffRateAtBooking: true,
         price: true,
         isNew: true,
-        weight: true,
-        length: true,
-        width: true,
-        height: true,
+        packages: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        products: {
+          orderBy: { sortOrder: 'asc' },
+        },
+        payments: true,
         invoiceUrl: true,
         qrCode: true,
         comment: true,
@@ -1301,11 +1640,34 @@ export class OrdersService implements OnModuleInit {
             firstName: true,
             lastName: true,
             phoneNumber: true,
-            address: true,
           },
         },
       },
     });
+  }
+
+  async getOriginOfficeSummary(officeId: string) {
+    const packageStats = await this.prisma.orderPackage.aggregate({
+      where: {
+        order: {
+          fromOfficeId: officeId,
+          status: OrderStatus.ORIGIN_OFFICE,
+        },
+      },
+      _count: {
+        _all: true,
+      },
+      _sum: {
+        weight: true,
+      },
+    });
+
+    return {
+      officeId,
+      status: OrderStatus.ORIGIN_OFFICE,
+      totalPackagesQuantity: packageStats._count._all,
+      totalActualWeight: Number(packageStats._sum.weight ?? 0),
+    };
   }
 
   private async notifyOperatorsViaTelegram(order: {

@@ -33,7 +33,10 @@ describe('OrdersService', () => {
       findUniqueOrThrow: jest.Mock;
       findMany: jest.Mock;
     };
-    user: { findMany: jest.Mock };
+    user: { findMany: jest.Mock; findUnique: jest.Mock };
+    systemSetting?: { findFirst: jest.Mock };
+    orderPackage?: { deleteMany: jest.Mock; createMany: jest.Mock };
+    orderProduct?: { deleteMany: jest.Mock; createMany: jest.Mock };
     $queryRaw: jest.Mock;
     $executeRaw: jest.Mock;
     $transaction: jest.Mock;
@@ -62,16 +65,24 @@ describe('OrdersService', () => {
     fromOfficeId: 'office-1',
     toOfficeId: 'office-2',
     receiverId: 'receiver-1',
-    pieceCount: 1,
-    productPrice: 100,
     price: 15,
     currency: Currency.USD,
     marketName: 'Amazon',
-    productDescription: 'Headphones',
-    weight: 1.5,
-    length: 20,
-    width: 15,
-    height: 10,
+    packages: [
+      {
+        weight: 1.5,
+        length: 20,
+        width: 15,
+        height: 10,
+      },
+    ],
+    products: [
+      {
+        name: 'Headphones',
+        weight: 1.5,
+        price: 100,
+      },
+    ],
   };
 
   beforeEach(async () => {
@@ -106,6 +117,17 @@ describe('OrdersService', () => {
       user: {
         findMany: jest.fn().mockResolvedValue([]),
         findUnique: jest.fn().mockResolvedValue(null),
+      },
+      systemSetting: {
+        findFirst: jest.fn().mockResolvedValue({ volumetricDivisor: 5000 }),
+      },
+      orderPackage: {
+        deleteMany: jest.fn().mockResolvedValue({ count: 0 }),
+        createMany: jest.fn().mockResolvedValue({ count: 1 }),
+      },
+      orderProduct: {
+        deleteMany: jest.fn().mockResolvedValue({ count: 0 }),
+        createMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
       $queryRaw: jest.fn(),
       $executeRaw: jest.fn(),
@@ -785,13 +807,14 @@ describe('OrdersService', () => {
   });
 
   describe('findMyOrders', () => {
-    it('should include trackingNumber and estimatedPrice in select projection', async () => {
+    it('should include trackingNumber, estimatedPrice, and payments in select projection', async () => {
       prisma.order.findMany.mockResolvedValue([
         {
           id: 'order-1',
           trackingNumber: 'AMT-123XYZ',
           status: OrderStatus.PENDING_ESTIMATE,
           estimatedPrice: new Prisma.Decimal(5000),
+          payments: [],
         },
       ]);
 
@@ -805,6 +828,7 @@ describe('OrdersService', () => {
             trackingNumber: true,
             status: true,
             estimatedPrice: true,
+            payments: true,
           }),
         }),
       );

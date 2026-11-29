@@ -449,8 +449,8 @@ export function getCustomerStatusUpdateEmailTemplate(
     case OrderStatus.REJECTED:
       subject = `AmTrans: Update Regarding Order ${tracking}`;
       break;
-    case OrderStatus.FOREIGN_WAREHOUSE:
-      subject = `AmTrans: Order ${tracking} Arrived at Foreign Warehouse`;
+    case OrderStatus.ORIGIN_OFFICE:
+      subject = `AmTrans: Order ${tracking} Arrived at Origin Office`;
       break;
     case OrderStatus.IN_TRANSIT:
       subject = `AmTrans: Order ${tracking} is in Transit`;
@@ -463,6 +463,15 @@ export function getCustomerStatusUpdateEmailTemplate(
       break;
     case OrderStatus.DELIVERED:
       subject = `AmTrans: Order ${tracking} Successfully Delivered`;
+      break;
+    case OrderStatus.AIRPORT:
+      subject = `AmTrans: Order ${tracking} Is at the Airport`;
+      break;
+    case OrderStatus.YEREVAN_OFFICE:
+      subject = `AmTrans: Order ${tracking} Is at Yerevan Office`;
+      break;
+    case OrderStatus.MOSCOW_OFFICE:
+      subject = `AmTrans: Order ${tracking} Is at Moscow Office`;
       break;
   }
 

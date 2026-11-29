@@ -2,9 +2,11 @@ import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, Request, UseG
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { ResendVerificationDto } from './dto/resend-verification.dto';
 import { VerifyQueryDto } from './dto/verify-query.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
+import { ResendVerificationRateLimitGuard } from './resend-verification-rate-limit.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -20,6 +22,13 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto) {
     return this.authService.login(loginDto);
+  }
+
+  @Post('resend-verification')
+  @UseGuards(ResendVerificationRateLimitGuard)
+  @HttpCode(HttpStatus.OK)
+  async resendVerification(@Body() resendDto: ResendVerificationDto) {
+    return this.authService.resendVerification(resendDto);
   }
 
   @Get('verify')

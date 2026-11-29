@@ -58,6 +58,21 @@ export type Tariff = $Result.DefaultSelection<Prisma.$TariffPayload>
  * 
  */
 export type Order = $Result.DefaultSelection<Prisma.$OrderPayload>
+/**
+ * Model OrderPackage
+ * 
+ */
+export type OrderPackage = $Result.DefaultSelection<Prisma.$OrderPackagePayload>
+/**
+ * Model OrderProduct
+ * 
+ */
+export type OrderProduct = $Result.DefaultSelection<Prisma.$OrderProductPayload>
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
 
 /**
  * Enums
@@ -87,7 +102,10 @@ export const OrderStatus: {
   REGISTERED: 'REGISTERED',
   CANCELLED: 'CANCELLED',
   REJECTED: 'REJECTED',
-  FOREIGN_WAREHOUSE: 'FOREIGN_WAREHOUSE',
+  ORIGIN_OFFICE: 'ORIGIN_OFFICE',
+  MOSCOW_OFFICE: 'MOSCOW_OFFICE',
+  YEREVAN_OFFICE: 'YEREVAN_OFFICE',
+  AIRPORT: 'AIRPORT',
   IN_TRANSIT: 'IN_TRANSIT',
   ARRIVED: 'ARRIVED',
   READY: 'READY',
@@ -106,6 +124,14 @@ export const Currency: {
 };
 
 export type Currency = (typeof Currency)[keyof typeof Currency]
+
+
+export const PaymentCurrency: {
+  AMD: 'AMD',
+  RUB: 'RUB'
+};
+
+export type PaymentCurrency = (typeof PaymentCurrency)[keyof typeof PaymentCurrency]
 
 
 export const SenderType: {
@@ -141,6 +167,10 @@ export const OrderStatus: typeof $Enums.OrderStatus
 export type Currency = $Enums.Currency
 
 export const Currency: typeof $Enums.Currency
+
+export type PaymentCurrency = $Enums.PaymentCurrency
+
+export const PaymentCurrency: typeof $Enums.PaymentCurrency
 
 export type SenderType = $Enums.SenderType
 
@@ -360,6 +390,36 @@ export class PrismaClient<
     * ```
     */
   get order(): Prisma.OrderDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.orderPackage`: Exposes CRUD operations for the **OrderPackage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrderPackages
+    * const orderPackages = await prisma.orderPackage.findMany()
+    * ```
+    */
+  get orderPackage(): Prisma.OrderPackageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.orderProduct`: Exposes CRUD operations for the **OrderProduct** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrderProducts
+    * const orderProducts = await prisma.orderProduct.findMany()
+    * ```
+    */
+  get orderProduct(): Prisma.OrderProductDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.payment`: Exposes CRUD operations for the **Payment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Payments
+    * const payments = await prisma.payment.findMany()
+    * ```
+    */
+  get payment(): Prisma.PaymentDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -815,7 +875,10 @@ export namespace Prisma {
     Country: 'Country',
     Office: 'Office',
     Tariff: 'Tariff',
-    Order: 'Order'
+    Order: 'Order',
+    OrderPackage: 'OrderPackage',
+    OrderProduct: 'OrderProduct',
+    Payment: 'Payment'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -831,7 +894,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "systemSetting" | "user" | "supportChat" | "supportMessage" | "receiver" | "country" | "office" | "tariff" | "order"
+      modelProps: "systemSetting" | "user" | "supportChat" | "supportMessage" | "receiver" | "country" | "office" | "tariff" | "order" | "orderPackage" | "orderProduct" | "payment"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1501,6 +1564,228 @@ export namespace Prisma {
           }
         }
       }
+      OrderPackage: {
+        payload: Prisma.$OrderPackagePayload<ExtArgs>
+        fields: Prisma.OrderPackageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrderPackageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrderPackageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>
+          }
+          findFirst: {
+            args: Prisma.OrderPackageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrderPackageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>
+          }
+          findMany: {
+            args: Prisma.OrderPackageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>[]
+          }
+          create: {
+            args: Prisma.OrderPackageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>
+          }
+          createMany: {
+            args: Prisma.OrderPackageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OrderPackageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>[]
+          }
+          delete: {
+            args: Prisma.OrderPackageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>
+          }
+          update: {
+            args: Prisma.OrderPackageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>
+          }
+          deleteMany: {
+            args: Prisma.OrderPackageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrderPackageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OrderPackageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>[]
+          }
+          upsert: {
+            args: Prisma.OrderPackageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderPackagePayload>
+          }
+          aggregate: {
+            args: Prisma.OrderPackageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrderPackage>
+          }
+          groupBy: {
+            args: Prisma.OrderPackageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrderPackageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrderPackageCountArgs<ExtArgs>
+            result: $Utils.Optional<OrderPackageCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrderProduct: {
+        payload: Prisma.$OrderProductPayload<ExtArgs>
+        fields: Prisma.OrderProductFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrderProductFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrderProductFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>
+          }
+          findFirst: {
+            args: Prisma.OrderProductFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrderProductFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>
+          }
+          findMany: {
+            args: Prisma.OrderProductFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>[]
+          }
+          create: {
+            args: Prisma.OrderProductCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>
+          }
+          createMany: {
+            args: Prisma.OrderProductCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OrderProductCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>[]
+          }
+          delete: {
+            args: Prisma.OrderProductDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>
+          }
+          update: {
+            args: Prisma.OrderProductUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrderProductDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrderProductUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OrderProductUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>[]
+          }
+          upsert: {
+            args: Prisma.OrderProductUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrderProductPayload>
+          }
+          aggregate: {
+            args: Prisma.OrderProductAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrderProduct>
+          }
+          groupBy: {
+            args: Prisma.OrderProductGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrderProductGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrderProductCountArgs<ExtArgs>
+            result: $Utils.Optional<OrderProductCountAggregateOutputType> | number
+          }
+        }
+      }
+      Payment: {
+        payload: Prisma.$PaymentPayload<ExtArgs>
+        fields: Prisma.PaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.PaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          update: {
+            args: Prisma.PaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PaymentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          upsert: {
+            args: Prisma.PaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePayment>
+          }
+          groupBy: {
+            args: Prisma.PaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<PaymentCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1633,6 +1918,9 @@ export namespace Prisma {
     office?: OfficeOmit
     tariff?: TariffOmit
     order?: OrderOmit
+    orderPackage?: OrderPackageOmit
+    orderProduct?: OrderProductOmit
+    payment?: PaymentOmit
   }
 
   /* Types for Logging */
@@ -1715,13 +2003,17 @@ export namespace Prisma {
   export type UserCountOutputType = {
     receivers: number
     orders: number
+    createdOrders: number
     estimatedOrders: number
+    paymentsCreated: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     receivers?: boolean | UserCountOutputTypeCountReceiversArgs
     orders?: boolean | UserCountOutputTypeCountOrdersArgs
+    createdOrders?: boolean | UserCountOutputTypeCountCreatedOrdersArgs
     estimatedOrders?: boolean | UserCountOutputTypeCountEstimatedOrdersArgs
+    paymentsCreated?: boolean | UserCountOutputTypeCountPaymentsCreatedArgs
   }
 
   // Custom InputTypes
@@ -1752,8 +2044,22 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountCreatedOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountEstimatedOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPaymentsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
   }
 
 
@@ -1914,6 +2220,55 @@ export namespace Prisma {
    */
   export type OfficeCountOutputTypeCountIncomingTariffsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TariffWhereInput
+  }
+
+
+  /**
+   * Count Type OrderCountOutputType
+   */
+
+  export type OrderCountOutputType = {
+    packages: number
+    products: number
+    payments: number
+  }
+
+  export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    packages?: boolean | OrderCountOutputTypeCountPackagesArgs
+    products?: boolean | OrderCountOutputTypeCountProductsArgs
+    payments?: boolean | OrderCountOutputTypeCountPaymentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderCountOutputType
+     */
+    select?: OrderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountPackagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderPackageWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderProductWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
   }
 
 
@@ -2946,6 +3301,8 @@ export namespace Prisma {
     code: string | null
     role: $Enums.Role | null
     status: $Enums.UserStatus | null
+    verificationToken: string | null
+    verificationTokenExpires: Date | null
     officeId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2971,6 +3328,8 @@ export namespace Prisma {
     code: string | null
     role: $Enums.Role | null
     status: $Enums.UserStatus | null
+    verificationToken: string | null
+    verificationTokenExpires: Date | null
     officeId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2996,6 +3355,8 @@ export namespace Prisma {
     code: number
     role: number
     status: number
+    verificationToken: number
+    verificationTokenExpires: number
     officeId: number
     createdAt: number
     updatedAt: number
@@ -3023,6 +3384,8 @@ export namespace Prisma {
     code?: true
     role?: true
     status?: true
+    verificationToken?: true
+    verificationTokenExpires?: true
     officeId?: true
     createdAt?: true
     updatedAt?: true
@@ -3048,6 +3411,8 @@ export namespace Prisma {
     code?: true
     role?: true
     status?: true
+    verificationToken?: true
+    verificationTokenExpires?: true
     officeId?: true
     createdAt?: true
     updatedAt?: true
@@ -3073,6 +3438,8 @@ export namespace Prisma {
     code?: true
     role?: true
     status?: true
+    verificationToken?: true
+    verificationTokenExpires?: true
     officeId?: true
     createdAt?: true
     updatedAt?: true
@@ -3171,6 +3538,8 @@ export namespace Prisma {
     code: string | null
     role: $Enums.Role
     status: $Enums.UserStatus
+    verificationToken: string | null
+    verificationTokenExpires: Date | null
     officeId: string | null
     createdAt: Date
     updatedAt: Date
@@ -3213,14 +3582,18 @@ export namespace Prisma {
     code?: boolean
     role?: boolean
     status?: boolean
+    verificationToken?: boolean
+    verificationTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     receivers?: boolean | User$receiversArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
+    createdOrders?: boolean | User$createdOrdersArgs<ExtArgs>
     estimatedOrders?: boolean | User$estimatedOrdersArgs<ExtArgs>
     supportChat?: boolean | User$supportChatArgs<ExtArgs>
     office?: boolean | User$officeArgs<ExtArgs>
+    paymentsCreated?: boolean | User$paymentsCreatedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3244,6 +3617,8 @@ export namespace Prisma {
     code?: boolean
     role?: boolean
     status?: boolean
+    verificationToken?: boolean
+    verificationTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3270,6 +3645,8 @@ export namespace Prisma {
     code?: boolean
     role?: boolean
     status?: boolean
+    verificationToken?: boolean
+    verificationTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3296,18 +3673,22 @@ export namespace Prisma {
     code?: boolean
     role?: boolean
     status?: boolean
+    verificationToken?: boolean
+    verificationTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "firstName" | "lastName" | "isIndividual" | "isSupporter" | "hyDocumentType" | "enDocumentType" | "ruDocumentType" | "documentNumber" | "companyName" | "taxpayerId" | "address" | "phoneNumber" | "telegramChatId" | "code" | "role" | "status" | "officeId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "firstName" | "lastName" | "isIndividual" | "isSupporter" | "hyDocumentType" | "enDocumentType" | "ruDocumentType" | "documentNumber" | "companyName" | "taxpayerId" | "address" | "phoneNumber" | "telegramChatId" | "code" | "role" | "status" | "verificationToken" | "verificationTokenExpires" | "officeId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     receivers?: boolean | User$receiversArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
+    createdOrders?: boolean | User$createdOrdersArgs<ExtArgs>
     estimatedOrders?: boolean | User$estimatedOrdersArgs<ExtArgs>
     supportChat?: boolean | User$supportChatArgs<ExtArgs>
     office?: boolean | User$officeArgs<ExtArgs>
+    paymentsCreated?: boolean | User$paymentsCreatedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3322,9 +3703,11 @@ export namespace Prisma {
     objects: {
       receivers: Prisma.$ReceiverPayload<ExtArgs>[]
       orders: Prisma.$OrderPayload<ExtArgs>[]
+      createdOrders: Prisma.$OrderPayload<ExtArgs>[]
       estimatedOrders: Prisma.$OrderPayload<ExtArgs>[]
       supportChat: Prisma.$SupportChatPayload<ExtArgs> | null
       office: Prisma.$OfficePayload<ExtArgs> | null
+      paymentsCreated: Prisma.$PaymentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3346,6 +3729,8 @@ export namespace Prisma {
       code: string | null
       role: $Enums.Role
       status: $Enums.UserStatus
+      verificationToken: string | null
+      verificationTokenExpires: Date | null
       officeId: string | null
       createdAt: Date
       updatedAt: Date
@@ -3745,9 +4130,11 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     receivers<T extends User$receiversArgs<ExtArgs> = {}>(args?: Subset<T, User$receiversArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReceiverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orders<T extends User$ordersArgs<ExtArgs> = {}>(args?: Subset<T, User$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    createdOrders<T extends User$createdOrdersArgs<ExtArgs> = {}>(args?: Subset<T, User$createdOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     estimatedOrders<T extends User$estimatedOrdersArgs<ExtArgs> = {}>(args?: Subset<T, User$estimatedOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     supportChat<T extends User$supportChatArgs<ExtArgs> = {}>(args?: Subset<T, User$supportChatArgs<ExtArgs>>): Prisma__SupportChatClient<$Result.GetResult<Prisma.$SupportChatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     office<T extends User$officeArgs<ExtArgs> = {}>(args?: Subset<T, User$officeArgs<ExtArgs>>): Prisma__OfficeClient<$Result.GetResult<Prisma.$OfficePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    paymentsCreated<T extends User$paymentsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$paymentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3796,6 +4183,8 @@ export namespace Prisma {
     readonly code: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'Role'>
     readonly status: FieldRef<"User", 'UserStatus'>
+    readonly verificationToken: FieldRef<"User", 'String'>
+    readonly verificationTokenExpires: FieldRef<"User", 'DateTime'>
     readonly officeId: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -4248,6 +4637,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.createdOrders
+   */
+  export type User$createdOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Order
+     */
+    select?: OrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Order
+     */
+    omit?: OrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderInclude<ExtArgs> | null
+    where?: OrderWhereInput
+    orderBy?: OrderOrderByWithRelationInput | OrderOrderByWithRelationInput[]
+    cursor?: OrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
    * User.estimatedOrders
    */
   export type User$estimatedOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4307,6 +4720,30 @@ export namespace Prisma {
      */
     include?: OfficeInclude<ExtArgs> | null
     where?: OfficeWhereInput
+  }
+
+  /**
+   * User.paymentsCreated
+   */
+  export type User$paymentsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
   }
 
   /**
@@ -6526,11 +6963,6 @@ export namespace Prisma {
     code: string | null
     firstName: string | null
     lastName: string | null
-    hyDocumentType: string | null
-    enDocumentType: string | null
-    ruDocumentType: string | null
-    documentNumber: string | null
-    address: string | null
     phoneNumber: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -6542,11 +6974,6 @@ export namespace Prisma {
     code: string | null
     firstName: string | null
     lastName: string | null
-    hyDocumentType: string | null
-    enDocumentType: string | null
-    ruDocumentType: string | null
-    documentNumber: string | null
-    address: string | null
     phoneNumber: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -6558,11 +6985,6 @@ export namespace Prisma {
     code: number
     firstName: number
     lastName: number
-    hyDocumentType: number
-    enDocumentType: number
-    ruDocumentType: number
-    documentNumber: number
-    address: number
     phoneNumber: number
     createdAt: number
     updatedAt: number
@@ -6576,11 +6998,6 @@ export namespace Prisma {
     code?: true
     firstName?: true
     lastName?: true
-    hyDocumentType?: true
-    enDocumentType?: true
-    ruDocumentType?: true
-    documentNumber?: true
-    address?: true
     phoneNumber?: true
     createdAt?: true
     updatedAt?: true
@@ -6592,11 +7009,6 @@ export namespace Prisma {
     code?: true
     firstName?: true
     lastName?: true
-    hyDocumentType?: true
-    enDocumentType?: true
-    ruDocumentType?: true
-    documentNumber?: true
-    address?: true
     phoneNumber?: true
     createdAt?: true
     updatedAt?: true
@@ -6608,11 +7020,6 @@ export namespace Prisma {
     code?: true
     firstName?: true
     lastName?: true
-    hyDocumentType?: true
-    enDocumentType?: true
-    ruDocumentType?: true
-    documentNumber?: true
-    address?: true
     phoneNumber?: true
     createdAt?: true
     updatedAt?: true
@@ -6697,11 +7104,6 @@ export namespace Prisma {
     code: string | null
     firstName: string | null
     lastName: string | null
-    hyDocumentType: string | null
-    enDocumentType: string | null
-    ruDocumentType: string | null
-    documentNumber: string | null
-    address: string | null
     phoneNumber: string | null
     createdAt: Date
     updatedAt: Date
@@ -6730,11 +7132,6 @@ export namespace Prisma {
     code?: boolean
     firstName?: boolean
     lastName?: boolean
-    hyDocumentType?: boolean
-    enDocumentType?: boolean
-    ruDocumentType?: boolean
-    documentNumber?: boolean
-    address?: boolean
     phoneNumber?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6749,11 +7146,6 @@ export namespace Prisma {
     code?: boolean
     firstName?: boolean
     lastName?: boolean
-    hyDocumentType?: boolean
-    enDocumentType?: boolean
-    ruDocumentType?: boolean
-    documentNumber?: boolean
-    address?: boolean
     phoneNumber?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6766,11 +7158,6 @@ export namespace Prisma {
     code?: boolean
     firstName?: boolean
     lastName?: boolean
-    hyDocumentType?: boolean
-    enDocumentType?: boolean
-    ruDocumentType?: boolean
-    documentNumber?: boolean
-    address?: boolean
     phoneNumber?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6783,17 +7170,12 @@ export namespace Prisma {
     code?: boolean
     firstName?: boolean
     lastName?: boolean
-    hyDocumentType?: boolean
-    enDocumentType?: boolean
-    ruDocumentType?: boolean
-    documentNumber?: boolean
-    address?: boolean
     phoneNumber?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ReceiverOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "code" | "firstName" | "lastName" | "hyDocumentType" | "enDocumentType" | "ruDocumentType" | "documentNumber" | "address" | "phoneNumber" | "createdAt" | "updatedAt", ExtArgs["result"]["receiver"]>
+  export type ReceiverOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "code" | "firstName" | "lastName" | "phoneNumber" | "createdAt" | "updatedAt", ExtArgs["result"]["receiver"]>
   export type ReceiverInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     orders?: boolean | Receiver$ordersArgs<ExtArgs>
@@ -6818,11 +7200,6 @@ export namespace Prisma {
       code: string | null
       firstName: string | null
       lastName: string | null
-      hyDocumentType: string | null
-      enDocumentType: string | null
-      ruDocumentType: string | null
-      documentNumber: string | null
-      address: string | null
       phoneNumber: string | null
       createdAt: Date
       updatedAt: Date
@@ -7256,11 +7633,6 @@ export namespace Prisma {
     readonly code: FieldRef<"Receiver", 'String'>
     readonly firstName: FieldRef<"Receiver", 'String'>
     readonly lastName: FieldRef<"Receiver", 'String'>
-    readonly hyDocumentType: FieldRef<"Receiver", 'String'>
-    readonly enDocumentType: FieldRef<"Receiver", 'String'>
-    readonly ruDocumentType: FieldRef<"Receiver", 'String'>
-    readonly documentNumber: FieldRef<"Receiver", 'String'>
-    readonly address: FieldRef<"Receiver", 'String'>
     readonly phoneNumber: FieldRef<"Receiver", 'String'>
     readonly createdAt: FieldRef<"Receiver", 'DateTime'>
     readonly updatedAt: FieldRef<"Receiver", 'DateTime'>
@@ -11196,26 +11568,16 @@ export namespace Prisma {
   }
 
   export type OrderAvgAggregateOutputType = {
-    productPrice: Decimal | null
     price: Decimal | null
-    pieceCount: number | null
-    weight: Decimal | null
-    length: Decimal | null
-    width: Decimal | null
-    height: Decimal | null
     tariffRateAtBooking: Decimal | null
+    rate: Decimal | null
     estimatedPrice: Decimal | null
   }
 
   export type OrderSumAggregateOutputType = {
-    productPrice: Decimal | null
     price: Decimal | null
-    pieceCount: number | null
-    weight: Decimal | null
-    length: Decimal | null
-    width: Decimal | null
-    height: Decimal | null
     tariffRateAtBooking: Decimal | null
+    rate: Decimal | null
     estimatedPrice: Decimal | null
   }
 
@@ -11225,21 +11587,29 @@ export namespace Prisma {
     toOfficeId: string | null
     userId: string | null
     receiverId: string | null
-    productPrice: Decimal | null
+    createdById: string | null
+    guestFirstName: string | null
+    guestLastName: string | null
+    guestPhoneNumber: string | null
+    guestEmail: string | null
+    guestHyDocumentType: string | null
+    guestEnDocumentType: string | null
+    guestRuDocumentType: string | null
+    guestDocumentNumber: string | null
+    guestIsIndividual: boolean | null
+    guestCompanyName: string | null
+    guestTaxpayerId: string | null
+    guestReceiverFirstName: string | null
+    guestReceiverLastName: string | null
+    guestReceiverPhoneNumber: string | null
     price: Decimal | null
-    pieceCount: number | null
     currency: $Enums.Currency | null
     marketName: string | null
-    productDescription: string | null
     invoiceUrl: string | null
     comment: string | null
-    tnVedCode: string | null
     isNew: boolean | null
-    weight: Decimal | null
-    length: Decimal | null
-    width: Decimal | null
-    height: Decimal | null
     tariffRateAtBooking: Decimal | null
+    rate: Decimal | null
     estimatedPrice: Decimal | null
     estimatedById: string | null
     estimatedAt: Date | null
@@ -11256,21 +11626,29 @@ export namespace Prisma {
     toOfficeId: string | null
     userId: string | null
     receiverId: string | null
-    productPrice: Decimal | null
+    createdById: string | null
+    guestFirstName: string | null
+    guestLastName: string | null
+    guestPhoneNumber: string | null
+    guestEmail: string | null
+    guestHyDocumentType: string | null
+    guestEnDocumentType: string | null
+    guestRuDocumentType: string | null
+    guestDocumentNumber: string | null
+    guestIsIndividual: boolean | null
+    guestCompanyName: string | null
+    guestTaxpayerId: string | null
+    guestReceiverFirstName: string | null
+    guestReceiverLastName: string | null
+    guestReceiverPhoneNumber: string | null
     price: Decimal | null
-    pieceCount: number | null
     currency: $Enums.Currency | null
     marketName: string | null
-    productDescription: string | null
     invoiceUrl: string | null
     comment: string | null
-    tnVedCode: string | null
     isNew: boolean | null
-    weight: Decimal | null
-    length: Decimal | null
-    width: Decimal | null
-    height: Decimal | null
     tariffRateAtBooking: Decimal | null
+    rate: Decimal | null
     estimatedPrice: Decimal | null
     estimatedById: string | null
     estimatedAt: Date | null
@@ -11287,21 +11665,29 @@ export namespace Prisma {
     toOfficeId: number
     userId: number
     receiverId: number
-    productPrice: number
+    createdById: number
+    guestFirstName: number
+    guestLastName: number
+    guestPhoneNumber: number
+    guestEmail: number
+    guestHyDocumentType: number
+    guestEnDocumentType: number
+    guestRuDocumentType: number
+    guestDocumentNumber: number
+    guestIsIndividual: number
+    guestCompanyName: number
+    guestTaxpayerId: number
+    guestReceiverFirstName: number
+    guestReceiverLastName: number
+    guestReceiverPhoneNumber: number
     price: number
-    pieceCount: number
     currency: number
     marketName: number
-    productDescription: number
     invoiceUrl: number
     comment: number
-    tnVedCode: number
     isNew: number
-    weight: number
-    length: number
-    width: number
-    height: number
     tariffRateAtBooking: number
+    rate: number
     estimatedPrice: number
     estimatedById: number
     estimatedAt: number
@@ -11315,26 +11701,16 @@ export namespace Prisma {
 
 
   export type OrderAvgAggregateInputType = {
-    productPrice?: true
     price?: true
-    pieceCount?: true
-    weight?: true
-    length?: true
-    width?: true
-    height?: true
     tariffRateAtBooking?: true
+    rate?: true
     estimatedPrice?: true
   }
 
   export type OrderSumAggregateInputType = {
-    productPrice?: true
     price?: true
-    pieceCount?: true
-    weight?: true
-    length?: true
-    width?: true
-    height?: true
     tariffRateAtBooking?: true
+    rate?: true
     estimatedPrice?: true
   }
 
@@ -11344,21 +11720,29 @@ export namespace Prisma {
     toOfficeId?: true
     userId?: true
     receiverId?: true
-    productPrice?: true
+    createdById?: true
+    guestFirstName?: true
+    guestLastName?: true
+    guestPhoneNumber?: true
+    guestEmail?: true
+    guestHyDocumentType?: true
+    guestEnDocumentType?: true
+    guestRuDocumentType?: true
+    guestDocumentNumber?: true
+    guestIsIndividual?: true
+    guestCompanyName?: true
+    guestTaxpayerId?: true
+    guestReceiverFirstName?: true
+    guestReceiverLastName?: true
+    guestReceiverPhoneNumber?: true
     price?: true
-    pieceCount?: true
     currency?: true
     marketName?: true
-    productDescription?: true
     invoiceUrl?: true
     comment?: true
-    tnVedCode?: true
     isNew?: true
-    weight?: true
-    length?: true
-    width?: true
-    height?: true
     tariffRateAtBooking?: true
+    rate?: true
     estimatedPrice?: true
     estimatedById?: true
     estimatedAt?: true
@@ -11375,21 +11759,29 @@ export namespace Prisma {
     toOfficeId?: true
     userId?: true
     receiverId?: true
-    productPrice?: true
+    createdById?: true
+    guestFirstName?: true
+    guestLastName?: true
+    guestPhoneNumber?: true
+    guestEmail?: true
+    guestHyDocumentType?: true
+    guestEnDocumentType?: true
+    guestRuDocumentType?: true
+    guestDocumentNumber?: true
+    guestIsIndividual?: true
+    guestCompanyName?: true
+    guestTaxpayerId?: true
+    guestReceiverFirstName?: true
+    guestReceiverLastName?: true
+    guestReceiverPhoneNumber?: true
     price?: true
-    pieceCount?: true
     currency?: true
     marketName?: true
-    productDescription?: true
     invoiceUrl?: true
     comment?: true
-    tnVedCode?: true
     isNew?: true
-    weight?: true
-    length?: true
-    width?: true
-    height?: true
     tariffRateAtBooking?: true
+    rate?: true
     estimatedPrice?: true
     estimatedById?: true
     estimatedAt?: true
@@ -11406,21 +11798,29 @@ export namespace Prisma {
     toOfficeId?: true
     userId?: true
     receiverId?: true
-    productPrice?: true
+    createdById?: true
+    guestFirstName?: true
+    guestLastName?: true
+    guestPhoneNumber?: true
+    guestEmail?: true
+    guestHyDocumentType?: true
+    guestEnDocumentType?: true
+    guestRuDocumentType?: true
+    guestDocumentNumber?: true
+    guestIsIndividual?: true
+    guestCompanyName?: true
+    guestTaxpayerId?: true
+    guestReceiverFirstName?: true
+    guestReceiverLastName?: true
+    guestReceiverPhoneNumber?: true
     price?: true
-    pieceCount?: true
     currency?: true
     marketName?: true
-    productDescription?: true
     invoiceUrl?: true
     comment?: true
-    tnVedCode?: true
     isNew?: true
-    weight?: true
-    length?: true
-    width?: true
-    height?: true
     tariffRateAtBooking?: true
+    rate?: true
     estimatedPrice?: true
     estimatedById?: true
     estimatedAt?: true
@@ -11524,21 +11924,29 @@ export namespace Prisma {
     toOfficeId: string
     userId: string | null
     receiverId: string | null
-    productPrice: Decimal
+    createdById: string | null
+    guestFirstName: string | null
+    guestLastName: string | null
+    guestPhoneNumber: string | null
+    guestEmail: string | null
+    guestHyDocumentType: string | null
+    guestEnDocumentType: string | null
+    guestRuDocumentType: string | null
+    guestDocumentNumber: string | null
+    guestIsIndividual: boolean
+    guestCompanyName: string | null
+    guestTaxpayerId: string | null
+    guestReceiverFirstName: string | null
+    guestReceiverLastName: string | null
+    guestReceiverPhoneNumber: string | null
     price: Decimal
-    pieceCount: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency: $Enums.Currency | null
+    marketName: string | null
     invoiceUrl: string | null
     comment: string | null
-    tnVedCode: string | null
     isNew: boolean
-    weight: Decimal
-    length: Decimal
-    width: Decimal
-    height: Decimal
     tariffRateAtBooking: Decimal | null
+    rate: Decimal | null
     estimatedPrice: Decimal | null
     estimatedById: string | null
     estimatedAt: Date | null
@@ -11574,21 +11982,29 @@ export namespace Prisma {
     toOfficeId?: boolean
     userId?: boolean
     receiverId?: boolean
-    productPrice?: boolean
+    createdById?: boolean
+    guestFirstName?: boolean
+    guestLastName?: boolean
+    guestPhoneNumber?: boolean
+    guestEmail?: boolean
+    guestHyDocumentType?: boolean
+    guestEnDocumentType?: boolean
+    guestRuDocumentType?: boolean
+    guestDocumentNumber?: boolean
+    guestIsIndividual?: boolean
+    guestCompanyName?: boolean
+    guestTaxpayerId?: boolean
+    guestReceiverFirstName?: boolean
+    guestReceiverLastName?: boolean
+    guestReceiverPhoneNumber?: boolean
     price?: boolean
-    pieceCount?: boolean
     currency?: boolean
     marketName?: boolean
-    productDescription?: boolean
     invoiceUrl?: boolean
     comment?: boolean
-    tnVedCode?: boolean
     isNew?: boolean
-    weight?: boolean
-    length?: boolean
-    width?: boolean
-    height?: boolean
     tariffRateAtBooking?: boolean
+    rate?: boolean
     estimatedPrice?: boolean
     estimatedById?: boolean
     estimatedAt?: boolean
@@ -11597,11 +12013,16 @@ export namespace Prisma {
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    packages?: boolean | Order$packagesArgs<ExtArgs>
+    products?: boolean | Order$productsArgs<ExtArgs>
+    payments?: boolean | Order$paymentsArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     user?: boolean | Order$userArgs<ExtArgs>
     receiver?: boolean | Order$receiverArgs<ExtArgs>
+    _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
   export type OrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11610,21 +12031,29 @@ export namespace Prisma {
     toOfficeId?: boolean
     userId?: boolean
     receiverId?: boolean
-    productPrice?: boolean
+    createdById?: boolean
+    guestFirstName?: boolean
+    guestLastName?: boolean
+    guestPhoneNumber?: boolean
+    guestEmail?: boolean
+    guestHyDocumentType?: boolean
+    guestEnDocumentType?: boolean
+    guestRuDocumentType?: boolean
+    guestDocumentNumber?: boolean
+    guestIsIndividual?: boolean
+    guestCompanyName?: boolean
+    guestTaxpayerId?: boolean
+    guestReceiverFirstName?: boolean
+    guestReceiverLastName?: boolean
+    guestReceiverPhoneNumber?: boolean
     price?: boolean
-    pieceCount?: boolean
     currency?: boolean
     marketName?: boolean
-    productDescription?: boolean
     invoiceUrl?: boolean
     comment?: boolean
-    tnVedCode?: boolean
     isNew?: boolean
-    weight?: boolean
-    length?: boolean
-    width?: boolean
-    height?: boolean
     tariffRateAtBooking?: boolean
+    rate?: boolean
     estimatedPrice?: boolean
     estimatedById?: boolean
     estimatedAt?: boolean
@@ -11633,6 +12062,7 @@ export namespace Prisma {
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBy?: boolean | Order$createdByArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -11646,21 +12076,29 @@ export namespace Prisma {
     toOfficeId?: boolean
     userId?: boolean
     receiverId?: boolean
-    productPrice?: boolean
+    createdById?: boolean
+    guestFirstName?: boolean
+    guestLastName?: boolean
+    guestPhoneNumber?: boolean
+    guestEmail?: boolean
+    guestHyDocumentType?: boolean
+    guestEnDocumentType?: boolean
+    guestRuDocumentType?: boolean
+    guestDocumentNumber?: boolean
+    guestIsIndividual?: boolean
+    guestCompanyName?: boolean
+    guestTaxpayerId?: boolean
+    guestReceiverFirstName?: boolean
+    guestReceiverLastName?: boolean
+    guestReceiverPhoneNumber?: boolean
     price?: boolean
-    pieceCount?: boolean
     currency?: boolean
     marketName?: boolean
-    productDescription?: boolean
     invoiceUrl?: boolean
     comment?: boolean
-    tnVedCode?: boolean
     isNew?: boolean
-    weight?: boolean
-    length?: boolean
-    width?: boolean
-    height?: boolean
     tariffRateAtBooking?: boolean
+    rate?: boolean
     estimatedPrice?: boolean
     estimatedById?: boolean
     estimatedAt?: boolean
@@ -11669,6 +12107,7 @@ export namespace Prisma {
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBy?: boolean | Order$createdByArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -11682,21 +12121,29 @@ export namespace Prisma {
     toOfficeId?: boolean
     userId?: boolean
     receiverId?: boolean
-    productPrice?: boolean
+    createdById?: boolean
+    guestFirstName?: boolean
+    guestLastName?: boolean
+    guestPhoneNumber?: boolean
+    guestEmail?: boolean
+    guestHyDocumentType?: boolean
+    guestEnDocumentType?: boolean
+    guestRuDocumentType?: boolean
+    guestDocumentNumber?: boolean
+    guestIsIndividual?: boolean
+    guestCompanyName?: boolean
+    guestTaxpayerId?: boolean
+    guestReceiverFirstName?: boolean
+    guestReceiverLastName?: boolean
+    guestReceiverPhoneNumber?: boolean
     price?: boolean
-    pieceCount?: boolean
     currency?: boolean
     marketName?: boolean
-    productDescription?: boolean
     invoiceUrl?: boolean
     comment?: boolean
-    tnVedCode?: boolean
     isNew?: boolean
-    weight?: boolean
-    length?: boolean
-    width?: boolean
-    height?: boolean
     tariffRateAtBooking?: boolean
+    rate?: boolean
     estimatedPrice?: boolean
     estimatedById?: boolean
     estimatedAt?: boolean
@@ -11707,15 +12154,21 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fromOfficeId" | "toOfficeId" | "userId" | "receiverId" | "productPrice" | "price" | "pieceCount" | "currency" | "marketName" | "productDescription" | "invoiceUrl" | "comment" | "tnVedCode" | "isNew" | "weight" | "length" | "width" | "height" | "tariffRateAtBooking" | "estimatedPrice" | "estimatedById" | "estimatedAt" | "qrCode" | "trackingNumber" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fromOfficeId" | "toOfficeId" | "userId" | "receiverId" | "createdById" | "guestFirstName" | "guestLastName" | "guestPhoneNumber" | "guestEmail" | "guestHyDocumentType" | "guestEnDocumentType" | "guestRuDocumentType" | "guestDocumentNumber" | "guestIsIndividual" | "guestCompanyName" | "guestTaxpayerId" | "guestReceiverFirstName" | "guestReceiverLastName" | "guestReceiverPhoneNumber" | "price" | "currency" | "marketName" | "invoiceUrl" | "comment" | "isNew" | "tariffRateAtBooking" | "rate" | "estimatedPrice" | "estimatedById" | "estimatedAt" | "qrCode" | "trackingNumber" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    packages?: boolean | Order$packagesArgs<ExtArgs>
+    products?: boolean | Order$productsArgs<ExtArgs>
+    payments?: boolean | Order$paymentsArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     user?: boolean | Order$userArgs<ExtArgs>
     receiver?: boolean | Order$receiverArgs<ExtArgs>
+    _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | Order$createdByArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -11723,6 +12176,7 @@ export namespace Prisma {
     receiver?: boolean | Order$receiverArgs<ExtArgs>
   }
   export type OrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | Order$createdByArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -11733,6 +12187,10 @@ export namespace Prisma {
   export type $OrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Order"
     objects: {
+      createdBy: Prisma.$UserPayload<ExtArgs> | null
+      packages: Prisma.$OrderPackagePayload<ExtArgs>[]
+      products: Prisma.$OrderProductPayload<ExtArgs>[]
+      payments: Prisma.$PaymentPayload<ExtArgs>[]
       estimatedBy: Prisma.$UserPayload<ExtArgs> | null
       fromOffice: Prisma.$OfficePayload<ExtArgs>
       toOffice: Prisma.$OfficePayload<ExtArgs>
@@ -11745,21 +12203,29 @@ export namespace Prisma {
       toOfficeId: string
       userId: string | null
       receiverId: string | null
-      productPrice: Prisma.Decimal
+      createdById: string | null
+      guestFirstName: string | null
+      guestLastName: string | null
+      guestPhoneNumber: string | null
+      guestEmail: string | null
+      guestHyDocumentType: string | null
+      guestEnDocumentType: string | null
+      guestRuDocumentType: string | null
+      guestDocumentNumber: string | null
+      guestIsIndividual: boolean
+      guestCompanyName: string | null
+      guestTaxpayerId: string | null
+      guestReceiverFirstName: string | null
+      guestReceiverLastName: string | null
+      guestReceiverPhoneNumber: string | null
       price: Prisma.Decimal
-      pieceCount: number
-      currency: $Enums.Currency
-      marketName: string
-      productDescription: string
+      currency: $Enums.Currency | null
+      marketName: string | null
       invoiceUrl: string | null
       comment: string | null
-      tnVedCode: string | null
       isNew: boolean
-      weight: Prisma.Decimal
-      length: Prisma.Decimal
-      width: Prisma.Decimal
-      height: Prisma.Decimal
       tariffRateAtBooking: Prisma.Decimal | null
+      rate: Prisma.Decimal | null
       estimatedPrice: Prisma.Decimal | null
       estimatedById: string | null
       estimatedAt: Date | null
@@ -12162,6 +12628,10 @@ export namespace Prisma {
    */
   export interface Prisma__OrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    createdBy<T extends Order$createdByArgs<ExtArgs> = {}>(args?: Subset<T, Order$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    packages<T extends Order$packagesArgs<ExtArgs> = {}>(args?: Subset<T, Order$packagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    products<T extends Order$productsArgs<ExtArgs> = {}>(args?: Subset<T, Order$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    payments<T extends Order$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     estimatedBy<T extends Order$estimatedByArgs<ExtArgs> = {}>(args?: Subset<T, Order$estimatedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     fromOffice<T extends OfficeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OfficeDefaultArgs<ExtArgs>>): Prisma__OfficeClient<$Result.GetResult<Prisma.$OfficePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     toOffice<T extends OfficeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OfficeDefaultArgs<ExtArgs>>): Prisma__OfficeClient<$Result.GetResult<Prisma.$OfficePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -12201,21 +12671,29 @@ export namespace Prisma {
     readonly toOfficeId: FieldRef<"Order", 'String'>
     readonly userId: FieldRef<"Order", 'String'>
     readonly receiverId: FieldRef<"Order", 'String'>
-    readonly productPrice: FieldRef<"Order", 'Decimal'>
+    readonly createdById: FieldRef<"Order", 'String'>
+    readonly guestFirstName: FieldRef<"Order", 'String'>
+    readonly guestLastName: FieldRef<"Order", 'String'>
+    readonly guestPhoneNumber: FieldRef<"Order", 'String'>
+    readonly guestEmail: FieldRef<"Order", 'String'>
+    readonly guestHyDocumentType: FieldRef<"Order", 'String'>
+    readonly guestEnDocumentType: FieldRef<"Order", 'String'>
+    readonly guestRuDocumentType: FieldRef<"Order", 'String'>
+    readonly guestDocumentNumber: FieldRef<"Order", 'String'>
+    readonly guestIsIndividual: FieldRef<"Order", 'Boolean'>
+    readonly guestCompanyName: FieldRef<"Order", 'String'>
+    readonly guestTaxpayerId: FieldRef<"Order", 'String'>
+    readonly guestReceiverFirstName: FieldRef<"Order", 'String'>
+    readonly guestReceiverLastName: FieldRef<"Order", 'String'>
+    readonly guestReceiverPhoneNumber: FieldRef<"Order", 'String'>
     readonly price: FieldRef<"Order", 'Decimal'>
-    readonly pieceCount: FieldRef<"Order", 'Int'>
     readonly currency: FieldRef<"Order", 'Currency'>
     readonly marketName: FieldRef<"Order", 'String'>
-    readonly productDescription: FieldRef<"Order", 'String'>
     readonly invoiceUrl: FieldRef<"Order", 'String'>
     readonly comment: FieldRef<"Order", 'String'>
-    readonly tnVedCode: FieldRef<"Order", 'String'>
     readonly isNew: FieldRef<"Order", 'Boolean'>
-    readonly weight: FieldRef<"Order", 'Decimal'>
-    readonly length: FieldRef<"Order", 'Decimal'>
-    readonly width: FieldRef<"Order", 'Decimal'>
-    readonly height: FieldRef<"Order", 'Decimal'>
     readonly tariffRateAtBooking: FieldRef<"Order", 'Decimal'>
+    readonly rate: FieldRef<"Order", 'Decimal'>
     readonly estimatedPrice: FieldRef<"Order", 'Decimal'>
     readonly estimatedById: FieldRef<"Order", 'String'>
     readonly estimatedAt: FieldRef<"Order", 'DateTime'>
@@ -12625,6 +13103,97 @@ export namespace Prisma {
   }
 
   /**
+   * Order.createdBy
+   */
+  export type Order$createdByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Order.packages
+   */
+  export type Order$packagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    where?: OrderPackageWhereInput
+    orderBy?: OrderPackageOrderByWithRelationInput | OrderPackageOrderByWithRelationInput[]
+    cursor?: OrderPackageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderPackageScalarFieldEnum | OrderPackageScalarFieldEnum[]
+  }
+
+  /**
+   * Order.products
+   */
+  export type Order$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    where?: OrderProductWhereInput
+    orderBy?: OrderProductOrderByWithRelationInput | OrderProductOrderByWithRelationInput[]
+    cursor?: OrderProductWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderProductScalarFieldEnum | OrderProductScalarFieldEnum[]
+  }
+
+  /**
+   * Order.payments
+   */
+  export type Order$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
    * Order.estimatedBy
    */
   export type Order$estimatedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12701,6 +13270,3446 @@ export namespace Prisma {
 
 
   /**
+   * Model OrderPackage
+   */
+
+  export type AggregateOrderPackage = {
+    _count: OrderPackageCountAggregateOutputType | null
+    _avg: OrderPackageAvgAggregateOutputType | null
+    _sum: OrderPackageSumAggregateOutputType | null
+    _min: OrderPackageMinAggregateOutputType | null
+    _max: OrderPackageMaxAggregateOutputType | null
+  }
+
+  export type OrderPackageAvgAggregateOutputType = {
+    sortOrder: number | null
+    weight: Decimal | null
+    length: Decimal | null
+    width: Decimal | null
+    height: Decimal | null
+  }
+
+  export type OrderPackageSumAggregateOutputType = {
+    sortOrder: number | null
+    weight: Decimal | null
+    length: Decimal | null
+    width: Decimal | null
+    height: Decimal | null
+  }
+
+  export type OrderPackageMinAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    sortOrder: number | null
+    weight: Decimal | null
+    length: Decimal | null
+    width: Decimal | null
+    height: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrderPackageMaxAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    sortOrder: number | null
+    weight: Decimal | null
+    length: Decimal | null
+    width: Decimal | null
+    height: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrderPackageCountAggregateOutputType = {
+    id: number
+    orderId: number
+    sortOrder: number
+    weight: number
+    length: number
+    width: number
+    height: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OrderPackageAvgAggregateInputType = {
+    sortOrder?: true
+    weight?: true
+    length?: true
+    width?: true
+    height?: true
+  }
+
+  export type OrderPackageSumAggregateInputType = {
+    sortOrder?: true
+    weight?: true
+    length?: true
+    width?: true
+    height?: true
+  }
+
+  export type OrderPackageMinAggregateInputType = {
+    id?: true
+    orderId?: true
+    sortOrder?: true
+    weight?: true
+    length?: true
+    width?: true
+    height?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrderPackageMaxAggregateInputType = {
+    id?: true
+    orderId?: true
+    sortOrder?: true
+    weight?: true
+    length?: true
+    width?: true
+    height?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrderPackageCountAggregateInputType = {
+    id?: true
+    orderId?: true
+    sortOrder?: true
+    weight?: true
+    length?: true
+    width?: true
+    height?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OrderPackageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrderPackage to aggregate.
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderPackages to fetch.
+     */
+    orderBy?: OrderPackageOrderByWithRelationInput | OrderPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrderPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrderPackages
+    **/
+    _count?: true | OrderPackageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OrderPackageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OrderPackageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrderPackageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrderPackageMaxAggregateInputType
+  }
+
+  export type GetOrderPackageAggregateType<T extends OrderPackageAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrderPackage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrderPackage[P]>
+      : GetScalarType<T[P], AggregateOrderPackage[P]>
+  }
+
+
+
+
+  export type OrderPackageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderPackageWhereInput
+    orderBy?: OrderPackageOrderByWithAggregationInput | OrderPackageOrderByWithAggregationInput[]
+    by: OrderPackageScalarFieldEnum[] | OrderPackageScalarFieldEnum
+    having?: OrderPackageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrderPackageCountAggregateInputType | true
+    _avg?: OrderPackageAvgAggregateInputType
+    _sum?: OrderPackageSumAggregateInputType
+    _min?: OrderPackageMinAggregateInputType
+    _max?: OrderPackageMaxAggregateInputType
+  }
+
+  export type OrderPackageGroupByOutputType = {
+    id: string
+    orderId: string
+    sortOrder: number
+    weight: Decimal
+    length: Decimal
+    width: Decimal
+    height: Decimal
+    createdAt: Date
+    updatedAt: Date
+    _count: OrderPackageCountAggregateOutputType | null
+    _avg: OrderPackageAvgAggregateOutputType | null
+    _sum: OrderPackageSumAggregateOutputType | null
+    _min: OrderPackageMinAggregateOutputType | null
+    _max: OrderPackageMaxAggregateOutputType | null
+  }
+
+  type GetOrderPackageGroupByPayload<T extends OrderPackageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrderPackageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrderPackageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrderPackageGroupByOutputType[P]>
+            : GetScalarType<T[P], OrderPackageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrderPackageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    weight?: boolean
+    length?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["orderPackage"]>
+
+  export type OrderPackageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    weight?: boolean
+    length?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["orderPackage"]>
+
+  export type OrderPackageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    weight?: boolean
+    length?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["orderPackage"]>
+
+  export type OrderPackageSelectScalar = {
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    weight?: boolean
+    length?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OrderPackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "sortOrder" | "weight" | "length" | "width" | "height" | "createdAt" | "updatedAt", ExtArgs["result"]["orderPackage"]>
+  export type OrderPackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }
+  export type OrderPackageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }
+  export type OrderPackageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }
+
+  export type $OrderPackagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrderPackage"
+    objects: {
+      order: Prisma.$OrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderId: string
+      sortOrder: number
+      weight: Prisma.Decimal
+      length: Prisma.Decimal
+      width: Prisma.Decimal
+      height: Prisma.Decimal
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["orderPackage"]>
+    composites: {}
+  }
+
+  type OrderPackageGetPayload<S extends boolean | null | undefined | OrderPackageDefaultArgs> = $Result.GetResult<Prisma.$OrderPackagePayload, S>
+
+  type OrderPackageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrderPackageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrderPackageCountAggregateInputType | true
+    }
+
+  export interface OrderPackageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrderPackage'], meta: { name: 'OrderPackage' } }
+    /**
+     * Find zero or one OrderPackage that matches the filter.
+     * @param {OrderPackageFindUniqueArgs} args - Arguments to find a OrderPackage
+     * @example
+     * // Get one OrderPackage
+     * const orderPackage = await prisma.orderPackage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrderPackageFindUniqueArgs>(args: SelectSubset<T, OrderPackageFindUniqueArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrderPackage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrderPackageFindUniqueOrThrowArgs} args - Arguments to find a OrderPackage
+     * @example
+     * // Get one OrderPackage
+     * const orderPackage = await prisma.orderPackage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrderPackageFindUniqueOrThrowArgs>(args: SelectSubset<T, OrderPackageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrderPackage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageFindFirstArgs} args - Arguments to find a OrderPackage
+     * @example
+     * // Get one OrderPackage
+     * const orderPackage = await prisma.orderPackage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrderPackageFindFirstArgs>(args?: SelectSubset<T, OrderPackageFindFirstArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrderPackage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageFindFirstOrThrowArgs} args - Arguments to find a OrderPackage
+     * @example
+     * // Get one OrderPackage
+     * const orderPackage = await prisma.orderPackage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrderPackageFindFirstOrThrowArgs>(args?: SelectSubset<T, OrderPackageFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrderPackages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrderPackages
+     * const orderPackages = await prisma.orderPackage.findMany()
+     * 
+     * // Get first 10 OrderPackages
+     * const orderPackages = await prisma.orderPackage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const orderPackageWithIdOnly = await prisma.orderPackage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrderPackageFindManyArgs>(args?: SelectSubset<T, OrderPackageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrderPackage.
+     * @param {OrderPackageCreateArgs} args - Arguments to create a OrderPackage.
+     * @example
+     * // Create one OrderPackage
+     * const OrderPackage = await prisma.orderPackage.create({
+     *   data: {
+     *     // ... data to create a OrderPackage
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrderPackageCreateArgs>(args: SelectSubset<T, OrderPackageCreateArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrderPackages.
+     * @param {OrderPackageCreateManyArgs} args - Arguments to create many OrderPackages.
+     * @example
+     * // Create many OrderPackages
+     * const orderPackage = await prisma.orderPackage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrderPackageCreateManyArgs>(args?: SelectSubset<T, OrderPackageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OrderPackages and returns the data saved in the database.
+     * @param {OrderPackageCreateManyAndReturnArgs} args - Arguments to create many OrderPackages.
+     * @example
+     * // Create many OrderPackages
+     * const orderPackage = await prisma.orderPackage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OrderPackages and only return the `id`
+     * const orderPackageWithIdOnly = await prisma.orderPackage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OrderPackageCreateManyAndReturnArgs>(args?: SelectSubset<T, OrderPackageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OrderPackage.
+     * @param {OrderPackageDeleteArgs} args - Arguments to delete one OrderPackage.
+     * @example
+     * // Delete one OrderPackage
+     * const OrderPackage = await prisma.orderPackage.delete({
+     *   where: {
+     *     // ... filter to delete one OrderPackage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrderPackageDeleteArgs>(args: SelectSubset<T, OrderPackageDeleteArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrderPackage.
+     * @param {OrderPackageUpdateArgs} args - Arguments to update one OrderPackage.
+     * @example
+     * // Update one OrderPackage
+     * const orderPackage = await prisma.orderPackage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrderPackageUpdateArgs>(args: SelectSubset<T, OrderPackageUpdateArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrderPackages.
+     * @param {OrderPackageDeleteManyArgs} args - Arguments to filter OrderPackages to delete.
+     * @example
+     * // Delete a few OrderPackages
+     * const { count } = await prisma.orderPackage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrderPackageDeleteManyArgs>(args?: SelectSubset<T, OrderPackageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrderPackages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrderPackages
+     * const orderPackage = await prisma.orderPackage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrderPackageUpdateManyArgs>(args: SelectSubset<T, OrderPackageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrderPackages and returns the data updated in the database.
+     * @param {OrderPackageUpdateManyAndReturnArgs} args - Arguments to update many OrderPackages.
+     * @example
+     * // Update many OrderPackages
+     * const orderPackage = await prisma.orderPackage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OrderPackages and only return the `id`
+     * const orderPackageWithIdOnly = await prisma.orderPackage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OrderPackageUpdateManyAndReturnArgs>(args: SelectSubset<T, OrderPackageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OrderPackage.
+     * @param {OrderPackageUpsertArgs} args - Arguments to update or create a OrderPackage.
+     * @example
+     * // Update or create a OrderPackage
+     * const orderPackage = await prisma.orderPackage.upsert({
+     *   create: {
+     *     // ... data to create a OrderPackage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrderPackage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrderPackageUpsertArgs>(args: SelectSubset<T, OrderPackageUpsertArgs<ExtArgs>>): Prisma__OrderPackageClient<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrderPackages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageCountArgs} args - Arguments to filter OrderPackages to count.
+     * @example
+     * // Count the number of OrderPackages
+     * const count = await prisma.orderPackage.count({
+     *   where: {
+     *     // ... the filter for the OrderPackages we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrderPackageCountArgs>(
+      args?: Subset<T, OrderPackageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrderPackageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrderPackage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrderPackageAggregateArgs>(args: Subset<T, OrderPackageAggregateArgs>): Prisma.PrismaPromise<GetOrderPackageAggregateType<T>>
+
+    /**
+     * Group by OrderPackage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderPackageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrderPackageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrderPackageGroupByArgs['orderBy'] }
+        : { orderBy?: OrderPackageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrderPackageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrderPackageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrderPackage model
+   */
+  readonly fields: OrderPackageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrderPackage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrderPackageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrderPackage model
+   */
+  interface OrderPackageFieldRefs {
+    readonly id: FieldRef<"OrderPackage", 'String'>
+    readonly orderId: FieldRef<"OrderPackage", 'String'>
+    readonly sortOrder: FieldRef<"OrderPackage", 'Int'>
+    readonly weight: FieldRef<"OrderPackage", 'Decimal'>
+    readonly length: FieldRef<"OrderPackage", 'Decimal'>
+    readonly width: FieldRef<"OrderPackage", 'Decimal'>
+    readonly height: FieldRef<"OrderPackage", 'Decimal'>
+    readonly createdAt: FieldRef<"OrderPackage", 'DateTime'>
+    readonly updatedAt: FieldRef<"OrderPackage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrderPackage findUnique
+   */
+  export type OrderPackageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderPackage to fetch.
+     */
+    where: OrderPackageWhereUniqueInput
+  }
+
+  /**
+   * OrderPackage findUniqueOrThrow
+   */
+  export type OrderPackageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderPackage to fetch.
+     */
+    where: OrderPackageWhereUniqueInput
+  }
+
+  /**
+   * OrderPackage findFirst
+   */
+  export type OrderPackageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderPackage to fetch.
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderPackages to fetch.
+     */
+    orderBy?: OrderPackageOrderByWithRelationInput | OrderPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrderPackages.
+     */
+    cursor?: OrderPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrderPackages.
+     */
+    distinct?: OrderPackageScalarFieldEnum | OrderPackageScalarFieldEnum[]
+  }
+
+  /**
+   * OrderPackage findFirstOrThrow
+   */
+  export type OrderPackageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderPackage to fetch.
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderPackages to fetch.
+     */
+    orderBy?: OrderPackageOrderByWithRelationInput | OrderPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrderPackages.
+     */
+    cursor?: OrderPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrderPackages.
+     */
+    distinct?: OrderPackageScalarFieldEnum | OrderPackageScalarFieldEnum[]
+  }
+
+  /**
+   * OrderPackage findMany
+   */
+  export type OrderPackageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderPackages to fetch.
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderPackages to fetch.
+     */
+    orderBy?: OrderPackageOrderByWithRelationInput | OrderPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrderPackages.
+     */
+    cursor?: OrderPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrderPackages.
+     */
+    distinct?: OrderPackageScalarFieldEnum | OrderPackageScalarFieldEnum[]
+  }
+
+  /**
+   * OrderPackage create
+   */
+  export type OrderPackageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrderPackage.
+     */
+    data: XOR<OrderPackageCreateInput, OrderPackageUncheckedCreateInput>
+  }
+
+  /**
+   * OrderPackage createMany
+   */
+  export type OrderPackageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrderPackages.
+     */
+    data: OrderPackageCreateManyInput | OrderPackageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrderPackage createManyAndReturn
+   */
+  export type OrderPackageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * The data used to create many OrderPackages.
+     */
+    data: OrderPackageCreateManyInput | OrderPackageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OrderPackage update
+   */
+  export type OrderPackageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrderPackage.
+     */
+    data: XOR<OrderPackageUpdateInput, OrderPackageUncheckedUpdateInput>
+    /**
+     * Choose, which OrderPackage to update.
+     */
+    where: OrderPackageWhereUniqueInput
+  }
+
+  /**
+   * OrderPackage updateMany
+   */
+  export type OrderPackageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrderPackages.
+     */
+    data: XOR<OrderPackageUpdateManyMutationInput, OrderPackageUncheckedUpdateManyInput>
+    /**
+     * Filter which OrderPackages to update
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * Limit how many OrderPackages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrderPackage updateManyAndReturn
+   */
+  export type OrderPackageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * The data used to update OrderPackages.
+     */
+    data: XOR<OrderPackageUpdateManyMutationInput, OrderPackageUncheckedUpdateManyInput>
+    /**
+     * Filter which OrderPackages to update
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * Limit how many OrderPackages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OrderPackage upsert
+   */
+  export type OrderPackageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrderPackage to update in case it exists.
+     */
+    where: OrderPackageWhereUniqueInput
+    /**
+     * In case the OrderPackage found by the `where` argument doesn't exist, create a new OrderPackage with this data.
+     */
+    create: XOR<OrderPackageCreateInput, OrderPackageUncheckedCreateInput>
+    /**
+     * In case the OrderPackage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrderPackageUpdateInput, OrderPackageUncheckedUpdateInput>
+  }
+
+  /**
+   * OrderPackage delete
+   */
+  export type OrderPackageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+    /**
+     * Filter which OrderPackage to delete.
+     */
+    where: OrderPackageWhereUniqueInput
+  }
+
+  /**
+   * OrderPackage deleteMany
+   */
+  export type OrderPackageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrderPackages to delete
+     */
+    where?: OrderPackageWhereInput
+    /**
+     * Limit how many OrderPackages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrderPackage without action
+   */
+  export type OrderPackageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderPackage
+     */
+    select?: OrderPackageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderPackage
+     */
+    omit?: OrderPackageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderPackageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrderProduct
+   */
+
+  export type AggregateOrderProduct = {
+    _count: OrderProductCountAggregateOutputType | null
+    _avg: OrderProductAvgAggregateOutputType | null
+    _sum: OrderProductSumAggregateOutputType | null
+    _min: OrderProductMinAggregateOutputType | null
+    _max: OrderProductMaxAggregateOutputType | null
+  }
+
+  export type OrderProductAvgAggregateOutputType = {
+    sortOrder: number | null
+    weight: Decimal | null
+    price: Decimal | null
+  }
+
+  export type OrderProductSumAggregateOutputType = {
+    sortOrder: number | null
+    weight: Decimal | null
+    price: Decimal | null
+  }
+
+  export type OrderProductMinAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    sortOrder: number | null
+    name: string | null
+    weight: Decimal | null
+    price: Decimal | null
+    tnVedCode: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrderProductMaxAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    sortOrder: number | null
+    name: string | null
+    weight: Decimal | null
+    price: Decimal | null
+    tnVedCode: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrderProductCountAggregateOutputType = {
+    id: number
+    orderId: number
+    sortOrder: number
+    name: number
+    weight: number
+    price: number
+    tnVedCode: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OrderProductAvgAggregateInputType = {
+    sortOrder?: true
+    weight?: true
+    price?: true
+  }
+
+  export type OrderProductSumAggregateInputType = {
+    sortOrder?: true
+    weight?: true
+    price?: true
+  }
+
+  export type OrderProductMinAggregateInputType = {
+    id?: true
+    orderId?: true
+    sortOrder?: true
+    name?: true
+    weight?: true
+    price?: true
+    tnVedCode?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrderProductMaxAggregateInputType = {
+    id?: true
+    orderId?: true
+    sortOrder?: true
+    name?: true
+    weight?: true
+    price?: true
+    tnVedCode?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrderProductCountAggregateInputType = {
+    id?: true
+    orderId?: true
+    sortOrder?: true
+    name?: true
+    weight?: true
+    price?: true
+    tnVedCode?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OrderProductAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrderProduct to aggregate.
+     */
+    where?: OrderProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderProducts to fetch.
+     */
+    orderBy?: OrderProductOrderByWithRelationInput | OrderProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrderProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrderProducts
+    **/
+    _count?: true | OrderProductCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OrderProductAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OrderProductSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrderProductMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrderProductMaxAggregateInputType
+  }
+
+  export type GetOrderProductAggregateType<T extends OrderProductAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrderProduct]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrderProduct[P]>
+      : GetScalarType<T[P], AggregateOrderProduct[P]>
+  }
+
+
+
+
+  export type OrderProductGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderProductWhereInput
+    orderBy?: OrderProductOrderByWithAggregationInput | OrderProductOrderByWithAggregationInput[]
+    by: OrderProductScalarFieldEnum[] | OrderProductScalarFieldEnum
+    having?: OrderProductScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrderProductCountAggregateInputType | true
+    _avg?: OrderProductAvgAggregateInputType
+    _sum?: OrderProductSumAggregateInputType
+    _min?: OrderProductMinAggregateInputType
+    _max?: OrderProductMaxAggregateInputType
+  }
+
+  export type OrderProductGroupByOutputType = {
+    id: string
+    orderId: string
+    sortOrder: number
+    name: string
+    weight: Decimal
+    price: Decimal | null
+    tnVedCode: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: OrderProductCountAggregateOutputType | null
+    _avg: OrderProductAvgAggregateOutputType | null
+    _sum: OrderProductSumAggregateOutputType | null
+    _min: OrderProductMinAggregateOutputType | null
+    _max: OrderProductMaxAggregateOutputType | null
+  }
+
+  type GetOrderProductGroupByPayload<T extends OrderProductGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrderProductGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrderProductGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrderProductGroupByOutputType[P]>
+            : GetScalarType<T[P], OrderProductGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrderProductSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    name?: boolean
+    weight?: boolean
+    price?: boolean
+    tnVedCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["orderProduct"]>
+
+  export type OrderProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    name?: boolean
+    weight?: boolean
+    price?: boolean
+    tnVedCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["orderProduct"]>
+
+  export type OrderProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    name?: boolean
+    weight?: boolean
+    price?: boolean
+    tnVedCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["orderProduct"]>
+
+  export type OrderProductSelectScalar = {
+    id?: boolean
+    orderId?: boolean
+    sortOrder?: boolean
+    name?: boolean
+    weight?: boolean
+    price?: boolean
+    tnVedCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OrderProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "sortOrder" | "name" | "weight" | "price" | "tnVedCode" | "createdAt" | "updatedAt", ExtArgs["result"]["orderProduct"]>
+  export type OrderProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }
+  export type OrderProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }
+  export type OrderProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+  }
+
+  export type $OrderProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrderProduct"
+    objects: {
+      order: Prisma.$OrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderId: string
+      sortOrder: number
+      name: string
+      weight: Prisma.Decimal
+      price: Prisma.Decimal | null
+      tnVedCode: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["orderProduct"]>
+    composites: {}
+  }
+
+  type OrderProductGetPayload<S extends boolean | null | undefined | OrderProductDefaultArgs> = $Result.GetResult<Prisma.$OrderProductPayload, S>
+
+  type OrderProductCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrderProductFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrderProductCountAggregateInputType | true
+    }
+
+  export interface OrderProductDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrderProduct'], meta: { name: 'OrderProduct' } }
+    /**
+     * Find zero or one OrderProduct that matches the filter.
+     * @param {OrderProductFindUniqueArgs} args - Arguments to find a OrderProduct
+     * @example
+     * // Get one OrderProduct
+     * const orderProduct = await prisma.orderProduct.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrderProductFindUniqueArgs>(args: SelectSubset<T, OrderProductFindUniqueArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrderProduct that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrderProductFindUniqueOrThrowArgs} args - Arguments to find a OrderProduct
+     * @example
+     * // Get one OrderProduct
+     * const orderProduct = await prisma.orderProduct.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrderProductFindUniqueOrThrowArgs>(args: SelectSubset<T, OrderProductFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrderProduct that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductFindFirstArgs} args - Arguments to find a OrderProduct
+     * @example
+     * // Get one OrderProduct
+     * const orderProduct = await prisma.orderProduct.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrderProductFindFirstArgs>(args?: SelectSubset<T, OrderProductFindFirstArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrderProduct that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductFindFirstOrThrowArgs} args - Arguments to find a OrderProduct
+     * @example
+     * // Get one OrderProduct
+     * const orderProduct = await prisma.orderProduct.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrderProductFindFirstOrThrowArgs>(args?: SelectSubset<T, OrderProductFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrderProducts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrderProducts
+     * const orderProducts = await prisma.orderProduct.findMany()
+     * 
+     * // Get first 10 OrderProducts
+     * const orderProducts = await prisma.orderProduct.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const orderProductWithIdOnly = await prisma.orderProduct.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrderProductFindManyArgs>(args?: SelectSubset<T, OrderProductFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrderProduct.
+     * @param {OrderProductCreateArgs} args - Arguments to create a OrderProduct.
+     * @example
+     * // Create one OrderProduct
+     * const OrderProduct = await prisma.orderProduct.create({
+     *   data: {
+     *     // ... data to create a OrderProduct
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrderProductCreateArgs>(args: SelectSubset<T, OrderProductCreateArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrderProducts.
+     * @param {OrderProductCreateManyArgs} args - Arguments to create many OrderProducts.
+     * @example
+     * // Create many OrderProducts
+     * const orderProduct = await prisma.orderProduct.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrderProductCreateManyArgs>(args?: SelectSubset<T, OrderProductCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OrderProducts and returns the data saved in the database.
+     * @param {OrderProductCreateManyAndReturnArgs} args - Arguments to create many OrderProducts.
+     * @example
+     * // Create many OrderProducts
+     * const orderProduct = await prisma.orderProduct.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OrderProducts and only return the `id`
+     * const orderProductWithIdOnly = await prisma.orderProduct.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OrderProductCreateManyAndReturnArgs>(args?: SelectSubset<T, OrderProductCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OrderProduct.
+     * @param {OrderProductDeleteArgs} args - Arguments to delete one OrderProduct.
+     * @example
+     * // Delete one OrderProduct
+     * const OrderProduct = await prisma.orderProduct.delete({
+     *   where: {
+     *     // ... filter to delete one OrderProduct
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrderProductDeleteArgs>(args: SelectSubset<T, OrderProductDeleteArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrderProduct.
+     * @param {OrderProductUpdateArgs} args - Arguments to update one OrderProduct.
+     * @example
+     * // Update one OrderProduct
+     * const orderProduct = await prisma.orderProduct.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrderProductUpdateArgs>(args: SelectSubset<T, OrderProductUpdateArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrderProducts.
+     * @param {OrderProductDeleteManyArgs} args - Arguments to filter OrderProducts to delete.
+     * @example
+     * // Delete a few OrderProducts
+     * const { count } = await prisma.orderProduct.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrderProductDeleteManyArgs>(args?: SelectSubset<T, OrderProductDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrderProducts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrderProducts
+     * const orderProduct = await prisma.orderProduct.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrderProductUpdateManyArgs>(args: SelectSubset<T, OrderProductUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrderProducts and returns the data updated in the database.
+     * @param {OrderProductUpdateManyAndReturnArgs} args - Arguments to update many OrderProducts.
+     * @example
+     * // Update many OrderProducts
+     * const orderProduct = await prisma.orderProduct.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OrderProducts and only return the `id`
+     * const orderProductWithIdOnly = await prisma.orderProduct.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OrderProductUpdateManyAndReturnArgs>(args: SelectSubset<T, OrderProductUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OrderProduct.
+     * @param {OrderProductUpsertArgs} args - Arguments to update or create a OrderProduct.
+     * @example
+     * // Update or create a OrderProduct
+     * const orderProduct = await prisma.orderProduct.upsert({
+     *   create: {
+     *     // ... data to create a OrderProduct
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrderProduct we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrderProductUpsertArgs>(args: SelectSubset<T, OrderProductUpsertArgs<ExtArgs>>): Prisma__OrderProductClient<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrderProducts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductCountArgs} args - Arguments to filter OrderProducts to count.
+     * @example
+     * // Count the number of OrderProducts
+     * const count = await prisma.orderProduct.count({
+     *   where: {
+     *     // ... the filter for the OrderProducts we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrderProductCountArgs>(
+      args?: Subset<T, OrderProductCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrderProductCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrderProduct.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrderProductAggregateArgs>(args: Subset<T, OrderProductAggregateArgs>): Prisma.PrismaPromise<GetOrderProductAggregateType<T>>
+
+    /**
+     * Group by OrderProduct.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderProductGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrderProductGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrderProductGroupByArgs['orderBy'] }
+        : { orderBy?: OrderProductGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrderProductGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrderProductGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrderProduct model
+   */
+  readonly fields: OrderProductFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrderProduct.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrderProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrderProduct model
+   */
+  interface OrderProductFieldRefs {
+    readonly id: FieldRef<"OrderProduct", 'String'>
+    readonly orderId: FieldRef<"OrderProduct", 'String'>
+    readonly sortOrder: FieldRef<"OrderProduct", 'Int'>
+    readonly name: FieldRef<"OrderProduct", 'String'>
+    readonly weight: FieldRef<"OrderProduct", 'Decimal'>
+    readonly price: FieldRef<"OrderProduct", 'Decimal'>
+    readonly tnVedCode: FieldRef<"OrderProduct", 'String'>
+    readonly createdAt: FieldRef<"OrderProduct", 'DateTime'>
+    readonly updatedAt: FieldRef<"OrderProduct", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrderProduct findUnique
+   */
+  export type OrderProductFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderProduct to fetch.
+     */
+    where: OrderProductWhereUniqueInput
+  }
+
+  /**
+   * OrderProduct findUniqueOrThrow
+   */
+  export type OrderProductFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderProduct to fetch.
+     */
+    where: OrderProductWhereUniqueInput
+  }
+
+  /**
+   * OrderProduct findFirst
+   */
+  export type OrderProductFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderProduct to fetch.
+     */
+    where?: OrderProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderProducts to fetch.
+     */
+    orderBy?: OrderProductOrderByWithRelationInput | OrderProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrderProducts.
+     */
+    cursor?: OrderProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrderProducts.
+     */
+    distinct?: OrderProductScalarFieldEnum | OrderProductScalarFieldEnum[]
+  }
+
+  /**
+   * OrderProduct findFirstOrThrow
+   */
+  export type OrderProductFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderProduct to fetch.
+     */
+    where?: OrderProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderProducts to fetch.
+     */
+    orderBy?: OrderProductOrderByWithRelationInput | OrderProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrderProducts.
+     */
+    cursor?: OrderProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrderProducts.
+     */
+    distinct?: OrderProductScalarFieldEnum | OrderProductScalarFieldEnum[]
+  }
+
+  /**
+   * OrderProduct findMany
+   */
+  export type OrderProductFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * Filter, which OrderProducts to fetch.
+     */
+    where?: OrderProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrderProducts to fetch.
+     */
+    orderBy?: OrderProductOrderByWithRelationInput | OrderProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrderProducts.
+     */
+    cursor?: OrderProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrderProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrderProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrderProducts.
+     */
+    distinct?: OrderProductScalarFieldEnum | OrderProductScalarFieldEnum[]
+  }
+
+  /**
+   * OrderProduct create
+   */
+  export type OrderProductCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrderProduct.
+     */
+    data: XOR<OrderProductCreateInput, OrderProductUncheckedCreateInput>
+  }
+
+  /**
+   * OrderProduct createMany
+   */
+  export type OrderProductCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrderProducts.
+     */
+    data: OrderProductCreateManyInput | OrderProductCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrderProduct createManyAndReturn
+   */
+  export type OrderProductCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * The data used to create many OrderProducts.
+     */
+    data: OrderProductCreateManyInput | OrderProductCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OrderProduct update
+   */
+  export type OrderProductUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrderProduct.
+     */
+    data: XOR<OrderProductUpdateInput, OrderProductUncheckedUpdateInput>
+    /**
+     * Choose, which OrderProduct to update.
+     */
+    where: OrderProductWhereUniqueInput
+  }
+
+  /**
+   * OrderProduct updateMany
+   */
+  export type OrderProductUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrderProducts.
+     */
+    data: XOR<OrderProductUpdateManyMutationInput, OrderProductUncheckedUpdateManyInput>
+    /**
+     * Filter which OrderProducts to update
+     */
+    where?: OrderProductWhereInput
+    /**
+     * Limit how many OrderProducts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrderProduct updateManyAndReturn
+   */
+  export type OrderProductUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * The data used to update OrderProducts.
+     */
+    data: XOR<OrderProductUpdateManyMutationInput, OrderProductUncheckedUpdateManyInput>
+    /**
+     * Filter which OrderProducts to update
+     */
+    where?: OrderProductWhereInput
+    /**
+     * Limit how many OrderProducts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OrderProduct upsert
+   */
+  export type OrderProductUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrderProduct to update in case it exists.
+     */
+    where: OrderProductWhereUniqueInput
+    /**
+     * In case the OrderProduct found by the `where` argument doesn't exist, create a new OrderProduct with this data.
+     */
+    create: XOR<OrderProductCreateInput, OrderProductUncheckedCreateInput>
+    /**
+     * In case the OrderProduct was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrderProductUpdateInput, OrderProductUncheckedUpdateInput>
+  }
+
+  /**
+   * OrderProduct delete
+   */
+  export type OrderProductDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+    /**
+     * Filter which OrderProduct to delete.
+     */
+    where: OrderProductWhereUniqueInput
+  }
+
+  /**
+   * OrderProduct deleteMany
+   */
+  export type OrderProductDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrderProducts to delete
+     */
+    where?: OrderProductWhereInput
+    /**
+     * Limit how many OrderProducts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrderProduct without action
+   */
+  export type OrderProductDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderProduct
+     */
+    select?: OrderProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderProduct
+     */
+    omit?: OrderProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderProductInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Payment
+   */
+
+  export type AggregatePayment = {
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  export type PaymentAvgAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type PaymentSumAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type PaymentMinAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    amount: Decimal | null
+    currency: $Enums.PaymentCurrency | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type PaymentMaxAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    amount: Decimal | null
+    currency: $Enums.PaymentCurrency | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type PaymentCountAggregateOutputType = {
+    id: number
+    orderId: number
+    amount: number
+    currency: number
+    createdById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PaymentAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type PaymentSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type PaymentMinAggregateInputType = {
+    id?: true
+    orderId?: true
+    amount?: true
+    currency?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type PaymentMaxAggregateInputType = {
+    id?: true
+    orderId?: true
+    amount?: true
+    currency?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type PaymentCountAggregateInputType = {
+    id?: true
+    orderId?: true
+    amount?: true
+    currency?: true
+    createdById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payment to aggregate.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Payments
+    **/
+    _count?: true | PaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type GetPaymentAggregateType<T extends PaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePayment[P]>
+      : GetScalarType<T[P], AggregatePayment[P]>
+  }
+
+
+
+
+  export type PaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithAggregationInput | PaymentOrderByWithAggregationInput[]
+    by: PaymentScalarFieldEnum[] | PaymentScalarFieldEnum
+    having?: PaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentCountAggregateInputType | true
+    _avg?: PaymentAvgAggregateInputType
+    _sum?: PaymentSumAggregateInputType
+    _min?: PaymentMinAggregateInputType
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type PaymentGroupByOutputType = {
+    id: string
+    orderId: string
+    amount: Decimal
+    currency: $Enums.PaymentCurrency
+    createdById: string
+    createdAt: Date
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  type GetPaymentGroupByPayload<T extends PaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    amount?: boolean
+    currency?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    amount?: boolean
+    currency?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    amount?: boolean
+    currency?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectScalar = {
+    id?: boolean
+    orderId?: boolean
+    amount?: boolean
+    currency?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+  }
+
+  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "amount" | "currency" | "createdById" | "createdAt", ExtArgs["result"]["payment"]>
+  export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PaymentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $PaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Payment"
+    objects: {
+      order: Prisma.$OrderPayload<ExtArgs>
+      createdBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderId: string
+      amount: Prisma.Decimal
+      currency: $Enums.PaymentCurrency
+      createdById: string
+      createdAt: Date
+    }, ExtArgs["result"]["payment"]>
+    composites: {}
+  }
+
+  type PaymentGetPayload<S extends boolean | null | undefined | PaymentDefaultArgs> = $Result.GetResult<Prisma.$PaymentPayload, S>
+
+  type PaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PaymentCountAggregateInputType | true
+    }
+
+  export interface PaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Payment'], meta: { name: 'Payment' } }
+    /**
+     * Find zero or one Payment that matches the filter.
+     * @param {PaymentFindUniqueArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PaymentFindUniqueArgs>(args: SelectSubset<T, PaymentFindUniqueArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Payment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PaymentFindUniqueOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Payment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PaymentFindFirstArgs>(args?: SelectSubset<T, PaymentFindFirstArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Payment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Payments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Payments
+     * const payments = await prisma.payment.findMany()
+     * 
+     * // Get first 10 Payments
+     * const payments = await prisma.payment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentWithIdOnly = await prisma.payment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PaymentFindManyArgs>(args?: SelectSubset<T, PaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Payment.
+     * @param {PaymentCreateArgs} args - Arguments to create a Payment.
+     * @example
+     * // Create one Payment
+     * const Payment = await prisma.payment.create({
+     *   data: {
+     *     // ... data to create a Payment
+     *   }
+     * })
+     * 
+     */
+    create<T extends PaymentCreateArgs>(args: SelectSubset<T, PaymentCreateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Payments.
+     * @param {PaymentCreateManyArgs} args - Arguments to create many Payments.
+     * @example
+     * // Create many Payments
+     * const payment = await prisma.payment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PaymentCreateManyArgs>(args?: SelectSubset<T, PaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Payments and returns the data saved in the database.
+     * @param {PaymentCreateManyAndReturnArgs} args - Arguments to create many Payments.
+     * @example
+     * // Create many Payments
+     * const payment = await prisma.payment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Payments and only return the `id`
+     * const paymentWithIdOnly = await prisma.payment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Payment.
+     * @param {PaymentDeleteArgs} args - Arguments to delete one Payment.
+     * @example
+     * // Delete one Payment
+     * const Payment = await prisma.payment.delete({
+     *   where: {
+     *     // ... filter to delete one Payment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PaymentDeleteArgs>(args: SelectSubset<T, PaymentDeleteArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Payment.
+     * @param {PaymentUpdateArgs} args - Arguments to update one Payment.
+     * @example
+     * // Update one Payment
+     * const payment = await prisma.payment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PaymentUpdateArgs>(args: SelectSubset<T, PaymentUpdateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Payments.
+     * @param {PaymentDeleteManyArgs} args - Arguments to filter Payments to delete.
+     * @example
+     * // Delete a few Payments
+     * const { count } = await prisma.payment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PaymentDeleteManyArgs>(args?: SelectSubset<T, PaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PaymentUpdateManyArgs>(args: SelectSubset<T, PaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments and returns the data updated in the database.
+     * @param {PaymentUpdateManyAndReturnArgs} args - Arguments to update many Payments.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Payments and only return the `id`
+     * const paymentWithIdOnly = await prisma.payment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Payment.
+     * @param {PaymentUpsertArgs} args - Arguments to update or create a Payment.
+     * @example
+     * // Update or create a Payment
+     * const payment = await prisma.payment.upsert({
+     *   create: {
+     *     // ... data to create a Payment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Payment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PaymentUpsertArgs>(args: SelectSubset<T, PaymentUpsertArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentCountArgs} args - Arguments to filter Payments to count.
+     * @example
+     * // Count the number of Payments
+     * const count = await prisma.payment.count({
+     *   where: {
+     *     // ... the filter for the Payments we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentCountArgs>(
+      args?: Subset<T, PaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentAggregateArgs>(args: Subset<T, PaymentAggregateArgs>): Prisma.PrismaPromise<GetPaymentAggregateType<T>>
+
+    /**
+     * Group by Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Payment model
+   */
+  readonly fields: PaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Payment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Payment model
+   */
+  interface PaymentFieldRefs {
+    readonly id: FieldRef<"Payment", 'String'>
+    readonly orderId: FieldRef<"Payment", 'String'>
+    readonly amount: FieldRef<"Payment", 'Decimal'>
+    readonly currency: FieldRef<"Payment", 'PaymentCurrency'>
+    readonly createdById: FieldRef<"Payment", 'String'>
+    readonly createdAt: FieldRef<"Payment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Payment findUnique
+   */
+  export type PaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment findUniqueOrThrow
+   */
+  export type PaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment findFirst
+   */
+  export type PaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment findFirstOrThrow
+   */
+  export type PaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment findMany
+   */
+  export type PaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payments to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment create
+   */
+  export type PaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Payment.
+     */
+    data: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+  }
+
+  /**
+   * Payment createMany
+   */
+  export type PaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Payment createManyAndReturn
+   */
+  export type PaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Payment update
+   */
+  export type PaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Payment.
+     */
+    data: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    /**
+     * Choose, which Payment to update.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment updateMany
+   */
+  export type PaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Payment updateManyAndReturn
+   */
+  export type PaymentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Payment upsert
+   */
+  export type PaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Payment to update in case it exists.
+     */
+    where: PaymentWhereUniqueInput
+    /**
+     * In case the Payment found by the `where` argument doesn't exist, create a new Payment with this data.
+     */
+    create: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    /**
+     * In case the Payment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * Payment delete
+   */
+  export type PaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter which Payment to delete.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment deleteMany
+   */
+  export type PaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payments to delete
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Payment without action
+   */
+  export type PaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -12742,6 +16751,8 @@ export namespace Prisma {
     code: 'code',
     role: 'role',
     status: 'status',
+    verificationToken: 'verificationToken',
+    verificationTokenExpires: 'verificationTokenExpires',
     officeId: 'officeId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -12780,11 +16791,6 @@ export namespace Prisma {
     code: 'code',
     firstName: 'firstName',
     lastName: 'lastName',
-    hyDocumentType: 'hyDocumentType',
-    enDocumentType: 'enDocumentType',
-    ruDocumentType: 'ruDocumentType',
-    documentNumber: 'documentNumber',
-    address: 'address',
     phoneNumber: 'phoneNumber',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -12839,21 +16845,29 @@ export namespace Prisma {
     toOfficeId: 'toOfficeId',
     userId: 'userId',
     receiverId: 'receiverId',
-    productPrice: 'productPrice',
+    createdById: 'createdById',
+    guestFirstName: 'guestFirstName',
+    guestLastName: 'guestLastName',
+    guestPhoneNumber: 'guestPhoneNumber',
+    guestEmail: 'guestEmail',
+    guestHyDocumentType: 'guestHyDocumentType',
+    guestEnDocumentType: 'guestEnDocumentType',
+    guestRuDocumentType: 'guestRuDocumentType',
+    guestDocumentNumber: 'guestDocumentNumber',
+    guestIsIndividual: 'guestIsIndividual',
+    guestCompanyName: 'guestCompanyName',
+    guestTaxpayerId: 'guestTaxpayerId',
+    guestReceiverFirstName: 'guestReceiverFirstName',
+    guestReceiverLastName: 'guestReceiverLastName',
+    guestReceiverPhoneNumber: 'guestReceiverPhoneNumber',
     price: 'price',
-    pieceCount: 'pieceCount',
     currency: 'currency',
     marketName: 'marketName',
-    productDescription: 'productDescription',
     invoiceUrl: 'invoiceUrl',
     comment: 'comment',
-    tnVedCode: 'tnVedCode',
     isNew: 'isNew',
-    weight: 'weight',
-    length: 'length',
-    width: 'width',
-    height: 'height',
     tariffRateAtBooking: 'tariffRateAtBooking',
+    rate: 'rate',
     estimatedPrice: 'estimatedPrice',
     estimatedById: 'estimatedById',
     estimatedAt: 'estimatedAt',
@@ -12865,6 +16879,48 @@ export namespace Prisma {
   };
 
   export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+  export const OrderPackageScalarFieldEnum: {
+    id: 'id',
+    orderId: 'orderId',
+    sortOrder: 'sortOrder',
+    weight: 'weight',
+    length: 'length',
+    width: 'width',
+    height: 'height',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OrderPackageScalarFieldEnum = (typeof OrderPackageScalarFieldEnum)[keyof typeof OrderPackageScalarFieldEnum]
+
+
+  export const OrderProductScalarFieldEnum: {
+    id: 'id',
+    orderId: 'orderId',
+    sortOrder: 'sortOrder',
+    name: 'name',
+    weight: 'weight',
+    price: 'price',
+    tnVedCode: 'tnVedCode',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OrderProductScalarFieldEnum = (typeof OrderProductScalarFieldEnum)[keyof typeof OrderProductScalarFieldEnum]
+
+
+  export const PaymentScalarFieldEnum: {
+    id: 'id',
+    orderId: 'orderId',
+    amount: 'amount',
+    currency: 'currency',
+    createdById: 'createdById',
+    createdAt: 'createdAt'
+  };
+
+  export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -13044,6 +17100,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PaymentCurrency'
+   */
+  export type EnumPaymentCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentCurrency'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentCurrency[]'
+   */
+  export type ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentCurrency[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -13122,14 +17192,18 @@ export namespace Prisma {
     code?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
+    verificationToken?: StringNullableFilter<"User"> | string | null
+    verificationTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     officeId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     receivers?: ReceiverListRelationFilter
     orders?: OrderListRelationFilter
+    createdOrders?: OrderListRelationFilter
     estimatedOrders?: OrderListRelationFilter
     supportChat?: XOR<SupportChatNullableScalarRelationFilter, SupportChatWhereInput> | null
     office?: XOR<OfficeNullableScalarRelationFilter, OfficeWhereInput> | null
+    paymentsCreated?: PaymentListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -13152,19 +17226,24 @@ export namespace Prisma {
     code?: SortOrderInput | SortOrder
     role?: SortOrder
     status?: SortOrder
+    verificationToken?: SortOrderInput | SortOrder
+    verificationTokenExpires?: SortOrderInput | SortOrder
     officeId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     receivers?: ReceiverOrderByRelationAggregateInput
     orders?: OrderOrderByRelationAggregateInput
+    createdOrders?: OrderOrderByRelationAggregateInput
     estimatedOrders?: OrderOrderByRelationAggregateInput
     supportChat?: SupportChatOrderByWithRelationInput
     office?: OfficeOrderByWithRelationInput
+    paymentsCreated?: PaymentOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     email?: string
+    verificationToken?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
@@ -13185,15 +17264,18 @@ export namespace Prisma {
     code?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
+    verificationTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     officeId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     receivers?: ReceiverListRelationFilter
     orders?: OrderListRelationFilter
+    createdOrders?: OrderListRelationFilter
     estimatedOrders?: OrderListRelationFilter
     supportChat?: XOR<SupportChatNullableScalarRelationFilter, SupportChatWhereInput> | null
     office?: XOR<OfficeNullableScalarRelationFilter, OfficeWhereInput> | null
-  }, "id" | "email">
+    paymentsCreated?: PaymentListRelationFilter
+  }, "id" | "email" | "verificationToken">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -13215,6 +17297,8 @@ export namespace Prisma {
     code?: SortOrderInput | SortOrder
     role?: SortOrder
     status?: SortOrder
+    verificationToken?: SortOrderInput | SortOrder
+    verificationTokenExpires?: SortOrderInput | SortOrder
     officeId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -13246,6 +17330,8 @@ export namespace Prisma {
     code?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
     status?: EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
+    verificationToken?: StringNullableWithAggregatesFilter<"User"> | string | null
+    verificationTokenExpires?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     officeId?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -13383,11 +17469,6 @@ export namespace Prisma {
     code?: StringNullableFilter<"Receiver"> | string | null
     firstName?: StringNullableFilter<"Receiver"> | string | null
     lastName?: StringNullableFilter<"Receiver"> | string | null
-    hyDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    enDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    ruDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    documentNumber?: StringNullableFilter<"Receiver"> | string | null
-    address?: StringNullableFilter<"Receiver"> | string | null
     phoneNumber?: StringNullableFilter<"Receiver"> | string | null
     createdAt?: DateTimeFilter<"Receiver"> | Date | string
     updatedAt?: DateTimeFilter<"Receiver"> | Date | string
@@ -13401,11 +17482,6 @@ export namespace Prisma {
     code?: SortOrderInput | SortOrder
     firstName?: SortOrderInput | SortOrder
     lastName?: SortOrderInput | SortOrder
-    hyDocumentType?: SortOrderInput | SortOrder
-    enDocumentType?: SortOrderInput | SortOrder
-    ruDocumentType?: SortOrderInput | SortOrder
-    documentNumber?: SortOrderInput | SortOrder
-    address?: SortOrderInput | SortOrder
     phoneNumber?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -13422,11 +17498,6 @@ export namespace Prisma {
     code?: StringNullableFilter<"Receiver"> | string | null
     firstName?: StringNullableFilter<"Receiver"> | string | null
     lastName?: StringNullableFilter<"Receiver"> | string | null
-    hyDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    enDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    ruDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    documentNumber?: StringNullableFilter<"Receiver"> | string | null
-    address?: StringNullableFilter<"Receiver"> | string | null
     phoneNumber?: StringNullableFilter<"Receiver"> | string | null
     createdAt?: DateTimeFilter<"Receiver"> | Date | string
     updatedAt?: DateTimeFilter<"Receiver"> | Date | string
@@ -13440,11 +17511,6 @@ export namespace Prisma {
     code?: SortOrderInput | SortOrder
     firstName?: SortOrderInput | SortOrder
     lastName?: SortOrderInput | SortOrder
-    hyDocumentType?: SortOrderInput | SortOrder
-    enDocumentType?: SortOrderInput | SortOrder
-    ruDocumentType?: SortOrderInput | SortOrder
-    documentNumber?: SortOrderInput | SortOrder
-    address?: SortOrderInput | SortOrder
     phoneNumber?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -13462,11 +17528,6 @@ export namespace Prisma {
     code?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
     firstName?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
     lastName?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
-    hyDocumentType?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
-    enDocumentType?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
-    ruDocumentType?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
-    documentNumber?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
-    address?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
     phoneNumber?: StringNullableWithAggregatesFilter<"Receiver"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Receiver"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Receiver"> | Date | string
@@ -13701,21 +17762,29 @@ export namespace Prisma {
     toOfficeId?: StringFilter<"Order"> | string
     userId?: StringNullableFilter<"Order"> | string | null
     receiverId?: StringNullableFilter<"Order"> | string | null
-    productPrice?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    createdById?: StringNullableFilter<"Order"> | string | null
+    guestFirstName?: StringNullableFilter<"Order"> | string | null
+    guestLastName?: StringNullableFilter<"Order"> | string | null
+    guestPhoneNumber?: StringNullableFilter<"Order"> | string | null
+    guestEmail?: StringNullableFilter<"Order"> | string | null
+    guestHyDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestEnDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestRuDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestDocumentNumber?: StringNullableFilter<"Order"> | string | null
+    guestIsIndividual?: BoolFilter<"Order"> | boolean
+    guestCompanyName?: StringNullableFilter<"Order"> | string | null
+    guestTaxpayerId?: StringNullableFilter<"Order"> | string | null
+    guestReceiverFirstName?: StringNullableFilter<"Order"> | string | null
+    guestReceiverLastName?: StringNullableFilter<"Order"> | string | null
+    guestReceiverPhoneNumber?: StringNullableFilter<"Order"> | string | null
     price?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFilter<"Order"> | number
-    currency?: EnumCurrencyFilter<"Order"> | $Enums.Currency
-    marketName?: StringFilter<"Order"> | string
-    productDescription?: StringFilter<"Order"> | string
+    currency?: EnumCurrencyNullableFilter<"Order"> | $Enums.Currency | null
+    marketName?: StringNullableFilter<"Order"> | string | null
     invoiceUrl?: StringNullableFilter<"Order"> | string | null
     comment?: StringNullableFilter<"Order"> | string | null
-    tnVedCode?: StringNullableFilter<"Order"> | string | null
     isNew?: BoolFilter<"Order"> | boolean
-    weight?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    length?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    width?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    height?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
+    rate?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedById?: StringNullableFilter<"Order"> | string | null
     estimatedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -13724,6 +17793,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    packages?: OrderPackageListRelationFilter
+    products?: OrderProductListRelationFilter
+    payments?: PaymentListRelationFilter
     estimatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     fromOffice?: XOR<OfficeScalarRelationFilter, OfficeWhereInput>
     toOffice?: XOR<OfficeScalarRelationFilter, OfficeWhereInput>
@@ -13737,21 +17810,29 @@ export namespace Prisma {
     toOfficeId?: SortOrder
     userId?: SortOrderInput | SortOrder
     receiverId?: SortOrderInput | SortOrder
-    productPrice?: SortOrder
+    createdById?: SortOrderInput | SortOrder
+    guestFirstName?: SortOrderInput | SortOrder
+    guestLastName?: SortOrderInput | SortOrder
+    guestPhoneNumber?: SortOrderInput | SortOrder
+    guestEmail?: SortOrderInput | SortOrder
+    guestHyDocumentType?: SortOrderInput | SortOrder
+    guestEnDocumentType?: SortOrderInput | SortOrder
+    guestRuDocumentType?: SortOrderInput | SortOrder
+    guestDocumentNumber?: SortOrderInput | SortOrder
+    guestIsIndividual?: SortOrder
+    guestCompanyName?: SortOrderInput | SortOrder
+    guestTaxpayerId?: SortOrderInput | SortOrder
+    guestReceiverFirstName?: SortOrderInput | SortOrder
+    guestReceiverLastName?: SortOrderInput | SortOrder
+    guestReceiverPhoneNumber?: SortOrderInput | SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
-    currency?: SortOrder
-    marketName?: SortOrder
-    productDescription?: SortOrder
+    currency?: SortOrderInput | SortOrder
+    marketName?: SortOrderInput | SortOrder
     invoiceUrl?: SortOrderInput | SortOrder
     comment?: SortOrderInput | SortOrder
-    tnVedCode?: SortOrderInput | SortOrder
     isNew?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrderInput | SortOrder
+    rate?: SortOrderInput | SortOrder
     estimatedPrice?: SortOrderInput | SortOrder
     estimatedById?: SortOrderInput | SortOrder
     estimatedAt?: SortOrderInput | SortOrder
@@ -13760,6 +17841,10 @@ export namespace Prisma {
     status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    createdBy?: UserOrderByWithRelationInput
+    packages?: OrderPackageOrderByRelationAggregateInput
+    products?: OrderProductOrderByRelationAggregateInput
+    payments?: PaymentOrderByRelationAggregateInput
     estimatedBy?: UserOrderByWithRelationInput
     fromOffice?: OfficeOrderByWithRelationInput
     toOffice?: OfficeOrderByWithRelationInput
@@ -13777,21 +17862,29 @@ export namespace Prisma {
     toOfficeId?: StringFilter<"Order"> | string
     userId?: StringNullableFilter<"Order"> | string | null
     receiverId?: StringNullableFilter<"Order"> | string | null
-    productPrice?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    createdById?: StringNullableFilter<"Order"> | string | null
+    guestFirstName?: StringNullableFilter<"Order"> | string | null
+    guestLastName?: StringNullableFilter<"Order"> | string | null
+    guestPhoneNumber?: StringNullableFilter<"Order"> | string | null
+    guestEmail?: StringNullableFilter<"Order"> | string | null
+    guestHyDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestEnDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestRuDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestDocumentNumber?: StringNullableFilter<"Order"> | string | null
+    guestIsIndividual?: BoolFilter<"Order"> | boolean
+    guestCompanyName?: StringNullableFilter<"Order"> | string | null
+    guestTaxpayerId?: StringNullableFilter<"Order"> | string | null
+    guestReceiverFirstName?: StringNullableFilter<"Order"> | string | null
+    guestReceiverLastName?: StringNullableFilter<"Order"> | string | null
+    guestReceiverPhoneNumber?: StringNullableFilter<"Order"> | string | null
     price?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFilter<"Order"> | number
-    currency?: EnumCurrencyFilter<"Order"> | $Enums.Currency
-    marketName?: StringFilter<"Order"> | string
-    productDescription?: StringFilter<"Order"> | string
+    currency?: EnumCurrencyNullableFilter<"Order"> | $Enums.Currency | null
+    marketName?: StringNullableFilter<"Order"> | string | null
     invoiceUrl?: StringNullableFilter<"Order"> | string | null
     comment?: StringNullableFilter<"Order"> | string | null
-    tnVedCode?: StringNullableFilter<"Order"> | string | null
     isNew?: BoolFilter<"Order"> | boolean
-    weight?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    length?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    width?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    height?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
+    rate?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedById?: StringNullableFilter<"Order"> | string | null
     estimatedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -13799,6 +17892,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    packages?: OrderPackageListRelationFilter
+    products?: OrderProductListRelationFilter
+    payments?: PaymentListRelationFilter
     estimatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     fromOffice?: XOR<OfficeScalarRelationFilter, OfficeWhereInput>
     toOffice?: XOR<OfficeScalarRelationFilter, OfficeWhereInput>
@@ -13812,21 +17909,29 @@ export namespace Prisma {
     toOfficeId?: SortOrder
     userId?: SortOrderInput | SortOrder
     receiverId?: SortOrderInput | SortOrder
-    productPrice?: SortOrder
+    createdById?: SortOrderInput | SortOrder
+    guestFirstName?: SortOrderInput | SortOrder
+    guestLastName?: SortOrderInput | SortOrder
+    guestPhoneNumber?: SortOrderInput | SortOrder
+    guestEmail?: SortOrderInput | SortOrder
+    guestHyDocumentType?: SortOrderInput | SortOrder
+    guestEnDocumentType?: SortOrderInput | SortOrder
+    guestRuDocumentType?: SortOrderInput | SortOrder
+    guestDocumentNumber?: SortOrderInput | SortOrder
+    guestIsIndividual?: SortOrder
+    guestCompanyName?: SortOrderInput | SortOrder
+    guestTaxpayerId?: SortOrderInput | SortOrder
+    guestReceiverFirstName?: SortOrderInput | SortOrder
+    guestReceiverLastName?: SortOrderInput | SortOrder
+    guestReceiverPhoneNumber?: SortOrderInput | SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
-    currency?: SortOrder
-    marketName?: SortOrder
-    productDescription?: SortOrder
+    currency?: SortOrderInput | SortOrder
+    marketName?: SortOrderInput | SortOrder
     invoiceUrl?: SortOrderInput | SortOrder
     comment?: SortOrderInput | SortOrder
-    tnVedCode?: SortOrderInput | SortOrder
     isNew?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrderInput | SortOrder
+    rate?: SortOrderInput | SortOrder
     estimatedPrice?: SortOrderInput | SortOrder
     estimatedById?: SortOrderInput | SortOrder
     estimatedAt?: SortOrderInput | SortOrder
@@ -13851,21 +17956,29 @@ export namespace Prisma {
     toOfficeId?: StringWithAggregatesFilter<"Order"> | string
     userId?: StringNullableWithAggregatesFilter<"Order"> | string | null
     receiverId?: StringNullableWithAggregatesFilter<"Order"> | string | null
-    productPrice?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    createdById?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestFirstName?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestLastName?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestPhoneNumber?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestEmail?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestHyDocumentType?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestEnDocumentType?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestRuDocumentType?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestDocumentNumber?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestIsIndividual?: BoolWithAggregatesFilter<"Order"> | boolean
+    guestCompanyName?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestTaxpayerId?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestReceiverFirstName?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestReceiverLastName?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    guestReceiverPhoneNumber?: StringNullableWithAggregatesFilter<"Order"> | string | null
     price?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntWithAggregatesFilter<"Order"> | number
-    currency?: EnumCurrencyWithAggregatesFilter<"Order"> | $Enums.Currency
-    marketName?: StringWithAggregatesFilter<"Order"> | string
-    productDescription?: StringWithAggregatesFilter<"Order"> | string
+    currency?: EnumCurrencyNullableWithAggregatesFilter<"Order"> | $Enums.Currency | null
+    marketName?: StringNullableWithAggregatesFilter<"Order"> | string | null
     invoiceUrl?: StringNullableWithAggregatesFilter<"Order"> | string | null
     comment?: StringNullableWithAggregatesFilter<"Order"> | string | null
-    tnVedCode?: StringNullableWithAggregatesFilter<"Order"> | string | null
     isNew?: BoolWithAggregatesFilter<"Order"> | boolean
-    weight?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    length?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    width?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    height?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: DecimalNullableWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
+    rate?: DecimalNullableWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedById?: StringNullableWithAggregatesFilter<"Order"> | string | null
     estimatedAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -13874,6 +17987,225 @@ export namespace Prisma {
     status?: EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
     createdAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
+  }
+
+  export type OrderPackageWhereInput = {
+    AND?: OrderPackageWhereInput | OrderPackageWhereInput[]
+    OR?: OrderPackageWhereInput[]
+    NOT?: OrderPackageWhereInput | OrderPackageWhereInput[]
+    id?: StringFilter<"OrderPackage"> | string
+    orderId?: StringFilter<"OrderPackage"> | string
+    sortOrder?: IntFilter<"OrderPackage"> | number
+    weight?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    length?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    width?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    height?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"OrderPackage"> | Date | string
+    updatedAt?: DateTimeFilter<"OrderPackage"> | Date | string
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+  }
+
+  export type OrderPackageOrderByWithRelationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    order?: OrderOrderByWithRelationInput
+  }
+
+  export type OrderPackageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrderPackageWhereInput | OrderPackageWhereInput[]
+    OR?: OrderPackageWhereInput[]
+    NOT?: OrderPackageWhereInput | OrderPackageWhereInput[]
+    orderId?: StringFilter<"OrderPackage"> | string
+    sortOrder?: IntFilter<"OrderPackage"> | number
+    weight?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    length?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    width?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    height?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"OrderPackage"> | Date | string
+    updatedAt?: DateTimeFilter<"OrderPackage"> | Date | string
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+  }, "id">
+
+  export type OrderPackageOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OrderPackageCountOrderByAggregateInput
+    _avg?: OrderPackageAvgOrderByAggregateInput
+    _max?: OrderPackageMaxOrderByAggregateInput
+    _min?: OrderPackageMinOrderByAggregateInput
+    _sum?: OrderPackageSumOrderByAggregateInput
+  }
+
+  export type OrderPackageScalarWhereWithAggregatesInput = {
+    AND?: OrderPackageScalarWhereWithAggregatesInput | OrderPackageScalarWhereWithAggregatesInput[]
+    OR?: OrderPackageScalarWhereWithAggregatesInput[]
+    NOT?: OrderPackageScalarWhereWithAggregatesInput | OrderPackageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrderPackage"> | string
+    orderId?: StringWithAggregatesFilter<"OrderPackage"> | string
+    sortOrder?: IntWithAggregatesFilter<"OrderPackage"> | number
+    weight?: DecimalWithAggregatesFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    length?: DecimalWithAggregatesFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    width?: DecimalWithAggregatesFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    height?: DecimalWithAggregatesFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeWithAggregatesFilter<"OrderPackage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OrderPackage"> | Date | string
+  }
+
+  export type OrderProductWhereInput = {
+    AND?: OrderProductWhereInput | OrderProductWhereInput[]
+    OR?: OrderProductWhereInput[]
+    NOT?: OrderProductWhereInput | OrderProductWhereInput[]
+    id?: StringFilter<"OrderProduct"> | string
+    orderId?: StringFilter<"OrderProduct"> | string
+    sortOrder?: IntFilter<"OrderProduct"> | number
+    name?: StringFilter<"OrderProduct"> | string
+    weight?: DecimalFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string
+    price?: DecimalNullableFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: StringNullableFilter<"OrderProduct"> | string | null
+    createdAt?: DateTimeFilter<"OrderProduct"> | Date | string
+    updatedAt?: DateTimeFilter<"OrderProduct"> | Date | string
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+  }
+
+  export type OrderProductOrderByWithRelationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    name?: SortOrder
+    weight?: SortOrder
+    price?: SortOrderInput | SortOrder
+    tnVedCode?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    order?: OrderOrderByWithRelationInput
+  }
+
+  export type OrderProductWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrderProductWhereInput | OrderProductWhereInput[]
+    OR?: OrderProductWhereInput[]
+    NOT?: OrderProductWhereInput | OrderProductWhereInput[]
+    orderId?: StringFilter<"OrderProduct"> | string
+    sortOrder?: IntFilter<"OrderProduct"> | number
+    name?: StringFilter<"OrderProduct"> | string
+    weight?: DecimalFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string
+    price?: DecimalNullableFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: StringNullableFilter<"OrderProduct"> | string | null
+    createdAt?: DateTimeFilter<"OrderProduct"> | Date | string
+    updatedAt?: DateTimeFilter<"OrderProduct"> | Date | string
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+  }, "id">
+
+  export type OrderProductOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    name?: SortOrder
+    weight?: SortOrder
+    price?: SortOrderInput | SortOrder
+    tnVedCode?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OrderProductCountOrderByAggregateInput
+    _avg?: OrderProductAvgOrderByAggregateInput
+    _max?: OrderProductMaxOrderByAggregateInput
+    _min?: OrderProductMinOrderByAggregateInput
+    _sum?: OrderProductSumOrderByAggregateInput
+  }
+
+  export type OrderProductScalarWhereWithAggregatesInput = {
+    AND?: OrderProductScalarWhereWithAggregatesInput | OrderProductScalarWhereWithAggregatesInput[]
+    OR?: OrderProductScalarWhereWithAggregatesInput[]
+    NOT?: OrderProductScalarWhereWithAggregatesInput | OrderProductScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrderProduct"> | string
+    orderId?: StringWithAggregatesFilter<"OrderProduct"> | string
+    sortOrder?: IntWithAggregatesFilter<"OrderProduct"> | number
+    name?: StringWithAggregatesFilter<"OrderProduct"> | string
+    weight?: DecimalWithAggregatesFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string
+    price?: DecimalNullableWithAggregatesFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: StringNullableWithAggregatesFilter<"OrderProduct"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"OrderProduct"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OrderProduct"> | Date | string
+  }
+
+  export type PaymentWhereInput = {
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    orderId?: StringFilter<"Payment"> | string
+    amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFilter<"Payment"> | $Enums.PaymentCurrency
+    createdById?: StringFilter<"Payment"> | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type PaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    order?: OrderOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type PaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    orderId?: StringFilter<"Payment"> | string
+    amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFilter<"Payment"> | $Enums.PaymentCurrency
+    createdById?: StringFilter<"Payment"> | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type PaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    _count?: PaymentCountOrderByAggregateInput
+    _avg?: PaymentAvgOrderByAggregateInput
+    _max?: PaymentMaxOrderByAggregateInput
+    _min?: PaymentMinOrderByAggregateInput
+    _sum?: PaymentSumOrderByAggregateInput
+  }
+
+  export type PaymentScalarWhereWithAggregatesInput = {
+    AND?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    OR?: PaymentScalarWhereWithAggregatesInput[]
+    NOT?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Payment"> | string
+    orderId?: StringWithAggregatesFilter<"Payment"> | string
+    amount?: DecimalWithAggregatesFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyWithAggregatesFilter<"Payment"> | $Enums.PaymentCurrency
+    createdById?: StringWithAggregatesFilter<"Payment"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
   }
 
   export type SystemSettingCreateInput = {
@@ -13931,13 +18263,17 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatCreateNestedOneWithoutUserInput
     office?: OfficeCreateNestedOneWithoutOperatorsInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -13960,13 +18296,17 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUpdateInput = {
@@ -13989,13 +18329,17 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUpdateOneWithoutUserNestedInput
     office?: OfficeUpdateOneWithoutOperatorsNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -14018,13 +18362,17 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -14047,6 +18395,8 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14072,6 +18422,8 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -14096,6 +18448,8 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14234,11 +18588,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14252,11 +18601,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14268,11 +18612,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14286,11 +18625,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14303,11 +18637,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14318,11 +18647,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14334,11 +18658,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14584,21 +18903,28 @@ export namespace Prisma {
 
   export type OrderCreateInput = {
     id?: string
-    productPrice: Decimal | DecimalJsLike | number | string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -14606,6 +18932,10 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
     fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
     toOffice: OfficeCreateNestedOneWithoutOrdersToInput
@@ -14619,21 +18949,29 @@ export namespace Prisma {
     toOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -14642,25 +18980,35 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14668,6 +19016,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
     fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
     toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
@@ -14681,21 +19033,29 @@ export namespace Prisma {
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14704,6 +19064,9 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderCreateManyInput = {
@@ -14712,21 +19075,29 @@ export namespace Prisma {
     toOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -14739,21 +19110,28 @@ export namespace Prisma {
 
   export type OrderUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14769,21 +19147,29 @@ export namespace Prisma {
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14792,6 +19178,233 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderPackageCreateInput = {
+    id?: string
+    sortOrder?: number
+    weight: Decimal | DecimalJsLike | number | string
+    length: Decimal | DecimalJsLike | number | string
+    width: Decimal | DecimalJsLike | number | string
+    height: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OrderCreateNestedOneWithoutPackagesInput
+  }
+
+  export type OrderPackageUncheckedCreateInput = {
+    id?: string
+    orderId: string
+    sortOrder?: number
+    weight: Decimal | DecimalJsLike | number | string
+    length: Decimal | DecimalJsLike | number | string
+    width: Decimal | DecimalJsLike | number | string
+    height: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderPackageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutPackagesNestedInput
+  }
+
+  export type OrderPackageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderPackageCreateManyInput = {
+    id?: string
+    orderId: string
+    sortOrder?: number
+    weight: Decimal | DecimalJsLike | number | string
+    length: Decimal | DecimalJsLike | number | string
+    width: Decimal | DecimalJsLike | number | string
+    height: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderPackageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderPackageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderProductCreateInput = {
+    id?: string
+    sortOrder?: number
+    name: string
+    weight: Decimal | DecimalJsLike | number | string
+    price?: Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OrderCreateNestedOneWithoutProductsInput
+  }
+
+  export type OrderProductUncheckedCreateInput = {
+    id?: string
+    orderId: string
+    sortOrder?: number
+    name: string
+    weight: Decimal | DecimalJsLike | number | string
+    price?: Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderProductUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type OrderProductUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderProductCreateManyInput = {
+    id?: string
+    orderId: string
+    sortOrder?: number
+    name: string
+    weight: Decimal | DecimalJsLike | number | string
+    price?: Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderProductUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderProductUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdAt?: Date | string
+    order: OrderCreateNestedOneWithoutPaymentsInput
+    createdBy: UserCreateNestedOneWithoutPaymentsCreatedInput
+  }
+
+  export type PaymentUncheckedCreateInput = {
+    id?: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdById: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutPaymentsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutPaymentsCreatedNestedInput
+  }
+
+  export type PaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateManyInput = {
+    id?: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdById: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -14911,6 +19524,17 @@ export namespace Prisma {
     not?: NestedEnumUserStatusFilter<$PrismaModel> | $Enums.UserStatus
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -14944,6 +19568,12 @@ export namespace Prisma {
     isNot?: OfficeWhereInput | null
   }
 
+  export type PaymentListRelationFilter = {
+    every?: PaymentWhereInput
+    some?: PaymentWhereInput
+    none?: PaymentWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -14954,6 +19584,10 @@ export namespace Prisma {
   }
 
   export type OrderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PaymentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -14977,6 +19611,8 @@ export namespace Prisma {
     code?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    verificationToken?: SortOrder
+    verificationTokenExpires?: SortOrder
     officeId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -15002,6 +19638,8 @@ export namespace Prisma {
     code?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    verificationToken?: SortOrder
+    verificationTokenExpires?: SortOrder
     officeId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -15027,6 +19665,8 @@ export namespace Prisma {
     code?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    verificationToken?: SortOrder
+    verificationTokenExpires?: SortOrder
     officeId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -15076,6 +19716,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserStatusFilter<$PrismaModel>
     _max?: NestedEnumUserStatusFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -15206,11 +19860,6 @@ export namespace Prisma {
     code?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
-    hyDocumentType?: SortOrder
-    enDocumentType?: SortOrder
-    ruDocumentType?: SortOrder
-    documentNumber?: SortOrder
-    address?: SortOrder
     phoneNumber?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -15222,11 +19871,6 @@ export namespace Prisma {
     code?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
-    hyDocumentType?: SortOrder
-    enDocumentType?: SortOrder
-    ruDocumentType?: SortOrder
-    documentNumber?: SortOrder
-    address?: SortOrder
     phoneNumber?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -15238,11 +19882,6 @@ export namespace Prisma {
     code?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
-    hyDocumentType?: SortOrder
-    enDocumentType?: SortOrder
-    ruDocumentType?: SortOrder
-    documentNumber?: SortOrder
-    address?: SortOrder
     phoneNumber?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -15416,11 +20055,11 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type EnumCurrencyFilter<$PrismaModel = never> = {
-    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel>
-    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumCurrencyFilter<$PrismaModel> | $Enums.Currency
+  export type EnumCurrencyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableFilter<$PrismaModel> | $Enums.Currency | null
   }
 
   export type DecimalNullableFilter<$PrismaModel = never> = {
@@ -15432,17 +20071,6 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type EnumOrderStatusFilter<$PrismaModel = never> = {
@@ -15457,9 +20085,29 @@ export namespace Prisma {
     isNot?: UserWhereInput | null
   }
 
+  export type OrderPackageListRelationFilter = {
+    every?: OrderPackageWhereInput
+    some?: OrderPackageWhereInput
+    none?: OrderPackageWhereInput
+  }
+
+  export type OrderProductListRelationFilter = {
+    every?: OrderProductWhereInput
+    some?: OrderProductWhereInput
+    none?: OrderProductWhereInput
+  }
+
   export type ReceiverNullableScalarRelationFilter = {
     is?: ReceiverWhereInput | null
     isNot?: ReceiverWhereInput | null
+  }
+
+  export type OrderPackageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrderProductOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type OrderCountOrderByAggregateInput = {
@@ -15468,21 +20116,29 @@ export namespace Prisma {
     toOfficeId?: SortOrder
     userId?: SortOrder
     receiverId?: SortOrder
-    productPrice?: SortOrder
+    createdById?: SortOrder
+    guestFirstName?: SortOrder
+    guestLastName?: SortOrder
+    guestPhoneNumber?: SortOrder
+    guestEmail?: SortOrder
+    guestHyDocumentType?: SortOrder
+    guestEnDocumentType?: SortOrder
+    guestRuDocumentType?: SortOrder
+    guestDocumentNumber?: SortOrder
+    guestIsIndividual?: SortOrder
+    guestCompanyName?: SortOrder
+    guestTaxpayerId?: SortOrder
+    guestReceiverFirstName?: SortOrder
+    guestReceiverLastName?: SortOrder
+    guestReceiverPhoneNumber?: SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
     currency?: SortOrder
     marketName?: SortOrder
-    productDescription?: SortOrder
     invoiceUrl?: SortOrder
     comment?: SortOrder
-    tnVedCode?: SortOrder
     isNew?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrder
+    rate?: SortOrder
     estimatedPrice?: SortOrder
     estimatedById?: SortOrder
     estimatedAt?: SortOrder
@@ -15494,14 +20150,9 @@ export namespace Prisma {
   }
 
   export type OrderAvgOrderByAggregateInput = {
-    productPrice?: SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrder
+    rate?: SortOrder
     estimatedPrice?: SortOrder
   }
 
@@ -15511,21 +20162,29 @@ export namespace Prisma {
     toOfficeId?: SortOrder
     userId?: SortOrder
     receiverId?: SortOrder
-    productPrice?: SortOrder
+    createdById?: SortOrder
+    guestFirstName?: SortOrder
+    guestLastName?: SortOrder
+    guestPhoneNumber?: SortOrder
+    guestEmail?: SortOrder
+    guestHyDocumentType?: SortOrder
+    guestEnDocumentType?: SortOrder
+    guestRuDocumentType?: SortOrder
+    guestDocumentNumber?: SortOrder
+    guestIsIndividual?: SortOrder
+    guestCompanyName?: SortOrder
+    guestTaxpayerId?: SortOrder
+    guestReceiverFirstName?: SortOrder
+    guestReceiverLastName?: SortOrder
+    guestReceiverPhoneNumber?: SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
     currency?: SortOrder
     marketName?: SortOrder
-    productDescription?: SortOrder
     invoiceUrl?: SortOrder
     comment?: SortOrder
-    tnVedCode?: SortOrder
     isNew?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrder
+    rate?: SortOrder
     estimatedPrice?: SortOrder
     estimatedById?: SortOrder
     estimatedAt?: SortOrder
@@ -15542,21 +20201,29 @@ export namespace Prisma {
     toOfficeId?: SortOrder
     userId?: SortOrder
     receiverId?: SortOrder
-    productPrice?: SortOrder
+    createdById?: SortOrder
+    guestFirstName?: SortOrder
+    guestLastName?: SortOrder
+    guestPhoneNumber?: SortOrder
+    guestEmail?: SortOrder
+    guestHyDocumentType?: SortOrder
+    guestEnDocumentType?: SortOrder
+    guestRuDocumentType?: SortOrder
+    guestDocumentNumber?: SortOrder
+    guestIsIndividual?: SortOrder
+    guestCompanyName?: SortOrder
+    guestTaxpayerId?: SortOrder
+    guestReceiverFirstName?: SortOrder
+    guestReceiverLastName?: SortOrder
+    guestReceiverPhoneNumber?: SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
     currency?: SortOrder
     marketName?: SortOrder
-    productDescription?: SortOrder
     invoiceUrl?: SortOrder
     comment?: SortOrder
-    tnVedCode?: SortOrder
     isNew?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrder
+    rate?: SortOrder
     estimatedPrice?: SortOrder
     estimatedById?: SortOrder
     estimatedAt?: SortOrder
@@ -15568,25 +20235,20 @@ export namespace Prisma {
   }
 
   export type OrderSumOrderByAggregateInput = {
-    productPrice?: SortOrder
     price?: SortOrder
-    pieceCount?: SortOrder
-    weight?: SortOrder
-    length?: SortOrder
-    width?: SortOrder
-    height?: SortOrder
     tariffRateAtBooking?: SortOrder
+    rate?: SortOrder
     estimatedPrice?: SortOrder
   }
 
-  export type EnumCurrencyWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel>
-    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumCurrencyWithAggregatesFilter<$PrismaModel> | $Enums.Currency
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumCurrencyFilter<$PrismaModel>
-    _max?: NestedEnumCurrencyFilter<$PrismaModel>
+  export type EnumCurrencyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableWithAggregatesFilter<$PrismaModel> | $Enums.Currency | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumCurrencyNullableFilter<$PrismaModel>
+    _max?: NestedEnumCurrencyNullableFilter<$PrismaModel>
   }
 
   export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -15605,20 +20267,6 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
   export type EnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -15627,6 +20275,163 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type OrderScalarRelationFilter = {
+    is?: OrderWhereInput
+    isNot?: OrderWhereInput
+  }
+
+  export type OrderPackageCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrderPackageAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type OrderPackageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrderPackageMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrderPackageSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    length?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type OrderProductCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    name?: SortOrder
+    weight?: SortOrder
+    price?: SortOrder
+    tnVedCode?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrderProductAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    price?: SortOrder
+  }
+
+  export type OrderProductMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    name?: SortOrder
+    weight?: SortOrder
+    price?: SortOrder
+    tnVedCode?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrderProductMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    sortOrder?: SortOrder
+    name?: SortOrder
+    weight?: SortOrder
+    price?: SortOrder
+    tnVedCode?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrderProductSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+    weight?: SortOrder
+    price?: SortOrder
+  }
+
+  export type EnumPaymentCurrencyFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentCurrencyFilter<$PrismaModel> | $Enums.PaymentCurrency
+  }
+
+  export type PaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type PaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type EnumPaymentCurrencyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentCurrencyWithAggregatesFilter<$PrismaModel> | $Enums.PaymentCurrency
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentCurrencyFilter<$PrismaModel>
+    _max?: NestedEnumPaymentCurrencyFilter<$PrismaModel>
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -15655,6 +20460,13 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
   }
 
+  export type OrderCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<OrderCreateWithoutCreatedByInput, OrderUncheckedCreateWithoutCreatedByInput> | OrderCreateWithoutCreatedByInput[] | OrderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutCreatedByInput | OrderCreateOrConnectWithoutCreatedByInput[]
+    createMany?: OrderCreateManyCreatedByInputEnvelope
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
   export type OrderCreateNestedManyWithoutEstimatedByInput = {
     create?: XOR<OrderCreateWithoutEstimatedByInput, OrderUncheckedCreateWithoutEstimatedByInput> | OrderCreateWithoutEstimatedByInput[] | OrderUncheckedCreateWithoutEstimatedByInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutEstimatedByInput | OrderCreateOrConnectWithoutEstimatedByInput[]
@@ -15674,6 +20486,13 @@ export namespace Prisma {
     connect?: OfficeWhereUniqueInput
   }
 
+  export type PaymentCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<PaymentCreateWithoutCreatedByInput, PaymentUncheckedCreateWithoutCreatedByInput> | PaymentCreateWithoutCreatedByInput[] | PaymentUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCreatedByInput | PaymentCreateOrConnectWithoutCreatedByInput[]
+    createMany?: PaymentCreateManyCreatedByInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
   export type ReceiverUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<ReceiverCreateWithoutUserInput, ReceiverUncheckedCreateWithoutUserInput> | ReceiverCreateWithoutUserInput[] | ReceiverUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReceiverCreateOrConnectWithoutUserInput | ReceiverCreateOrConnectWithoutUserInput[]
@@ -15685,6 +20504,13 @@ export namespace Prisma {
     create?: XOR<OrderCreateWithoutUserInput, OrderUncheckedCreateWithoutUserInput> | OrderCreateWithoutUserInput[] | OrderUncheckedCreateWithoutUserInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutUserInput | OrderCreateOrConnectWithoutUserInput[]
     createMany?: OrderCreateManyUserInputEnvelope
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type OrderUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<OrderCreateWithoutCreatedByInput, OrderUncheckedCreateWithoutCreatedByInput> | OrderCreateWithoutCreatedByInput[] | OrderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutCreatedByInput | OrderCreateOrConnectWithoutCreatedByInput[]
+    createMany?: OrderCreateManyCreatedByInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
   }
 
@@ -15701,6 +20527,13 @@ export namespace Prisma {
     connect?: SupportChatWhereUniqueInput
   }
 
+  export type PaymentUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<PaymentCreateWithoutCreatedByInput, PaymentUncheckedCreateWithoutCreatedByInput> | PaymentCreateWithoutCreatedByInput[] | PaymentUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCreatedByInput | PaymentCreateOrConnectWithoutCreatedByInput[]
+    createMany?: PaymentCreateManyCreatedByInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
   }
@@ -15715,6 +20548,10 @@ export namespace Prisma {
 
   export type EnumUserStatusFieldUpdateOperationsInput = {
     set?: $Enums.UserStatus
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -15746,6 +20583,20 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
     update?: OrderUpdateWithWhereUniqueWithoutUserInput | OrderUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: OrderUpdateManyWithWhereWithoutUserInput | OrderUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type OrderUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<OrderCreateWithoutCreatedByInput, OrderUncheckedCreateWithoutCreatedByInput> | OrderCreateWithoutCreatedByInput[] | OrderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutCreatedByInput | OrderCreateOrConnectWithoutCreatedByInput[]
+    upsert?: OrderUpsertWithWhereUniqueWithoutCreatedByInput | OrderUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: OrderCreateManyCreatedByInputEnvelope
+    set?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    disconnect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    delete?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    update?: OrderUpdateWithWhereUniqueWithoutCreatedByInput | OrderUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: OrderUpdateManyWithWhereWithoutCreatedByInput | OrderUpdateManyWithWhereWithoutCreatedByInput[]
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
@@ -15783,6 +20634,20 @@ export namespace Prisma {
     update?: XOR<XOR<OfficeUpdateToOneWithWhereWithoutOperatorsInput, OfficeUpdateWithoutOperatorsInput>, OfficeUncheckedUpdateWithoutOperatorsInput>
   }
 
+  export type PaymentUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<PaymentCreateWithoutCreatedByInput, PaymentUncheckedCreateWithoutCreatedByInput> | PaymentCreateWithoutCreatedByInput[] | PaymentUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCreatedByInput | PaymentCreateOrConnectWithoutCreatedByInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutCreatedByInput | PaymentUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: PaymentCreateManyCreatedByInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutCreatedByInput | PaymentUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutCreatedByInput | PaymentUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
   export type ReceiverUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<ReceiverCreateWithoutUserInput, ReceiverUncheckedCreateWithoutUserInput> | ReceiverCreateWithoutUserInput[] | ReceiverUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReceiverCreateOrConnectWithoutUserInput | ReceiverCreateOrConnectWithoutUserInput[]
@@ -15811,6 +20676,20 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
+  export type OrderUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<OrderCreateWithoutCreatedByInput, OrderUncheckedCreateWithoutCreatedByInput> | OrderCreateWithoutCreatedByInput[] | OrderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutCreatedByInput | OrderCreateOrConnectWithoutCreatedByInput[]
+    upsert?: OrderUpsertWithWhereUniqueWithoutCreatedByInput | OrderUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: OrderCreateManyCreatedByInputEnvelope
+    set?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    disconnect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    delete?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    update?: OrderUpdateWithWhereUniqueWithoutCreatedByInput | OrderUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: OrderUpdateManyWithWhereWithoutCreatedByInput | OrderUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
   export type OrderUncheckedUpdateManyWithoutEstimatedByNestedInput = {
     create?: XOR<OrderCreateWithoutEstimatedByInput, OrderUncheckedCreateWithoutEstimatedByInput> | OrderCreateWithoutEstimatedByInput[] | OrderUncheckedCreateWithoutEstimatedByInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutEstimatedByInput | OrderCreateOrConnectWithoutEstimatedByInput[]
@@ -15833,6 +20712,20 @@ export namespace Prisma {
     delete?: SupportChatWhereInput | boolean
     connect?: SupportChatWhereUniqueInput
     update?: XOR<XOR<SupportChatUpdateToOneWithWhereWithoutUserInput, SupportChatUpdateWithoutUserInput>, SupportChatUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<PaymentCreateWithoutCreatedByInput, PaymentUncheckedCreateWithoutCreatedByInput> | PaymentCreateWithoutCreatedByInput[] | PaymentUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCreatedByInput | PaymentCreateOrConnectWithoutCreatedByInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutCreatedByInput | PaymentUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: PaymentCreateManyCreatedByInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutCreatedByInput | PaymentUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutCreatedByInput | PaymentUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSupportChatInput = {
@@ -16271,6 +21164,33 @@ export namespace Prisma {
     update?: XOR<XOR<OfficeUpdateToOneWithWhereWithoutIncomingTariffsInput, OfficeUpdateWithoutIncomingTariffsInput>, OfficeUncheckedUpdateWithoutIncomingTariffsInput>
   }
 
+  export type UserCreateNestedOneWithoutCreatedOrdersInput = {
+    create?: XOR<UserCreateWithoutCreatedOrdersInput, UserUncheckedCreateWithoutCreatedOrdersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedOrdersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type OrderPackageCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput> | OrderPackageCreateWithoutOrderInput[] | OrderPackageUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderPackageCreateOrConnectWithoutOrderInput | OrderPackageCreateOrConnectWithoutOrderInput[]
+    createMany?: OrderPackageCreateManyOrderInputEnvelope
+    connect?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+  }
+
+  export type OrderProductCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OrderProductCreateWithoutOrderInput, OrderProductUncheckedCreateWithoutOrderInput> | OrderProductCreateWithoutOrderInput[] | OrderProductUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderProductCreateOrConnectWithoutOrderInput | OrderProductCreateOrConnectWithoutOrderInput[]
+    createMany?: OrderProductCreateManyOrderInputEnvelope
+    connect?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+  }
+
+  export type PaymentCreateNestedManyWithoutOrderInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
   export type UserCreateNestedOneWithoutEstimatedOrdersInput = {
     create?: XOR<UserCreateWithoutEstimatedOrdersInput, UserUncheckedCreateWithoutEstimatedOrdersInput>
     connectOrCreate?: UserCreateOrConnectWithoutEstimatedOrdersInput
@@ -16301,8 +21221,29 @@ export namespace Prisma {
     connect?: ReceiverWhereUniqueInput
   }
 
-  export type EnumCurrencyFieldUpdateOperationsInput = {
-    set?: $Enums.Currency
+  export type OrderPackageUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput> | OrderPackageCreateWithoutOrderInput[] | OrderPackageUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderPackageCreateOrConnectWithoutOrderInput | OrderPackageCreateOrConnectWithoutOrderInput[]
+    createMany?: OrderPackageCreateManyOrderInputEnvelope
+    connect?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+  }
+
+  export type OrderProductUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OrderProductCreateWithoutOrderInput, OrderProductUncheckedCreateWithoutOrderInput> | OrderProductCreateWithoutOrderInput[] | OrderProductUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderProductCreateOrConnectWithoutOrderInput | OrderProductCreateOrConnectWithoutOrderInput[]
+    createMany?: OrderProductCreateManyOrderInputEnvelope
+    connect?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type NullableEnumCurrencyFieldUpdateOperationsInput = {
+    set?: $Enums.Currency | null
   }
 
   export type NullableDecimalFieldUpdateOperationsInput = {
@@ -16313,12 +21254,60 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type EnumOrderStatusFieldUpdateOperationsInput = {
     set?: $Enums.OrderStatus
+  }
+
+  export type UserUpdateOneWithoutCreatedOrdersNestedInput = {
+    create?: XOR<UserCreateWithoutCreatedOrdersInput, UserUncheckedCreateWithoutCreatedOrdersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedOrdersInput
+    upsert?: UserUpsertWithoutCreatedOrdersInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreatedOrdersInput, UserUpdateWithoutCreatedOrdersInput>, UserUncheckedUpdateWithoutCreatedOrdersInput>
+  }
+
+  export type OrderPackageUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput> | OrderPackageCreateWithoutOrderInput[] | OrderPackageUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderPackageCreateOrConnectWithoutOrderInput | OrderPackageCreateOrConnectWithoutOrderInput[]
+    upsert?: OrderPackageUpsertWithWhereUniqueWithoutOrderInput | OrderPackageUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OrderPackageCreateManyOrderInputEnvelope
+    set?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    disconnect?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    delete?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    connect?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    update?: OrderPackageUpdateWithWhereUniqueWithoutOrderInput | OrderPackageUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OrderPackageUpdateManyWithWhereWithoutOrderInput | OrderPackageUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OrderPackageScalarWhereInput | OrderPackageScalarWhereInput[]
+  }
+
+  export type OrderProductUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OrderProductCreateWithoutOrderInput, OrderProductUncheckedCreateWithoutOrderInput> | OrderProductCreateWithoutOrderInput[] | OrderProductUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderProductCreateOrConnectWithoutOrderInput | OrderProductCreateOrConnectWithoutOrderInput[]
+    upsert?: OrderProductUpsertWithWhereUniqueWithoutOrderInput | OrderProductUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OrderProductCreateManyOrderInputEnvelope
+    set?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    disconnect?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    delete?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    connect?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    update?: OrderProductUpdateWithWhereUniqueWithoutOrderInput | OrderProductUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OrderProductUpdateManyWithWhereWithoutOrderInput | OrderProductUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OrderProductScalarWhereInput | OrderProductScalarWhereInput[]
+  }
+
+  export type PaymentUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutOrderInput | PaymentUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutOrderInput | PaymentUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutOrderInput | PaymentUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type UserUpdateOneWithoutEstimatedOrdersNestedInput = {
@@ -16365,6 +21354,108 @@ export namespace Prisma {
     delete?: ReceiverWhereInput | boolean
     connect?: ReceiverWhereUniqueInput
     update?: XOR<XOR<ReceiverUpdateToOneWithWhereWithoutOrdersInput, ReceiverUpdateWithoutOrdersInput>, ReceiverUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type OrderPackageUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput> | OrderPackageCreateWithoutOrderInput[] | OrderPackageUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderPackageCreateOrConnectWithoutOrderInput | OrderPackageCreateOrConnectWithoutOrderInput[]
+    upsert?: OrderPackageUpsertWithWhereUniqueWithoutOrderInput | OrderPackageUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OrderPackageCreateManyOrderInputEnvelope
+    set?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    disconnect?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    delete?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    connect?: OrderPackageWhereUniqueInput | OrderPackageWhereUniqueInput[]
+    update?: OrderPackageUpdateWithWhereUniqueWithoutOrderInput | OrderPackageUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OrderPackageUpdateManyWithWhereWithoutOrderInput | OrderPackageUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OrderPackageScalarWhereInput | OrderPackageScalarWhereInput[]
+  }
+
+  export type OrderProductUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OrderProductCreateWithoutOrderInput, OrderProductUncheckedCreateWithoutOrderInput> | OrderProductCreateWithoutOrderInput[] | OrderProductUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderProductCreateOrConnectWithoutOrderInput | OrderProductCreateOrConnectWithoutOrderInput[]
+    upsert?: OrderProductUpsertWithWhereUniqueWithoutOrderInput | OrderProductUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OrderProductCreateManyOrderInputEnvelope
+    set?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    disconnect?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    delete?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    connect?: OrderProductWhereUniqueInput | OrderProductWhereUniqueInput[]
+    update?: OrderProductUpdateWithWhereUniqueWithoutOrderInput | OrderProductUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OrderProductUpdateManyWithWhereWithoutOrderInput | OrderProductUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OrderProductScalarWhereInput | OrderProductScalarWhereInput[]
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutOrderInput | PaymentUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutOrderInput | PaymentUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutOrderInput | PaymentUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type OrderCreateNestedOneWithoutPackagesInput = {
+    create?: XOR<OrderCreateWithoutPackagesInput, OrderUncheckedCreateWithoutPackagesInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutPackagesInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type OrderUpdateOneRequiredWithoutPackagesNestedInput = {
+    create?: XOR<OrderCreateWithoutPackagesInput, OrderUncheckedCreateWithoutPackagesInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutPackagesInput
+    upsert?: OrderUpsertWithoutPackagesInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutPackagesInput, OrderUpdateWithoutPackagesInput>, OrderUncheckedUpdateWithoutPackagesInput>
+  }
+
+  export type OrderCreateNestedOneWithoutProductsInput = {
+    create?: XOR<OrderCreateWithoutProductsInput, OrderUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutProductsInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type OrderUpdateOneRequiredWithoutProductsNestedInput = {
+    create?: XOR<OrderCreateWithoutProductsInput, OrderUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutProductsInput
+    upsert?: OrderUpsertWithoutProductsInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutProductsInput, OrderUpdateWithoutProductsInput>, OrderUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type OrderCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutPaymentsInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutPaymentsCreatedInput = {
+    create?: XOR<UserCreateWithoutPaymentsCreatedInput, UserUncheckedCreateWithoutPaymentsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPaymentsCreatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumPaymentCurrencyFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentCurrency
+  }
+
+  export type OrderUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutPaymentsInput
+    upsert?: OrderUpsertWithoutPaymentsInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutPaymentsInput, OrderUpdateWithoutPaymentsInput>, OrderUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutPaymentsCreatedNestedInput = {
+    create?: XOR<UserCreateWithoutPaymentsCreatedInput, UserUncheckedCreateWithoutPaymentsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPaymentsCreatedInput
+    upsert?: UserUpsertWithoutPaymentsCreatedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPaymentsCreatedInput, UserUpdateWithoutPaymentsCreatedInput>, UserUncheckedUpdateWithoutPaymentsCreatedInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -16469,6 +21560,17 @@ export namespace Prisma {
     not?: NestedEnumUserStatusFilter<$PrismaModel> | $Enums.UserStatus
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -16534,6 +21636,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserStatusFilter<$PrismaModel>
     _max?: NestedEnumUserStatusFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -16611,11 +21727,11 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type NestedEnumCurrencyFilter<$PrismaModel = never> = {
-    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel>
-    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumCurrencyFilter<$PrismaModel> | $Enums.Currency
+  export type NestedEnumCurrencyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableFilter<$PrismaModel> | $Enums.Currency | null
   }
 
   export type NestedDecimalNullableFilter<$PrismaModel = never> = {
@@ -16629,17 +21745,6 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -16647,14 +21752,14 @@ export namespace Prisma {
     not?: NestedEnumOrderStatusFilter<$PrismaModel> | $Enums.OrderStatus
   }
 
-  export type NestedEnumCurrencyWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel>
-    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumCurrencyWithAggregatesFilter<$PrismaModel> | $Enums.Currency
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumCurrencyFilter<$PrismaModel>
-    _max?: NestedEnumCurrencyFilter<$PrismaModel>
+  export type NestedEnumCurrencyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableWithAggregatesFilter<$PrismaModel> | $Enums.Currency | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumCurrencyNullableFilter<$PrismaModel>
+    _max?: NestedEnumCurrencyNullableFilter<$PrismaModel>
   }
 
   export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -16673,20 +21778,6 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
   export type NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -16697,16 +21788,28 @@ export namespace Prisma {
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumPaymentCurrencyFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentCurrencyFilter<$PrismaModel> | $Enums.PaymentCurrency
+  }
+
+  export type NestedEnumPaymentCurrencyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentCurrencyWithAggregatesFilter<$PrismaModel> | $Enums.PaymentCurrency
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentCurrencyFilter<$PrismaModel>
+    _max?: NestedEnumPaymentCurrencyFilter<$PrismaModel>
+  }
+
   export type ReceiverCreateWithoutUserInput = {
     id?: string
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -16718,11 +21821,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -16741,21 +21839,28 @@ export namespace Prisma {
 
   export type OrderCreateWithoutUserInput = {
     id?: string
-    productPrice: Decimal | DecimalJsLike | number | string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -16763,6 +21868,10 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
     fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
     toOffice: OfficeCreateNestedOneWithoutOrdersToInput
@@ -16774,21 +21883,29 @@ export namespace Prisma {
     fromOfficeId: string
     toOfficeId: string
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -16797,6 +21914,9 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutUserInput = {
@@ -16809,23 +21929,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type OrderCreateWithoutEstimatedByInput = {
+  export type OrderCreateWithoutCreatedByInput = {
     id?: string
-    productPrice: Decimal | DecimalJsLike | number | string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -16833,6 +21960,102 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
+    fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
+    toOffice: OfficeCreateNestedOneWithoutOrdersToInput
+    user?: UserCreateNestedOneWithoutOrdersInput
+    receiver?: ReceiverCreateNestedOneWithoutOrdersInput
+  }
+
+  export type OrderUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutCreatedByInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutCreatedByInput, OrderUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type OrderCreateManyCreatedByInputEnvelope = {
+    data: OrderCreateManyCreatedByInput | OrderCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrderCreateWithoutEstimatedByInput = {
+    id?: string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
     fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
     toOffice: OfficeCreateNestedOneWithoutOrdersToInput
     user?: UserCreateNestedOneWithoutOrdersInput
@@ -16845,21 +22068,29 @@ export namespace Prisma {
     toOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -16867,6 +22098,9 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutEstimatedByInput = {
@@ -16937,6 +22171,32 @@ export namespace Prisma {
     create: XOR<OfficeCreateWithoutOperatorsInput, OfficeUncheckedCreateWithoutOperatorsInput>
   }
 
+  export type PaymentCreateWithoutCreatedByInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdAt?: Date | string
+    order: OrderCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutCreatedByInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutCreatedByInput, PaymentUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type PaymentCreateManyCreatedByInputEnvelope = {
+    data: PaymentCreateManyCreatedByInput | PaymentCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ReceiverUpsertWithWhereUniqueWithoutUserInput = {
     where: ReceiverWhereUniqueInput
     update: XOR<ReceiverUpdateWithoutUserInput, ReceiverUncheckedUpdateWithoutUserInput>
@@ -16962,11 +22222,6 @@ export namespace Prisma {
     code?: StringNullableFilter<"Receiver"> | string | null
     firstName?: StringNullableFilter<"Receiver"> | string | null
     lastName?: StringNullableFilter<"Receiver"> | string | null
-    hyDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    enDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    ruDocumentType?: StringNullableFilter<"Receiver"> | string | null
-    documentNumber?: StringNullableFilter<"Receiver"> | string | null
-    address?: StringNullableFilter<"Receiver"> | string | null
     phoneNumber?: StringNullableFilter<"Receiver"> | string | null
     createdAt?: DateTimeFilter<"Receiver"> | Date | string
     updatedAt?: DateTimeFilter<"Receiver"> | Date | string
@@ -16997,21 +22252,29 @@ export namespace Prisma {
     toOfficeId?: StringFilter<"Order"> | string
     userId?: StringNullableFilter<"Order"> | string | null
     receiverId?: StringNullableFilter<"Order"> | string | null
-    productPrice?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    createdById?: StringNullableFilter<"Order"> | string | null
+    guestFirstName?: StringNullableFilter<"Order"> | string | null
+    guestLastName?: StringNullableFilter<"Order"> | string | null
+    guestPhoneNumber?: StringNullableFilter<"Order"> | string | null
+    guestEmail?: StringNullableFilter<"Order"> | string | null
+    guestHyDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestEnDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestRuDocumentType?: StringNullableFilter<"Order"> | string | null
+    guestDocumentNumber?: StringNullableFilter<"Order"> | string | null
+    guestIsIndividual?: BoolFilter<"Order"> | boolean
+    guestCompanyName?: StringNullableFilter<"Order"> | string | null
+    guestTaxpayerId?: StringNullableFilter<"Order"> | string | null
+    guestReceiverFirstName?: StringNullableFilter<"Order"> | string | null
+    guestReceiverLastName?: StringNullableFilter<"Order"> | string | null
+    guestReceiverPhoneNumber?: StringNullableFilter<"Order"> | string | null
     price?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFilter<"Order"> | number
-    currency?: EnumCurrencyFilter<"Order"> | $Enums.Currency
-    marketName?: StringFilter<"Order"> | string
-    productDescription?: StringFilter<"Order"> | string
+    currency?: EnumCurrencyNullableFilter<"Order"> | $Enums.Currency | null
+    marketName?: StringNullableFilter<"Order"> | string | null
     invoiceUrl?: StringNullableFilter<"Order"> | string | null
     comment?: StringNullableFilter<"Order"> | string | null
-    tnVedCode?: StringNullableFilter<"Order"> | string | null
     isNew?: BoolFilter<"Order"> | boolean
-    weight?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    length?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    width?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
-    height?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
+    rate?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedById?: StringNullableFilter<"Order"> | string | null
     estimatedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -17020,6 +22283,22 @@ export namespace Prisma {
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
+  }
+
+  export type OrderUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: OrderWhereUniqueInput
+    update: XOR<OrderUpdateWithoutCreatedByInput, OrderUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<OrderCreateWithoutCreatedByInput, OrderUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type OrderUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: OrderWhereUniqueInput
+    data: XOR<OrderUpdateWithoutCreatedByInput, OrderUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type OrderUpdateManyWithWhereWithoutCreatedByInput = {
+    where: OrderScalarWhereInput
+    data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutCreatedByInput>
   }
 
   export type OrderUpsertWithWhereUniqueWithoutEstimatedByInput = {
@@ -17108,6 +22387,34 @@ export namespace Prisma {
     incomingTariffs?: TariffUncheckedUpdateManyWithoutToOfficeNestedInput
   }
 
+  export type PaymentUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutCreatedByInput, PaymentUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<PaymentCreateWithoutCreatedByInput, PaymentUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutCreatedByInput, PaymentUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutCreatedByInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type PaymentScalarWhereInput = {
+    AND?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    OR?: PaymentScalarWhereInput[]
+    NOT?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    orderId?: StringFilter<"Payment"> | string
+    amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFilter<"Payment"> | $Enums.PaymentCurrency
+    createdById?: StringFilter<"Payment"> | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+  }
+
   export type UserCreateWithoutSupportChatInput = {
     id?: string
     email: string
@@ -17128,12 +22435,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
     office?: OfficeCreateNestedOneWithoutOperatorsInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutSupportChatInput = {
@@ -17156,12 +22467,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutSupportChatInput = {
@@ -17228,12 +22543,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
     office?: OfficeUpdateOneWithoutOperatorsNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSupportChatInput = {
@@ -17256,12 +22575,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type SupportMessageUpsertWithWhereUniqueWithoutChatInput = {
@@ -17361,12 +22684,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatCreateNestedOneWithoutUserInput
     office?: OfficeCreateNestedOneWithoutOperatorsInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutReceiversInput = {
@@ -17389,12 +22716,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutReceiversInput = {
@@ -17404,21 +22735,28 @@ export namespace Prisma {
 
   export type OrderCreateWithoutReceiverInput = {
     id?: string
-    productPrice: Decimal | DecimalJsLike | number | string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -17426,6 +22764,10 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
     fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
     toOffice: OfficeCreateNestedOneWithoutOrdersToInput
@@ -17437,21 +22779,29 @@ export namespace Prisma {
     fromOfficeId: string
     toOfficeId: string
     userId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -17460,6 +22810,9 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutReceiverInput = {
@@ -17503,12 +22856,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUpdateOneWithoutUserNestedInput
     office?: OfficeUpdateOneWithoutOperatorsNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReceiversInput = {
@@ -17531,12 +22888,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type OrderUpsertWithWhereUniqueWithoutReceiverInput = {
@@ -17673,12 +23034,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOfficeInput = {
@@ -17701,12 +23066,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOfficeInput = {
@@ -17721,21 +23090,28 @@ export namespace Prisma {
 
   export type OrderCreateWithoutFromOfficeInput = {
     id?: string
-    productPrice: Decimal | DecimalJsLike | number | string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -17743,6 +23119,10 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
     toOffice: OfficeCreateNestedOneWithoutOrdersToInput
     user?: UserCreateNestedOneWithoutOrdersInput
@@ -17754,21 +23134,29 @@ export namespace Prisma {
     toOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -17777,6 +23165,9 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutFromOfficeInput = {
@@ -17791,21 +23182,28 @@ export namespace Prisma {
 
   export type OrderCreateWithoutToOfficeInput = {
     id?: string
-    productPrice: Decimal | DecimalJsLike | number | string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -17813,6 +23211,10 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
     fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
     user?: UserCreateNestedOneWithoutOrdersInput
@@ -17824,21 +23226,29 @@ export namespace Prisma {
     fromOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -17847,6 +23257,9 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutToOfficeInput = {
@@ -17981,6 +23394,8 @@ export namespace Prisma {
     code?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
+    verificationToken?: StringNullableFilter<"User"> | string | null
+    verificationTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     officeId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -18222,6 +23637,165 @@ export namespace Prisma {
     outgoingTariffs?: TariffUncheckedUpdateManyWithoutFromOfficeNestedInput
   }
 
+  export type UserCreateWithoutCreatedOrdersInput = {
+    id?: string
+    email: string
+    password: string
+    firstName?: string | null
+    lastName?: string | null
+    isIndividual?: boolean
+    isSupporter?: boolean
+    hyDocumentType?: string | null
+    enDocumentType?: string | null
+    ruDocumentType?: string | null
+    documentNumber?: string | null
+    companyName?: string | null
+    taxpayerId?: string | null
+    address?: string | null
+    phoneNumber?: string | null
+    telegramChatId?: string | null
+    code?: string | null
+    role?: $Enums.Role
+    status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    receivers?: ReceiverCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
+    supportChat?: SupportChatCreateNestedOneWithoutUserInput
+    office?: OfficeCreateNestedOneWithoutOperatorsInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutCreatedOrdersInput = {
+    id?: string
+    email: string
+    password: string
+    firstName?: string | null
+    lastName?: string | null
+    isIndividual?: boolean
+    isSupporter?: boolean
+    hyDocumentType?: string | null
+    enDocumentType?: string | null
+    ruDocumentType?: string | null
+    documentNumber?: string | null
+    companyName?: string | null
+    taxpayerId?: string | null
+    address?: string | null
+    phoneNumber?: string | null
+    telegramChatId?: string | null
+    code?: string | null
+    role?: $Enums.Role
+    status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
+    officeId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
+    supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutCreatedOrdersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCreatedOrdersInput, UserUncheckedCreateWithoutCreatedOrdersInput>
+  }
+
+  export type OrderPackageCreateWithoutOrderInput = {
+    id?: string
+    sortOrder?: number
+    weight: Decimal | DecimalJsLike | number | string
+    length: Decimal | DecimalJsLike | number | string
+    width: Decimal | DecimalJsLike | number | string
+    height: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderPackageUncheckedCreateWithoutOrderInput = {
+    id?: string
+    sortOrder?: number
+    weight: Decimal | DecimalJsLike | number | string
+    length: Decimal | DecimalJsLike | number | string
+    width: Decimal | DecimalJsLike | number | string
+    height: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderPackageCreateOrConnectWithoutOrderInput = {
+    where: OrderPackageWhereUniqueInput
+    create: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OrderPackageCreateManyOrderInputEnvelope = {
+    data: OrderPackageCreateManyOrderInput | OrderPackageCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrderProductCreateWithoutOrderInput = {
+    id?: string
+    sortOrder?: number
+    name: string
+    weight: Decimal | DecimalJsLike | number | string
+    price?: Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderProductUncheckedCreateWithoutOrderInput = {
+    id?: string
+    sortOrder?: number
+    name: string
+    weight: Decimal | DecimalJsLike | number | string
+    price?: Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderProductCreateOrConnectWithoutOrderInput = {
+    where: OrderProductWhereUniqueInput
+    create: XOR<OrderProductCreateWithoutOrderInput, OrderProductUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OrderProductCreateManyOrderInputEnvelope = {
+    data: OrderProductCreateManyOrderInput | OrderProductCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentCreateWithoutOrderInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutPaymentsCreatedInput
+  }
+
+  export type PaymentUncheckedCreateWithoutOrderInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdById: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
+  }
+
+  export type PaymentCreateManyOrderInputEnvelope = {
+    data: PaymentCreateManyOrderInput | PaymentCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserCreateWithoutEstimatedOrdersInput = {
     id?: string
     email: string
@@ -18242,12 +23816,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
     supportChat?: SupportChatCreateNestedOneWithoutUserInput
     office?: OfficeCreateNestedOneWithoutOperatorsInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEstimatedOrdersInput = {
@@ -18270,12 +23848,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
     supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEstimatedOrdersInput = {
@@ -18377,12 +23959,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatCreateNestedOneWithoutUserInput
     office?: OfficeCreateNestedOneWithoutOperatorsInput
+    paymentsCreated?: PaymentCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -18405,12 +23991,16 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
     estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
     supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+    paymentsCreated?: PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -18423,11 +24013,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -18440,11 +24025,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -18453,6 +24033,159 @@ export namespace Prisma {
   export type ReceiverCreateOrConnectWithoutOrdersInput = {
     where: ReceiverWhereUniqueInput
     create: XOR<ReceiverCreateWithoutOrdersInput, ReceiverUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type UserUpsertWithoutCreatedOrdersInput = {
+    update: XOR<UserUpdateWithoutCreatedOrdersInput, UserUncheckedUpdateWithoutCreatedOrdersInput>
+    create: XOR<UserCreateWithoutCreatedOrdersInput, UserUncheckedCreateWithoutCreatedOrdersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCreatedOrdersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCreatedOrdersInput, UserUncheckedUpdateWithoutCreatedOrdersInput>
+  }
+
+  export type UserUpdateWithoutCreatedOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    isIndividual?: BoolFieldUpdateOperationsInput | boolean
+    isSupporter?: BoolFieldUpdateOperationsInput | boolean
+    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    taxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    telegramChatId?: NullableStringFieldUpdateOperationsInput | string | null
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivers?: ReceiverUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
+    supportChat?: SupportChatUpdateOneWithoutUserNestedInput
+    office?: OfficeUpdateOneWithoutOperatorsNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCreatedOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    isIndividual?: BoolFieldUpdateOperationsInput | boolean
+    isSupporter?: BoolFieldUpdateOperationsInput | boolean
+    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    taxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    telegramChatId?: NullableStringFieldUpdateOperationsInput | string | null
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    officeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
+    supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type OrderPackageUpsertWithWhereUniqueWithoutOrderInput = {
+    where: OrderPackageWhereUniqueInput
+    update: XOR<OrderPackageUpdateWithoutOrderInput, OrderPackageUncheckedUpdateWithoutOrderInput>
+    create: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OrderPackageUpdateWithWhereUniqueWithoutOrderInput = {
+    where: OrderPackageWhereUniqueInput
+    data: XOR<OrderPackageUpdateWithoutOrderInput, OrderPackageUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type OrderPackageUpdateManyWithWhereWithoutOrderInput = {
+    where: OrderPackageScalarWhereInput
+    data: XOR<OrderPackageUpdateManyMutationInput, OrderPackageUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type OrderPackageScalarWhereInput = {
+    AND?: OrderPackageScalarWhereInput | OrderPackageScalarWhereInput[]
+    OR?: OrderPackageScalarWhereInput[]
+    NOT?: OrderPackageScalarWhereInput | OrderPackageScalarWhereInput[]
+    id?: StringFilter<"OrderPackage"> | string
+    orderId?: StringFilter<"OrderPackage"> | string
+    sortOrder?: IntFilter<"OrderPackage"> | number
+    weight?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    length?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    width?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    height?: DecimalFilter<"OrderPackage"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"OrderPackage"> | Date | string
+    updatedAt?: DateTimeFilter<"OrderPackage"> | Date | string
+  }
+
+  export type OrderProductUpsertWithWhereUniqueWithoutOrderInput = {
+    where: OrderProductWhereUniqueInput
+    update: XOR<OrderProductUpdateWithoutOrderInput, OrderProductUncheckedUpdateWithoutOrderInput>
+    create: XOR<OrderProductCreateWithoutOrderInput, OrderProductUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OrderProductUpdateWithWhereUniqueWithoutOrderInput = {
+    where: OrderProductWhereUniqueInput
+    data: XOR<OrderProductUpdateWithoutOrderInput, OrderProductUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type OrderProductUpdateManyWithWhereWithoutOrderInput = {
+    where: OrderProductScalarWhereInput
+    data: XOR<OrderProductUpdateManyMutationInput, OrderProductUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type OrderProductScalarWhereInput = {
+    AND?: OrderProductScalarWhereInput | OrderProductScalarWhereInput[]
+    OR?: OrderProductScalarWhereInput[]
+    NOT?: OrderProductScalarWhereInput | OrderProductScalarWhereInput[]
+    id?: StringFilter<"OrderProduct"> | string
+    orderId?: StringFilter<"OrderProduct"> | string
+    sortOrder?: IntFilter<"OrderProduct"> | number
+    name?: StringFilter<"OrderProduct"> | string
+    weight?: DecimalFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string
+    price?: DecimalNullableFilter<"OrderProduct"> | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: StringNullableFilter<"OrderProduct"> | string | null
+    createdAt?: DateTimeFilter<"OrderProduct"> | Date | string
+    updatedAt?: DateTimeFilter<"OrderProduct"> | Date | string
+  }
+
+  export type PaymentUpsertWithWhereUniqueWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutOrderInput, PaymentUncheckedUpdateWithoutOrderInput>
+    create: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutOrderInput, PaymentUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutOrderInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutOrderInput>
   }
 
   export type UserUpsertWithoutEstimatedOrdersInput = {
@@ -18486,12 +24219,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
     supportChat?: SupportChatUpdateOneWithoutUserNestedInput
     office?: OfficeUpdateOneWithoutOperatorsNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEstimatedOrdersInput = {
@@ -18514,12 +24251,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
     supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type OfficeUpsertWithoutOrdersFromInput = {
@@ -18639,12 +24380,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUpdateOneWithoutUserNestedInput
     office?: OfficeUpdateOneWithoutOperatorsNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -18667,12 +24412,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ReceiverUpsertWithoutOrdersInput = {
@@ -18691,11 +24440,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18708,14 +24452,693 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderCreateWithoutPackagesInput = {
+    id?: string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
+    fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
+    toOffice: OfficeCreateNestedOneWithoutOrdersToInput
+    user?: UserCreateNestedOneWithoutOrdersInput
+    receiver?: ReceiverCreateNestedOneWithoutOrdersInput
+  }
+
+  export type OrderUncheckedCreateWithoutPackagesInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutPackagesInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutPackagesInput, OrderUncheckedCreateWithoutPackagesInput>
+  }
+
+  export type OrderUpsertWithoutPackagesInput = {
+    update: XOR<OrderUpdateWithoutPackagesInput, OrderUncheckedUpdateWithoutPackagesInput>
+    create: XOR<OrderCreateWithoutPackagesInput, OrderUncheckedCreateWithoutPackagesInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutPackagesInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutPackagesInput, OrderUncheckedUpdateWithoutPackagesInput>
+  }
+
+  export type OrderUpdateWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
+    fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
+    toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
+    user?: UserUpdateOneWithoutOrdersNestedInput
+    receiver?: ReceiverUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderCreateWithoutProductsInput = {
+    id?: string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
+    fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
+    toOffice: OfficeCreateNestedOneWithoutOrdersToInput
+    user?: UserCreateNestedOneWithoutOrdersInput
+    receiver?: ReceiverCreateNestedOneWithoutOrdersInput
+  }
+
+  export type OrderUncheckedCreateWithoutProductsInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutProductsInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutProductsInput, OrderUncheckedCreateWithoutProductsInput>
+  }
+
+  export type OrderUpsertWithoutProductsInput = {
+    update: XOR<OrderUpdateWithoutProductsInput, OrderUncheckedUpdateWithoutProductsInput>
+    create: XOR<OrderCreateWithoutProductsInput, OrderUncheckedCreateWithoutProductsInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutProductsInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutProductsInput, OrderUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type OrderUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
+    fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
+    toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
+    user?: UserUpdateOneWithoutOrdersNestedInput
+    receiver?: ReceiverUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderCreateWithoutPaymentsInput = {
+    id?: string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
+    fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
+    toOffice: OfficeCreateNestedOneWithoutOrdersToInput
+    user?: UserCreateNestedOneWithoutOrdersInput
+    receiver?: ReceiverCreateNestedOneWithoutOrdersInput
+  }
+
+  export type OrderUncheckedCreateWithoutPaymentsInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutPaymentsInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
+  }
+
+  export type UserCreateWithoutPaymentsCreatedInput = {
+    id?: string
+    email: string
+    password: string
+    firstName?: string | null
+    lastName?: string | null
+    isIndividual?: boolean
+    isSupporter?: boolean
+    hyDocumentType?: string | null
+    enDocumentType?: string | null
+    ruDocumentType?: string | null
+    documentNumber?: string | null
+    companyName?: string | null
+    taxpayerId?: string | null
+    address?: string | null
+    phoneNumber?: string | null
+    telegramChatId?: string | null
+    code?: string | null
+    role?: $Enums.Role
+    status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    receivers?: ReceiverCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    createdOrders?: OrderCreateNestedManyWithoutCreatedByInput
+    estimatedOrders?: OrderCreateNestedManyWithoutEstimatedByInput
+    supportChat?: SupportChatCreateNestedOneWithoutUserInput
+    office?: OfficeCreateNestedOneWithoutOperatorsInput
+  }
+
+  export type UserUncheckedCreateWithoutPaymentsCreatedInput = {
+    id?: string
+    email: string
+    password: string
+    firstName?: string | null
+    lastName?: string | null
+    isIndividual?: boolean
+    isSupporter?: boolean
+    hyDocumentType?: string | null
+    enDocumentType?: string | null
+    ruDocumentType?: string | null
+    documentNumber?: string | null
+    companyName?: string | null
+    taxpayerId?: string | null
+    address?: string | null
+    phoneNumber?: string | null
+    telegramChatId?: string | null
+    code?: string | null
+    role?: $Enums.Role
+    status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
+    officeId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    createdOrders?: OrderUncheckedCreateNestedManyWithoutCreatedByInput
+    estimatedOrders?: OrderUncheckedCreateNestedManyWithoutEstimatedByInput
+    supportChat?: SupportChatUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPaymentsCreatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPaymentsCreatedInput, UserUncheckedCreateWithoutPaymentsCreatedInput>
+  }
+
+  export type OrderUpsertWithoutPaymentsInput = {
+    update: XOR<OrderUpdateWithoutPaymentsInput, OrderUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutPaymentsInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutPaymentsInput, OrderUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type OrderUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
+    fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
+    toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
+    user?: UserUpdateOneWithoutOrdersNestedInput
+    receiver?: ReceiverUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type UserUpsertWithoutPaymentsCreatedInput = {
+    update: XOR<UserUpdateWithoutPaymentsCreatedInput, UserUncheckedUpdateWithoutPaymentsCreatedInput>
+    create: XOR<UserCreateWithoutPaymentsCreatedInput, UserUncheckedCreateWithoutPaymentsCreatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPaymentsCreatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPaymentsCreatedInput, UserUncheckedUpdateWithoutPaymentsCreatedInput>
+  }
+
+  export type UserUpdateWithoutPaymentsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    isIndividual?: BoolFieldUpdateOperationsInput | boolean
+    isSupporter?: BoolFieldUpdateOperationsInput | boolean
     hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
     enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
     ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
     documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    taxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    telegramChatId?: NullableStringFieldUpdateOperationsInput | string | null
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivers?: ReceiverUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
+    estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
+    supportChat?: SupportChatUpdateOneWithoutUserNestedInput
+    office?: OfficeUpdateOneWithoutOperatorsNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPaymentsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    isIndividual?: BoolFieldUpdateOperationsInput | boolean
+    isSupporter?: BoolFieldUpdateOperationsInput | boolean
+    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    taxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    telegramChatId?: NullableStringFieldUpdateOperationsInput | string | null
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    officeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
+    estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
+    supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type ReceiverCreateManyUserInput = {
@@ -18723,11 +25146,6 @@ export namespace Prisma {
     code?: string | null
     firstName?: string | null
     lastName?: string | null
-    hyDocumentType?: string | null
-    enDocumentType?: string | null
-    ruDocumentType?: string | null
-    documentNumber?: string | null
-    address?: string | null
     phoneNumber?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -18738,21 +25156,67 @@ export namespace Prisma {
     fromOfficeId: string
     toOfficeId: string
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderCreateManyCreatedByInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -18769,21 +25233,29 @@ export namespace Prisma {
     toOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedAt?: Date | string | null
     qrCode?: string | null
@@ -18793,16 +25265,19 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type PaymentCreateManyCreatedByInput = {
+    id?: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdAt?: Date | string
+  }
+
   export type ReceiverUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18814,11 +25289,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18830,11 +25300,6 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     firstName?: NullableStringFieldUpdateOperationsInput | string | null
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    hyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    enDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    ruDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
-    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18842,21 +25307,28 @@ export namespace Prisma {
 
   export type OrderUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -18864,6 +25336,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
     fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
     toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
@@ -18875,21 +25351,70 @@ export namespace Prisma {
     fromOfficeId?: StringFieldUpdateOperationsInput | string
     toOfficeId?: StringFieldUpdateOperationsInput | string
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18900,26 +25425,116 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type OrderUncheckedUpdateManyWithoutUserInput = {
+  export type OrderUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
+    fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
+    toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
+    user?: UserUpdateOneWithoutOrdersNestedInput
+    receiver?: ReceiverUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     fromOfficeId?: StringFieldUpdateOperationsInput | string
     toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18932,21 +25547,28 @@ export namespace Prisma {
 
   export type OrderUpdateWithoutEstimatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -18954,6 +25576,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
     fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
     toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
     user?: UserUpdateOneWithoutOrdersNestedInput
@@ -18966,21 +25592,70 @@ export namespace Prisma {
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateManyWithoutEstimatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -18990,34 +25665,28 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type OrderUncheckedUpdateManyWithoutEstimatedByInput = {
+  export type PaymentUpdateWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
-    fromOfficeId?: StringFieldUpdateOperationsInput | string
-    toOfficeId?: StringFieldUpdateOperationsInput | string
-    userId?: NullableStringFieldUpdateOperationsInput | string | null
-    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
-    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
-    isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
-    trackingNumber?: StringFieldUpdateOperationsInput | string
-    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SupportMessageCreateManyChatInput = {
@@ -19061,21 +25730,29 @@ export namespace Prisma {
     fromOfficeId: string
     toOfficeId: string
     userId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -19088,21 +25765,28 @@ export namespace Prisma {
 
   export type OrderUpdateWithoutReceiverInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19110,6 +25794,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
     fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
     toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
@@ -19121,21 +25809,29 @@ export namespace Prisma {
     fromOfficeId?: StringFieldUpdateOperationsInput | string
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19144,6 +25840,9 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutReceiverInput = {
@@ -19151,21 +25850,29 @@ export namespace Prisma {
     fromOfficeId?: StringFieldUpdateOperationsInput | string
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19250,6 +25957,8 @@ export namespace Prisma {
     code?: string | null
     role?: $Enums.Role
     status?: $Enums.UserStatus
+    verificationToken?: string | null
+    verificationTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19259,21 +25968,29 @@ export namespace Prisma {
     toOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -19289,21 +26006,29 @@ export namespace Prisma {
     fromOfficeId: string
     userId?: string | null
     receiverId?: string | null
-    productPrice: Decimal | DecimalJsLike | number | string
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
     price?: Decimal | DecimalJsLike | number | string
-    pieceCount?: number
-    currency: $Enums.Currency
-    marketName: string
-    productDescription: string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
     invoiceUrl?: string | null
     comment?: string | null
-    tnVedCode?: string | null
     isNew?: boolean
-    weight: Decimal | DecimalJsLike | number | string
-    length: Decimal | DecimalJsLike | number | string
-    width: Decimal | DecimalJsLike | number | string
-    height: Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
     estimatedById?: string | null
     estimatedAt?: Date | string | null
@@ -19350,12 +26075,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOfficeInput = {
@@ -19378,12 +26107,16 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    createdOrders?: OrderUncheckedUpdateManyWithoutCreatedByNestedInput
     estimatedOrders?: OrderUncheckedUpdateManyWithoutEstimatedByNestedInput
     supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
+    paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutOfficeInput = {
@@ -19406,27 +26139,36 @@ export namespace Prisma {
     code?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrderUpdateWithoutFromOfficeInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19434,6 +26176,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
     toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
     user?: UserUpdateOneWithoutOrdersNestedInput
@@ -19445,21 +26191,29 @@ export namespace Prisma {
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19468,6 +26222,9 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutFromOfficeInput = {
@@ -19475,21 +26232,29 @@ export namespace Prisma {
     toOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19502,21 +26267,28 @@ export namespace Prisma {
 
   export type OrderUpdateWithoutToOfficeInput = {
     id?: StringFieldUpdateOperationsInput | string
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     qrCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -19524,6 +26296,10 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
     fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
     user?: UserUpdateOneWithoutOrdersNestedInput
@@ -19535,21 +26311,29 @@ export namespace Prisma {
     fromOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19558,6 +26342,9 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutToOfficeInput = {
@@ -19565,21 +26352,29 @@ export namespace Prisma {
     fromOfficeId?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     receiverId?: NullableStringFieldUpdateOperationsInput | string | null
-    productPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    pieceCount?: IntFieldUpdateOperationsInput | number
-    currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
-    marketName?: StringFieldUpdateOperationsInput | string
-    productDescription?: StringFieldUpdateOperationsInput | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
-    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
-    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19636,6 +26431,126 @@ export namespace Prisma {
     pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderPackageCreateManyOrderInput = {
+    id?: string
+    sortOrder?: number
+    weight: Decimal | DecimalJsLike | number | string
+    length: Decimal | DecimalJsLike | number | string
+    width: Decimal | DecimalJsLike | number | string
+    height: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderProductCreateManyOrderInput = {
+    id?: string
+    sortOrder?: number
+    name: string
+    weight: Decimal | DecimalJsLike | number | string
+    price?: Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateManyOrderInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency: $Enums.PaymentCurrency
+    createdById: string
+    createdAt?: Date | string
+  }
+
+  export type OrderPackageUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderPackageUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderPackageUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    length?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    width?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    height?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderProductUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderProductUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderProductUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tnVedCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutPaymentsCreatedNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

@@ -16,6 +16,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { OperatorCreateOrderDto } from './dto/operator-create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 import { SubmitEstimateDto } from './dto/submit-estimate.dto';
@@ -29,7 +30,7 @@ import { UserFromJwt } from '../auth/jwt.strategy';
 @Controller('orders')
 @UseGuards(JwtAuthGuard)
 export class OrdersController {
-  constructor(private readonly ordersService: OrdersService) {}
+  constructor(private readonly ordersService: OrdersService) { }
 
   @Get('my')
   @HttpCode(HttpStatus.OK)
@@ -52,6 +53,14 @@ export class OrdersController {
     return this.ordersService.findOne(id, req.user);
   }
 
+  @Get('by-office/:officeId/origin-summary')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.OPERATOR)
+  @HttpCode(HttpStatus.OK)
+  async getOriginOfficeSummary(@Param('officeId') officeId: string) {
+    return this.ordersService.getOriginOfficeSummary(officeId);
+  }
+
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(FileInterceptor('invoice'))
@@ -61,6 +70,19 @@ export class OrdersController {
     @UploadedFile() invoice?: Express.Multer.File,
   ) {
     return this.ordersService.create(req.user, createOrderDto, invoice);
+  }
+
+  @Post('operator')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.OPERATOR)
+  @HttpCode(HttpStatus.CREATED)
+  @UseInterceptors(FileInterceptor('invoice'))
+  async createByOperator(
+    @Request() req: { user: UserFromJwt },
+    @Body() operatorCreateOrderDto: OperatorCreateOrderDto,
+    @UploadedFile() invoice?: Express.Multer.File,
+  ) {
+    return this.ordersService.createByOperator(req.user, operatorCreateOrderDto, invoice);
   }
 
   @Post(':id/estimate')

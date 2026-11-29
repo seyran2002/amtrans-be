@@ -8,6 +8,7 @@ import { JwtStrategy } from './jwt.strategy';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { RolesGuard } from './roles.guard';
 import { AdminGuard } from './admin.guard';
+import { ResendVerificationRateLimitGuard } from './resend-verification-rate-limit.guard';
 import { EmailModule } from '../email/email.module';
 import { PrismaModule } from '../prisma/prisma.module';
 
@@ -28,8 +29,8 @@ import { PrismaModule } from '../prisma/prisma.module';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, JwtAuthGuard, RolesGuard, AdminGuard],
-  exports: [AuthService, JwtStrategy, JwtAuthGuard, RolesGuard, AdminGuard, PassportModule, JwtModule],
+  providers: [AuthService, JwtStrategy, JwtAuthGuard, RolesGuard, AdminGuard, ResendVerificationRateLimitGuard],
+  exports: [AuthService, JwtStrategy, JwtAuthGuard, RolesGuard, AdminGuard, ResendVerificationRateLimitGuard, PassportModule, JwtModule],
 })
 export class AuthModule {}
 

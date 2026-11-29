@@ -433,12 +433,12 @@ Tracking Number: ${trackingNumber}
 
 <a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.ru}</a>`;
 
-    case OrderStatus.FOREIGN_WAREHOUSE:
+    case OrderStatus.ORIGIN_OFFICE:
       return `Հայերեն
 
-📦 Ձեր պատվերը հասել է արտասահմանյան պահեստ
+📦Ձեր պատվերը հասել է ուղարկման գրասենյակ
 
-Ձեր պատվերը հասել է մեր արտասահմանյան պահեստ և պատրաստվում է տեղափոխման հաջորդ փուլին։
+Ձեր պատվերը հասել է մեր ուղարկման գրասենյակ և պատրաստվում է տեղափոխման հաջորդ փուլին։
 
 Պատվերի համար՝ ${trackingNumber}
 
@@ -446,9 +446,9 @@ Tracking Number: ${trackingNumber}
 
 English
 
-📦 Your Order Has Arrived at the Foreign Warehouse
+📦 Your Order Has Arrived at the Origin Office
 
-Your order has arrived at our foreign warehouse and is being prepared for the next stage of transportation.
+Your order has arrived at our origin office and is being prepared for the next stage of transportation.
 
 Tracking Number: ${trackingNumber}
 
@@ -456,9 +456,9 @@ Tracking Number: ${trackingNumber}
 
 Русский
 
-📦 Ваш заказ поступил на зарубежный склад
+📦 Ваш заказ прибыл в офис отправления
 
-Ваш заказ поступил на наш зарубежный склад и готовится к следующему этапу транспортировки.
+Ваш заказ поступил в наш офис отправления и готовится к следующему этапу транспортировки.
 
 Трек-номер: ${trackingNumber}
 
@@ -583,6 +583,99 @@ Tracking Number: ${trackingNumber}
 🎊 Ваш заказ доставлен
 
 Ваш заказ успешно передан получателю. Спасибо, что выбрали AmTrans.
+
+Трек-номер: ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.ru}</a>`;
+
+    case OrderStatus.AIRPORT:
+      return `Հայերեն
+
+✈️ Ձեր պատվերը գտնվում է օդանավակայանում
+
+Ձեր պատվերը գտնվում է օդանավակայանում։
+
+Պատվերի համար՝ ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.hy}</a>
+
+English
+
+✈️ Your Order Is at the Airport
+
+Your order is at the airport.
+
+Tracking Number: ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.en}</a>
+
+Русский
+
+✈️ Ваш заказ находится в аэропорту
+
+Ваш заказ находится в аэропорту.
+
+Трек-номер: ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.ru}</a>`;
+
+    case OrderStatus.YEREVAN_OFFICE:
+      return `Հայերեն
+
+🏢 Ձեր պատվերը գտնվում է Երևանի գրասենյակում
+
+Ձեր պատվերը գտնվում է Երևանի գրասենյակում։
+
+Պատվերի համար՝ ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.hy}</a>
+
+English
+
+🏢 Your Order Is at Yerevan Office
+
+Your order is at Yerevan Office.
+
+Tracking Number: ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.en}</a>
+
+Русский
+
+🏢 Ваш заказ находится в офисе Еревана
+
+Ваш заказ находится в офисе Еревана.
+
+Трек-номер: ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.ru}</a>`;
+
+    case OrderStatus.MOSCOW_OFFICE:
+      return `Հայերեն
+
+🏢 Ձեր պատվերը գտնվում է Մոսկվայի գրասենյակում
+
+Ձեր պատվերը գտնվում է Մոսկվայի գրասենյակում։
+
+Պատվերի համար՝ ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.hy}</a>
+
+English
+
+🏢 Your Order Is at Moscow Office
+
+Your order is at Moscow Office.
+
+Tracking Number: ${trackingNumber}
+
+<a href="${orderUrl}">${TELEGRAM_ORDER_BUTTON_LABELS.en}</a>
+
+Русский
+
+🏢 Ваш заказ находится в офисе Москвы
+
+Ваш заказ находится в офисе Москвы.
 
 Трек-номер: ${trackingNumber}
 

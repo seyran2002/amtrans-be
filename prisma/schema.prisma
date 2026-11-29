@@ -30,7 +30,10 @@ enum OrderStatus {
   REGISTERED
   CANCELLED
   REJECTED
-  FOREIGN_WAREHOUSE
+  ORIGIN_OFFICE
+  MOSCOW_OFFICE
+  YEREVAN_OFFICE
+  AIRPORT
   IN_TRANSIT
   ARRIVED
   READY
@@ -45,9 +48,14 @@ enum Currency {
   AMD
 }
 
+enum PaymentCurrency {
+  AMD
+  RUB
+}
+
 model SystemSetting {
   id                String @id @default("default")
-  volumetricDivisor Int    @default(5000)
+  volumetricDivisor Int    @default(6000)
 }
 
 model User {
@@ -76,6 +84,7 @@ model User {
   telegramChatId  String?
   receivers       Receiver[]
   orders          Order[]
+  createdOrders   Order[]    @relation("OrderCreatedBy")
   estimatedOrders Order[]    @relation("OrderEstimatedBy")
 
   supportChat SupportChat?
@@ -85,11 +94,15 @@ model User {
   role   Role       @default(CUSTOMER)
   status UserStatus @default(PENDING)
 
+  verificationToken        String?   @unique
+  verificationTokenExpires DateTime?
+
   officeId String?
   office   Office? @relation(fields: [officeId], references: [id], onDelete: SetNull)
+  paymentsCreated Payment[] @relation("PaymentCreatedBy")
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 
   @@index([officeId])
 }
@@ -134,19 +147,14 @@ model Receiver {
   id     String @id @default(uuid())
   userId String
 
-  code           String?
-  firstName      String?
-  lastName       String?
-  hyDocumentType String?
-  enDocumentType String?
-  ruDocumentType String?
-  documentNumber String?
-  address        String?
-  phoneNumber    String?
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  orders         Order[]
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  code        String?
+  firstName   String?
+  lastName    String?
+  phoneNumber String?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders      Order[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([userId])
 }
@@ -215,23 +223,41 @@ model Order {
   userId       String?
   receiverId   String?
 
-  productPrice       Decimal  @db.Decimal(12, 2)
-  price              Decimal  @default(0) @db.Decimal(12, 0)
-  pieceCount         Int      @default(1)
-  currency           Currency
-  marketName         String
-  productDescription String
-  invoiceUrl         String?
-  comment            String?
-  tnVedCode          String?
-  isNew              Boolean  @default(true)
+  createdById String?
+  createdBy   User?   @relation("OrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
 
-  weight Decimal @db.Decimal(10, 3)
-  length Decimal @db.Decimal(10, 2)
-  width  Decimal @db.Decimal(10, 2)
-  height Decimal @db.Decimal(10, 2)
+  // (when userId == null)
+  guestFirstName      String?
+  guestLastName       String?
+  guestPhoneNumber    String?
+  guestEmail          String?
+  guestHyDocumentType String?
+  guestEnDocumentType String?
+  guestRuDocumentType String?
+  guestDocumentNumber String?
+  guestIsIndividual   Boolean @default(true)
+  guestCompanyName    String?
+  guestTaxpayerId     String?
+
+  // (when receiverId == null)
+  guestReceiverFirstName   String?
+  guestReceiverLastName    String?
+  guestReceiverPhoneNumber String?
+
+  price      Decimal   @default(0) @db.Decimal(12, 0)
+  currency   Currency?
+  marketName String?
+  invoiceUrl String?
+  comment    String?
+  isNew      Boolean   @default(true)
+
+  // Removed: pieceCount, weight, length, width, height -> moved to OrderPackage[]
+  packages OrderPackage[]
+  products OrderProduct[]
+  payments Payment[]
 
   tariffRateAtBooking Decimal? @db.Decimal(12, 2)
+  rate                Decimal?
 
   estimatedPrice Decimal?  @db.Decimal(12, 2)
   estimatedById  String?
@@ -257,4 +283,58 @@ model Order {
   @@index([estimatedById])
   @@index([status])
   @@index([createdAt])
+}
+
+model OrderPackage {
+  id      String @id @default(uuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  sortOrder Int @default(0)
+
+  weight Decimal @db.Decimal(10, 3)
+  length Decimal @db.Decimal(10, 2)
+  width  Decimal @db.Decimal(10, 2)
+  height Decimal @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orderId])
+}
+
+model OrderProduct {
+  id      String @id @default(uuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  sortOrder Int @default(0)
+
+  name      String
+  weight    Decimal  @db.Decimal(10, 3)
+  price     Decimal? @db.Decimal(12, 2)
+  tnVedCode String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orderId])
+}
+
+model Payment {
+  id String @id @default(cuid())
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  amount   Decimal  @db.Decimal(12, 2)
+  currency PaymentCurrency
+
+  createdById String
+  createdBy   User   @relation("PaymentCreatedBy", fields: [createdById], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([createdById])
 }

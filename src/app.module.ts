@@ -16,6 +16,8 @@ import { SystemSettingsModule } from './system-settings/system-settings.module';
 import { TariffsModule } from './tariffs/tariffs.module';
 import { ContactModule } from './contact/contact.module';
 import { SupportChatModule } from './support-chat/support-chat.module';
+import { PaymentsModule } from './payments/payments.module';
+import { ManifestModule } from './manifest/manifest.module';
 
 @Module({
   imports: [
@@ -36,6 +38,8 @@ import { SupportChatModule } from './support-chat/support-chat.module';
     TariffsModule,
     ContactModule,
     SupportChatModule,
+    PaymentsModule,
+    ManifestModule,
   ],
   controllers: [AppController],
   providers: [AppService],

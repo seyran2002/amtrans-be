@@ -1,4 +1,4 @@
-import { Type, Transform } from 'class-transformer';
+import { Type, Transform, plainToInstance } from 'class-transformer';
 import {
   IsEnum,
   IsNotEmpty,
@@ -7,8 +7,12 @@ import {
   IsBoolean,
   IsString,
   Min,
+  IsArray,
+  ArrayMinSize,
+  ValidateNested,
 } from 'class-validator';
 import { Currency, OrderStatus } from '../../../generated/prisma';
+import { OrderPackageDto, OrderProductDto } from './create-order.dto';
 
 export class UpdateOrderDto {
   @IsOptional()
@@ -27,18 +31,6 @@ export class UpdateOrderDto {
 
   @IsOptional()
   @Type(() => Number)
-  @IsNumber({}, { message: 'pieceCount must be a valid number' })
-  @Min(1, { message: 'pieceCount must be at least 1' })
-  pieceCount?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber({}, { message: 'productPrice must be a valid number' })
-  @Min(0, { message: 'productPrice must be non-negative' })
-  productPrice?: number;
-
-  @IsOptional()
-  @Type(() => Number)
   @IsNumber({}, { message: 'price must be a valid number' })
   @Min(0, { message: 'price must be non-negative' })
   price?: number;
@@ -51,41 +43,11 @@ export class UpdateOrderDto {
 
   @IsOptional()
   @IsString({ message: 'marketName must be a string' })
-  @IsNotEmpty({ message: 'marketName cannot be empty' })
   marketName?: string;
-
-  @IsOptional()
-  @IsString({ message: 'productDescription must be a string' })
-  @IsNotEmpty({ message: 'productDescription cannot be empty' })
-  productDescription?: string;
 
   @IsOptional()
   @IsString({ message: 'comment must be a string' })
   comment?: string;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber({}, { message: 'weight must be a valid number' })
-  @Min(0, { message: 'weight must be non-negative' })
-  weight?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber({}, { message: 'length must be a valid number' })
-  @Min(0, { message: 'length must be non-negative' })
-  length?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber({}, { message: 'width must be a valid number' })
-  @Min(0, { message: 'width must be non-negative' })
-  width?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber({}, { message: 'height must be a valid number' })
-  @Min(0, { message: 'height must be non-negative' })
-  height?: number;
 
   @IsOptional()
   @IsString({ message: 'invoiceUrl must be a string' })
@@ -98,6 +60,10 @@ export class UpdateOrderDto {
   status?: OrderStatus;
 
   @IsOptional()
+  @IsString({ message: 'tnVedCode must be a string' })
+  tnVedCode?: string;
+
+  @IsOptional()
   @Transform(({ value }) => {
     if (value === 'true' || value === true) return true;
     if (value === 'false' || value === false) return false;
@@ -107,8 +73,28 @@ export class UpdateOrderDto {
   isNew?: boolean;
 
   @IsOptional()
-  @IsString({ message: 'tnVedCode must be a string' })
-  tnVedCode?: string;
+  @Transform(({ value }) => {
+    const parsed = typeof value === 'string' ? JSON.parse(value) : value;
+    if (!Array.isArray(parsed)) return parsed;
+    return parsed.map((item) => plainToInstance(OrderPackageDto, item));
+  })
+  @IsArray({ message: 'packages must be an array' })
+  @ArrayMinSize(1, { message: 'packages array must contain at least 1 package if provided' })
+  @ValidateNested({ each: true })
+  @Type(() => OrderPackageDto)
+  packages?: OrderPackageDto[];
+
+  @IsOptional()
+  @Transform(({ value }) => {
+    const parsed = typeof value === 'string' ? JSON.parse(value) : value;
+    if (!Array.isArray(parsed)) return parsed;
+    return parsed.map((item) => plainToInstance(OrderProductDto, item));
+  })
+  @IsArray({ message: 'products must be an array' })
+  @ArrayMinSize(1, { message: 'products array must contain at least 1 product if provided' })
+  @ValidateNested({ each: true })
+  @Type(() => OrderProductDto)
+  products?: OrderProductDto[];
 
   // Optional form-data field to prevent forbidNonWhitelisted validation errors
   @IsOptional()

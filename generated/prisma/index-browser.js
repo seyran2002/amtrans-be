@@ -145,6 +145,8 @@ exports.Prisma.UserScalarFieldEnum = {
   code: 'code',
   role: 'role',
   status: 'status',
+  verificationToken: 'verificationToken',
+  verificationTokenExpires: 'verificationTokenExpires',
   officeId: 'officeId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -174,11 +176,6 @@ exports.Prisma.ReceiverScalarFieldEnum = {
   code: 'code',
   firstName: 'firstName',
   lastName: 'lastName',
-  hyDocumentType: 'hyDocumentType',
-  enDocumentType: 'enDocumentType',
-  ruDocumentType: 'ruDocumentType',
-  documentNumber: 'documentNumber',
-  address: 'address',
   phoneNumber: 'phoneNumber',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -221,21 +218,29 @@ exports.Prisma.OrderScalarFieldEnum = {
   toOfficeId: 'toOfficeId',
   userId: 'userId',
   receiverId: 'receiverId',
-  productPrice: 'productPrice',
+  createdById: 'createdById',
+  guestFirstName: 'guestFirstName',
+  guestLastName: 'guestLastName',
+  guestPhoneNumber: 'guestPhoneNumber',
+  guestEmail: 'guestEmail',
+  guestHyDocumentType: 'guestHyDocumentType',
+  guestEnDocumentType: 'guestEnDocumentType',
+  guestRuDocumentType: 'guestRuDocumentType',
+  guestDocumentNumber: 'guestDocumentNumber',
+  guestIsIndividual: 'guestIsIndividual',
+  guestCompanyName: 'guestCompanyName',
+  guestTaxpayerId: 'guestTaxpayerId',
+  guestReceiverFirstName: 'guestReceiverFirstName',
+  guestReceiverLastName: 'guestReceiverLastName',
+  guestReceiverPhoneNumber: 'guestReceiverPhoneNumber',
   price: 'price',
-  pieceCount: 'pieceCount',
   currency: 'currency',
   marketName: 'marketName',
-  productDescription: 'productDescription',
   invoiceUrl: 'invoiceUrl',
   comment: 'comment',
-  tnVedCode: 'tnVedCode',
   isNew: 'isNew',
-  weight: 'weight',
-  length: 'length',
-  width: 'width',
-  height: 'height',
   tariffRateAtBooking: 'tariffRateAtBooking',
+  rate: 'rate',
   estimatedPrice: 'estimatedPrice',
   estimatedById: 'estimatedById',
   estimatedAt: 'estimatedAt',
@@ -244,6 +249,39 @@ exports.Prisma.OrderScalarFieldEnum = {
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderPackageScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  sortOrder: 'sortOrder',
+  weight: 'weight',
+  length: 'length',
+  width: 'width',
+  height: 'height',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderProductScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  sortOrder: 'sortOrder',
+  name: 'name',
+  weight: 'weight',
+  price: 'price',
+  tnVedCode: 'tnVedCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PaymentScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  amount: 'amount',
+  currency: 'currency',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -297,11 +335,19 @@ exports.OrderStatus = exports.$Enums.OrderStatus = {
   REGISTERED: 'REGISTERED',
   CANCELLED: 'CANCELLED',
   REJECTED: 'REJECTED',
-  FOREIGN_WAREHOUSE: 'FOREIGN_WAREHOUSE',
+  ORIGIN_OFFICE: 'ORIGIN_OFFICE',
+  MOSCOW_OFFICE: 'MOSCOW_OFFICE',
+  YEREVAN_OFFICE: 'YEREVAN_OFFICE',
+  AIRPORT: 'AIRPORT',
   IN_TRANSIT: 'IN_TRANSIT',
   ARRIVED: 'ARRIVED',
   READY: 'READY',
   DELIVERED: 'DELIVERED'
+};
+
+exports.PaymentCurrency = exports.$Enums.PaymentCurrency = {
+  AMD: 'AMD',
+  RUB: 'RUB'
 };
 
 exports.Prisma.ModelName = {
@@ -313,7 +359,10 @@ exports.Prisma.ModelName = {
   Country: 'Country',
   Office: 'Office',
   Tariff: 'Tariff',
-  Order: 'Order'
+  Order: 'Order',
+  OrderPackage: 'OrderPackage',
+  OrderProduct: 'OrderProduct',
+  Payment: 'Payment'
 };
 
 /**

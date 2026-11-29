@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   InternalServerErrorException,
   Logger,
@@ -8,12 +9,15 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
+import * as crypto from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { EmailService } from '../email/email.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { ResendVerificationDto } from './dto/resend-verification.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { Role, UserStatus } from '../../generated/prisma';
+import { SupportedLanguage } from '../email/email.templates';
 
 @Injectable()
 export class AuthService {
@@ -85,6 +89,14 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
 
+    if (user.status === UserStatus.PENDING) {
+      throw new ForbiddenException({
+        code: 'ACCOUNT_PENDING_VERIFICATION',
+        message: 'Account email is not verified yet.',
+        email: user.email,
+      });
+    }
+
     const payload = {
       id: user.id,
       sub: user.id,
@@ -116,6 +128,45 @@ export class AuthService {
 
     const { password: _, ...safeUser } = user;
     return safeUser;
+  }
+
+  async resendVerification(resendDto: ResendVerificationDto) {
+    const email = resendDto.email.trim().toLowerCase();
+
+    const genericResponse = {
+      message: 'If an account exists with this email and is pending verification, a new verification link has been sent.',
+    };
+
+    const user = await this.prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user || user.status !== UserStatus.PENDING) {
+      return genericResponse;
+    }
+
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+    const verificationTokenExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        verificationToken,
+        verificationTokenExpires,
+      },
+    });
+
+    const language = resendDto.language || SupportedLanguage.HY;
+
+    try {
+      await this.emailService.sendVerificationEmail(user.email, verificationToken, language);
+    } catch (err) {
+      this.logger.error(`Failed to send verification email during resend for ${user.email}:`, err);
+      // We still don't fail the request or leak errors to client, or we could let the emailService throw
+      // But standard safe response is returning generic message
+    }
+
+    return genericResponse;
   }
 
   async changePassword(userId: string, changePasswordDto: ChangePasswordDto) {

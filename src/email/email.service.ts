@@ -144,6 +144,41 @@ export class EmailService {
     }
   }
 
+  async sendVerificationEmail(
+    email: string,
+    token: string,
+    language: SupportedLanguage | 'en' | 'ru' | 'hy' = SupportedLanguage.HY,
+  ): Promise<void> {
+    const rawAppUrl =
+      this.configService.get<string>('APP_URL') ||
+      this.configService.get<string>('FRONTEND_URL') ||
+      'https://www.amtrans.am';
+    const appUrl = rawAppUrl.trim().replace(/\/+$/, '');
+
+    const encodedToken = encodeURIComponent(token.trim());
+    const verifyUrl = `${appUrl}/verify-email?token=${encodedToken}`;
+
+    const template = getRegistrationEmailTemplate(language, verifyUrl);
+
+    try {
+      await this.sendResendEmail({
+        from: this.getFromEmail('AmTrans Express'),
+        to: email.trim(),
+        replyTo: this.getReplyToEmail(),
+        subject: template.subject,
+        html: template.html,
+        headers: {
+          'Auto-Submitted': 'auto-generated',
+          'X-Auto-Response-Suppress': 'All',
+        },
+      });
+      this.logger.log(`Verification email sent to ${email} (${language})`);
+    } catch (error) {
+      this.logger.error(`Failed to send verification email to ${email}:`, error);
+      throw new InternalServerErrorException('Failed to send verification email. Please try again later.');
+    }
+  }
+
   async sendContactMessage(params: {
     name: string;
     email: string;

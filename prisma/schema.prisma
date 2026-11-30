@@ -97,12 +97,15 @@ model User {
   verificationToken        String?   @unique
   verificationTokenExpires DateTime?
 
-  officeId String?
-  office   Office? @relation(fields: [officeId], references: [id], onDelete: SetNull)
+  resetPasswordToken        String?   @unique
+  resetPasswordTokenExpires DateTime?
+
+  officeId        String?
+  office          Office?   @relation(fields: [officeId], references: [id], onDelete: SetNull)
   paymentsCreated Payment[] @relation("PaymentCreatedBy")
 
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([officeId])
 }
@@ -327,7 +330,7 @@ model Payment {
   orderId String
   order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
 
-  amount   Decimal  @db.Decimal(12, 2)
+  amount   Decimal         @db.Decimal(12, 2)
   currency PaymentCurrency
 
   createdById String

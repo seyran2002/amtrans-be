@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -16,6 +17,8 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { ResendVerificationDto } from './dto/resend-verification.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import { Role, UserStatus } from '../../generated/prisma';
 import { SupportedLanguage } from '../email/email.templates';
 
@@ -196,6 +199,91 @@ export class AuthService {
 
     return {
       message: 'Password changed successfully',
+    };
+  }
+
+  async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
+    const email = forgotPasswordDto.email.trim().toLowerCase();
+
+    const genericResponse = {
+      message: 'If an account with that email exists, password reset instructions have been sent.',
+    };
+
+    const user = await this.prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user || user.status === UserStatus.BLOCKED) {
+      return genericResponse;
+    }
+
+    // Generate a cryptographically secure reset token
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    const hashedToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+    const resetPasswordTokenExpires = new Date(Date.now() + 15 * 60 * 1000); // 15-minute expiration
+
+    try {
+      await this.prisma.user.update({
+        where: { id: user.id },
+        data: {
+          resetPasswordToken: hashedToken,
+          resetPasswordTokenExpires,
+        },
+      });
+    } catch (dbError) {
+      this.logger.error(`Database error saving password reset token for ${email}:`, dbError);
+      return genericResponse;
+    }
+
+    const language = forgotPasswordDto.language || SupportedLanguage.HY;
+
+    try {
+      await this.emailService.sendPasswordResetEmail(user.email, resetToken, language);
+    } catch (err) {
+      this.logger.error(`Failed to send password reset email for ${user.email}:`, err);
+    }
+
+    return genericResponse;
+  }
+
+  async resetPassword(resetPasswordDto: ResetPasswordDto) {
+    const { token, newPassword } = resetPasswordDto;
+
+    const hashedToken = crypto.createHash('sha256').update(token.trim()).digest('hex');
+
+    const user = await this.prisma.user.findFirst({
+      where: {
+        resetPasswordToken: hashedToken,
+      },
+    });
+
+    if (!user || !user.resetPasswordTokenExpires) {
+      throw new BadRequestException('Invalid or expired password reset token');
+    }
+
+    if (user.resetPasswordTokenExpires < new Date()) {
+      throw new BadRequestException('Invalid or expired password reset token');
+    }
+
+    if (user.status === UserStatus.BLOCKED) {
+      throw new ForbiddenException('User account is blocked');
+    }
+
+    // Hash the new password using the existing password-hashing approach
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    // Update the user's password and clear reset-token fields (ensures single-use)
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        password: hashedPassword,
+        resetPasswordToken: null,
+        resetPasswordTokenExpires: null,
+      },
+    });
+
+    return {
+      message: 'Password has been reset successfully',
     };
   }
 }

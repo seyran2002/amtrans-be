@@ -3303,6 +3303,8 @@ export namespace Prisma {
     status: $Enums.UserStatus | null
     verificationToken: string | null
     verificationTokenExpires: Date | null
+    resetPasswordToken: string | null
+    resetPasswordTokenExpires: Date | null
     officeId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -3330,6 +3332,8 @@ export namespace Prisma {
     status: $Enums.UserStatus | null
     verificationToken: string | null
     verificationTokenExpires: Date | null
+    resetPasswordToken: string | null
+    resetPasswordTokenExpires: Date | null
     officeId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -3357,6 +3361,8 @@ export namespace Prisma {
     status: number
     verificationToken: number
     verificationTokenExpires: number
+    resetPasswordToken: number
+    resetPasswordTokenExpires: number
     officeId: number
     createdAt: number
     updatedAt: number
@@ -3386,6 +3392,8 @@ export namespace Prisma {
     status?: true
     verificationToken?: true
     verificationTokenExpires?: true
+    resetPasswordToken?: true
+    resetPasswordTokenExpires?: true
     officeId?: true
     createdAt?: true
     updatedAt?: true
@@ -3413,6 +3421,8 @@ export namespace Prisma {
     status?: true
     verificationToken?: true
     verificationTokenExpires?: true
+    resetPasswordToken?: true
+    resetPasswordTokenExpires?: true
     officeId?: true
     createdAt?: true
     updatedAt?: true
@@ -3440,6 +3450,8 @@ export namespace Prisma {
     status?: true
     verificationToken?: true
     verificationTokenExpires?: true
+    resetPasswordToken?: true
+    resetPasswordTokenExpires?: true
     officeId?: true
     createdAt?: true
     updatedAt?: true
@@ -3540,6 +3552,8 @@ export namespace Prisma {
     status: $Enums.UserStatus
     verificationToken: string | null
     verificationTokenExpires: Date | null
+    resetPasswordToken: string | null
+    resetPasswordTokenExpires: Date | null
     officeId: string | null
     createdAt: Date
     updatedAt: Date
@@ -3584,6 +3598,8 @@ export namespace Prisma {
     status?: boolean
     verificationToken?: boolean
     verificationTokenExpires?: boolean
+    resetPasswordToken?: boolean
+    resetPasswordTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3619,6 +3635,8 @@ export namespace Prisma {
     status?: boolean
     verificationToken?: boolean
     verificationTokenExpires?: boolean
+    resetPasswordToken?: boolean
+    resetPasswordTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3647,6 +3665,8 @@ export namespace Prisma {
     status?: boolean
     verificationToken?: boolean
     verificationTokenExpires?: boolean
+    resetPasswordToken?: boolean
+    resetPasswordTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3675,12 +3695,14 @@ export namespace Prisma {
     status?: boolean
     verificationToken?: boolean
     verificationTokenExpires?: boolean
+    resetPasswordToken?: boolean
+    resetPasswordTokenExpires?: boolean
     officeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "firstName" | "lastName" | "isIndividual" | "isSupporter" | "hyDocumentType" | "enDocumentType" | "ruDocumentType" | "documentNumber" | "companyName" | "taxpayerId" | "address" | "phoneNumber" | "telegramChatId" | "code" | "role" | "status" | "verificationToken" | "verificationTokenExpires" | "officeId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "firstName" | "lastName" | "isIndividual" | "isSupporter" | "hyDocumentType" | "enDocumentType" | "ruDocumentType" | "documentNumber" | "companyName" | "taxpayerId" | "address" | "phoneNumber" | "telegramChatId" | "code" | "role" | "status" | "verificationToken" | "verificationTokenExpires" | "resetPasswordToken" | "resetPasswordTokenExpires" | "officeId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     receivers?: boolean | User$receiversArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
@@ -3731,6 +3753,8 @@ export namespace Prisma {
       status: $Enums.UserStatus
       verificationToken: string | null
       verificationTokenExpires: Date | null
+      resetPasswordToken: string | null
+      resetPasswordTokenExpires: Date | null
       officeId: string | null
       createdAt: Date
       updatedAt: Date
@@ -4185,6 +4209,8 @@ export namespace Prisma {
     readonly status: FieldRef<"User", 'UserStatus'>
     readonly verificationToken: FieldRef<"User", 'String'>
     readonly verificationTokenExpires: FieldRef<"User", 'DateTime'>
+    readonly resetPasswordToken: FieldRef<"User", 'String'>
+    readonly resetPasswordTokenExpires: FieldRef<"User", 'DateTime'>
     readonly officeId: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -16753,6 +16779,8 @@ export namespace Prisma {
     status: 'status',
     verificationToken: 'verificationToken',
     verificationTokenExpires: 'verificationTokenExpires',
+    resetPasswordToken: 'resetPasswordToken',
+    resetPasswordTokenExpires: 'resetPasswordTokenExpires',
     officeId: 'officeId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -17194,6 +17222,8 @@ export namespace Prisma {
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     verificationToken?: StringNullableFilter<"User"> | string | null
     verificationTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
+    resetPasswordToken?: StringNullableFilter<"User"> | string | null
+    resetPasswordTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     officeId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -17228,6 +17258,8 @@ export namespace Prisma {
     status?: SortOrder
     verificationToken?: SortOrderInput | SortOrder
     verificationTokenExpires?: SortOrderInput | SortOrder
+    resetPasswordToken?: SortOrderInput | SortOrder
+    resetPasswordTokenExpires?: SortOrderInput | SortOrder
     officeId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -17244,6 +17276,7 @@ export namespace Prisma {
     id?: string
     email?: string
     verificationToken?: string
+    resetPasswordToken?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
@@ -17265,6 +17298,7 @@ export namespace Prisma {
     role?: EnumRoleFilter<"User"> | $Enums.Role
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     verificationTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
+    resetPasswordTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     officeId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -17275,7 +17309,7 @@ export namespace Prisma {
     supportChat?: XOR<SupportChatNullableScalarRelationFilter, SupportChatWhereInput> | null
     office?: XOR<OfficeNullableScalarRelationFilter, OfficeWhereInput> | null
     paymentsCreated?: PaymentListRelationFilter
-  }, "id" | "email" | "verificationToken">
+  }, "id" | "email" | "verificationToken" | "resetPasswordToken">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -17299,6 +17333,8 @@ export namespace Prisma {
     status?: SortOrder
     verificationToken?: SortOrderInput | SortOrder
     verificationTokenExpires?: SortOrderInput | SortOrder
+    resetPasswordToken?: SortOrderInput | SortOrder
+    resetPasswordTokenExpires?: SortOrderInput | SortOrder
     officeId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -17332,6 +17368,8 @@ export namespace Prisma {
     status?: EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
     verificationToken?: StringNullableWithAggregatesFilter<"User"> | string | null
     verificationTokenExpires?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    resetPasswordToken?: StringNullableWithAggregatesFilter<"User"> | string | null
+    resetPasswordTokenExpires?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     officeId?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -18265,6 +18303,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -18298,6 +18338,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -18331,6 +18373,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -18364,6 +18408,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18397,6 +18443,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -18424,6 +18472,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18450,6 +18500,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19613,6 +19665,8 @@ export namespace Prisma {
     status?: SortOrder
     verificationToken?: SortOrder
     verificationTokenExpires?: SortOrder
+    resetPasswordToken?: SortOrder
+    resetPasswordTokenExpires?: SortOrder
     officeId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -19640,6 +19694,8 @@ export namespace Prisma {
     status?: SortOrder
     verificationToken?: SortOrder
     verificationTokenExpires?: SortOrder
+    resetPasswordToken?: SortOrder
+    resetPasswordTokenExpires?: SortOrder
     officeId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -19667,6 +19723,8 @@ export namespace Prisma {
     status?: SortOrder
     verificationToken?: SortOrder
     verificationTokenExpires?: SortOrder
+    resetPasswordToken?: SortOrder
+    resetPasswordTokenExpires?: SortOrder
     officeId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -22437,6 +22495,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -22469,6 +22529,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -22545,6 +22607,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -22577,6 +22641,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -22686,6 +22752,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderCreateNestedManyWithoutUserInput
@@ -22718,6 +22786,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -22858,6 +22928,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUpdateManyWithoutUserNestedInput
@@ -22890,6 +22962,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -23036,6 +23110,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -23068,6 +23144,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverUncheckedCreateNestedManyWithoutUserInput
@@ -23396,6 +23474,8 @@ export namespace Prisma {
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     verificationToken?: StringNullableFilter<"User"> | string | null
     verificationTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
+    resetPasswordToken?: StringNullableFilter<"User"> | string | null
+    resetPasswordTokenExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     officeId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -23659,6 +23739,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -23691,6 +23773,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23818,6 +23902,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -23850,6 +23936,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23961,6 +24049,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -23993,6 +24083,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -24068,6 +24160,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -24100,6 +24194,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24221,6 +24317,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -24253,6 +24351,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24382,6 +24482,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -24414,6 +24516,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24926,6 +25030,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     receivers?: ReceiverCreateNestedManyWithoutUserInput
@@ -24958,6 +25064,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     officeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -25099,6 +25207,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -25131,6 +25241,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     officeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25959,6 +26071,8 @@ export namespace Prisma {
     status?: $Enums.UserStatus
     verificationToken?: string | null
     verificationTokenExpires?: Date | string | null
+    resetPasswordToken?: string | null
+    resetPasswordTokenExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -26077,6 +26191,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUpdateManyWithoutUserNestedInput
@@ -26109,6 +26225,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivers?: ReceiverUncheckedUpdateManyWithoutUserNestedInput
@@ -26141,6 +26259,8 @@ export namespace Prisma {
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
     verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resetPasswordToken?: NullableStringFieldUpdateOperationsInput | string | null
+    resetPasswordTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

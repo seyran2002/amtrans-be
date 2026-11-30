@@ -2,6 +2,7 @@ import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common
 import { ConfigService } from '@nestjs/config';
 import {
   getRegistrationEmailTemplate,
+  getPasswordResetEmailTemplate,
   getContactEmailTemplate,
   getEstimateSubmittedEmailTemplate,
   getCustomerStatusUpdateEmailTemplate,
@@ -176,6 +177,42 @@ export class EmailService {
     } catch (error) {
       this.logger.error(`Failed to send verification email to ${email}:`, error);
       throw new InternalServerErrorException('Failed to send verification email. Please try again later.');
+    }
+  }
+
+  async sendPasswordResetEmail(
+    email: string,
+    token: string,
+    language: SupportedLanguage | 'en' | 'ru' | 'hy' = SupportedLanguage.HY,
+  ): Promise<void> {
+    const rawAppUrl =
+      this.configService.get<string>('APP_URL') ||
+      this.configService.get<string>('FRONTEND_URL') ||
+      'https://www.amtrans.am';
+    const appUrl = rawAppUrl.trim().replace(/\/+$/, '');
+
+    const encodedToken = encodeURIComponent(token.trim());
+    const resetUrl = `${appUrl}/auth/reset-password?token=${encodedToken}`;
+
+    const template = getPasswordResetEmailTemplate(language, resetUrl);
+
+    try {
+      await this.sendResendEmail({
+        from: this.getFromEmail('AmTrans Express'),
+        to: email.trim(),
+        replyTo: this.getReplyToEmail(),
+        subject: template.subject,
+        html: template.html,
+        text: template.text,
+        headers: {
+          'Auto-Submitted': 'auto-generated',
+          'X-Auto-Response-Suppress': 'All',
+        },
+      });
+      this.logger.log(`Password reset email sent to ${email} (${language})`);
+    } catch (error) {
+      this.logger.error(`Failed to send password reset email to ${email}:`, error);
+      throw new InternalServerErrorException('Failed to send password reset email. Please try again later.');
     }
   }
 

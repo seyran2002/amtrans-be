@@ -148,6 +148,139 @@ export function getRegistrationEmailTemplate(
   return templates[language] || templates.hy;
 }
 
+export function getPasswordResetEmailTemplate(
+  language: SupportedLanguage | 'en' | 'ru' | 'hy',
+  resetUrl: string,
+): EmailTemplateContent {
+  const templates: Record<string, EmailTemplateContent> = {
+    en: {
+      subject: 'Reset your password - AMTRANS',
+      html: `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <style>
+            body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }
+            .container { max-width: 600px; background: #ffffff; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+            .header { text-align: center; border-bottom: 1px solid #eef2f5; padding-bottom: 20px; margin-bottom: 20px; }
+            .header h1 { color: #1e293b; margin: 0; font-size: 24px; }
+            .content { color: #475569; font-size: 16px; line-height: 1.6; }
+            .btn-wrapper { text-align: center; margin: 30px 0; }
+            .btn { background-color: #2563eb; color: #ffffff !important; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; }
+            .footer { font-size: 13px; color: #94a3b8; border-top: 1px solid #eef2f5; padding-top: 20px; margin-top: 30px; word-break: break-all; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>Reset Your Password</h1>
+            </div>
+            <div class="content">
+              <p>We received a request to reset your password for your AMTRANS account.</p>
+              <p>To reset your password, please click the button below. This link is valid for 15 minutes:</p>
+              <div class="btn-wrapper">
+                <a href="${resetUrl}" class="btn" target="_blank">Reset Password</a>
+              </div>
+              <p>If you did not request a password reset, please ignore this email. Your password will remain unchanged.</p>
+            </div>
+            <div class="footer">
+              <p>If the button above does not work, copy and paste this URL into your browser:</p>
+              <p><a href="${resetUrl}">${resetUrl}</a></p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `,
+      text: `Reset Your Password - AMTRANS\n\nWe received a request to reset your password for your AMTRANS account.\n\nTo reset your password, visit this link (valid for 15 minutes):\n${resetUrl}\n\nIf you did not request a password reset, please ignore this email.`,
+    },
+    ru: {
+      subject: 'Сброс пароля - AMTRANS',
+      html: `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <style>
+            body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }
+            .container { max-width: 600px; background: #ffffff; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+            .header { text-align: center; border-bottom: 1px solid #eef2f5; padding-bottom: 20px; margin-bottom: 20px; }
+            .header h1 { color: #1e293b; margin: 0; font-size: 24px; }
+            .content { color: #475569; font-size: 16px; line-height: 1.6; }
+            .btn-wrapper { text-align: center; margin: 30px 0; }
+            .btn { background-color: #2563eb; color: #ffffff !important; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; }
+            .footer { font-size: 13px; color: #94a3b8; border-top: 1px solid #eef2f5; padding-top: 20px; margin-top: 30px; word-break: break-all; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>Сброс пароля</h1>
+            </div>
+            <div class="content">
+              <p>Мы получили запрос на сброс пароля для вашей учетной записи AMTRANS.</p>
+              <p>Чтобы сбросить пароль, нажмите кнопку ниже. Ссылка действительна в течение 15 минут:</p>
+              <div class="btn-wrapper">
+                <a href="${resetUrl}" class="btn" target="_blank">Сбросить пароль</a>
+              </div>
+              <p>Если вы не отправляли запрос на сброс пароля, просто проигнорируйте это письмо. Ваш пароль останется без изменений.</p>
+            </div>
+            <div class="footer">
+              <p>Если кнопка выше не работает, скопируйте и вставьте эту ссылку в ваш браузер:</p>
+              <p><a href="${resetUrl}">${resetUrl}</a></p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `,
+      text: `Сброс пароля - AMTRANS\n\nМы получили запрос на сброс пароля для вашей учетной записи AMTRANS.\n\nЧтобы сбросить пароль, перейдите по ссылке (действительна в течение 15 минут):\n${resetUrl}\n\nЕсли вы не запрашивали сброс пароля, просто проигнорируйте это письмо.`,
+    },
+    hy: {
+      subject: 'Գաղտնաբառի վերականգնում - AMTRANS',
+      html: `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <style>
+            body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }
+            .container { max-width: 600px; background: #ffffff; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+            .header { text-align: center; border-bottom: 1px solid #eef2f5; padding-bottom: 20px; margin-bottom: 20px; }
+            .header h1 { color: #1e293b; margin: 0; font-size: 24px; }
+            .content { color: #475569; font-size: 16px; line-height: 1.6; }
+            .btn-wrapper { text-align: center; margin: 30px 0; }
+            .btn { background-color: #2563eb; color: #ffffff !important; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; }
+            .footer { font-size: 13px; color: #94a3b8; border-top: 1px solid #eef2f5; padding-top: 20px; margin-top: 30px; word-break: break-all; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>Գաղտնաբառի վերականգնում</h1>
+            </div>
+            <div class="content">
+              <p>Մենք ստացել ենք Ձեր AMTRANS հաշվի գաղտնաբառը վերականգնելու հարցում:</p>
+              <p>Գաղտնաբառը վերականգնելու համար խնդրում ենք սեղմել ներքևի կոճակը: Հղումը վավեր է 15 րոպե:</p>
+              <div class="btn-wrapper">
+                <a href="${resetUrl}" class="btn" target="_blank">Վերականգնել գաղտնաբառը</a>
+              </div>
+              <p>Եթե Դուք չեք կատարել գաղտնաբառի վերականգնման հարցում, պարզապես անտեսեք այս նամակը: Ձեր գաղտնաբառը կմնա անփոփոխ:</p>
+            </div>
+            <div class="footer">
+              <p>Եթե վերևի կոճակը չի աշխատում, պատճենեք և տեղադրեք այս հղումը Ձեր բրաուզերում.</p>
+              <p><a href="${resetUrl}">${resetUrl}</a></p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `,
+      text: `Գաղտնաբառի վերականգնում - AMTRANS\n\nՄենք ստացել ենք Ձեր AMTRANS հաշվի գաղտնաբառը վերականգնելու հարցում:\n\nԳաղտնաբառը վերականգնելու համար անցեք այս հղումով (վավեր է 15 րոպե).\n${resetUrl}\n\nԵթե Դուք չեք կատարել գաղտնաբառի վերականգնման հարցում, պարզապես անտեսեք այս նամակը:`,
+    },
+  };
+
+  return templates[language] || templates.hy;
+}
+
 export interface ContactEmailTemplateParams {
   name: string;
   email: string;

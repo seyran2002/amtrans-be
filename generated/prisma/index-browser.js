@@ -147,6 +147,8 @@ exports.Prisma.UserScalarFieldEnum = {
   status: 'status',
   verificationToken: 'verificationToken',
   verificationTokenExpires: 'verificationTokenExpires',
+  resetPasswordToken: 'resetPasswordToken',
+  resetPasswordTokenExpires: 'resetPasswordTokenExpires',
   officeId: 'officeId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

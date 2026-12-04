@@ -494,6 +494,9 @@ export class OrdersService implements OnModuleInit {
       guestReceiverFirstName?: string | null;
       guestReceiverLastName?: string | null;
       guestReceiverPhoneNumber?: string | null;
+      estimatedPrice?: Prisma.Decimal | null;
+      estimatedById?: string | null;
+      estimatedAt?: Date | null;
     },
   ) {
     let attempts = 0;
@@ -515,6 +518,9 @@ export class OrdersService implements OnModuleInit {
             rate: dto.rate,
             price,
             tariffRateAtBooking,
+            estimatedPrice: options?.estimatedPrice ?? null,
+            estimatedById: options?.estimatedById ?? null,
+            estimatedAt: options?.estimatedAt ?? null,
             marketName: dto.marketName ? dto.marketName.trim() : null,
             comment: dto.comment ? dto.comment.trim() : null,
             isNew: dto.isNew !== undefined ? dto.isNew : true,
@@ -856,7 +862,17 @@ export class OrdersService implements OnModuleInit {
     } else {
       initialStatus = OrderStatus.PENDING_ESTIMATE;
       tariffRateAtBooking = null;
-      finalPrice = 0;
+      if (dto.estimatedPrice !== undefined) {
+        const estimatedPrice = Number(dto.estimatedPrice);
+        if (!Number.isFinite(estimatedPrice) || estimatedPrice <= 0) {
+          throw new BadRequestException(
+            'Estimated shipping price must be a positive number in AMD',
+          );
+        }
+        finalPrice = Number(estimatedPrice.toFixed(2));
+      } else {
+        finalPrice = 0;
+      }
     }
 
     // 4. Upload invoice file if provided
@@ -907,6 +923,13 @@ export class OrdersService implements OnModuleInit {
         guestReceiverFirstName,
         guestReceiverLastName,
         guestReceiverPhoneNumber,
+        ...(activeTariff || dto.estimatedPrice === undefined
+          ? {}
+          : {
+              estimatedPrice: new Prisma.Decimal(Number(dto.estimatedPrice).toFixed(2)),
+              estimatedById: operator.id,
+              estimatedAt: new Date(),
+            }),
       },
     );
 

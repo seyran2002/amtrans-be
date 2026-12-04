@@ -7,10 +7,19 @@ import {
   IsString,
   IsUUID,
   ValidateIf,
+  IsNumber,
+  Min,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 import { CreateOrderDto } from './create-order.dto';
 
 export class OperatorCreateOrderDto extends CreateOrderDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({}, { message: 'estimatedPrice must be a valid number' })
+  @Min(0.01, { message: 'estimatedPrice must be a positive amount in AMD' })
+  estimatedPrice?: number;
+
   @IsOptional()
   @IsUUID(undefined, { message: 'userId must be a valid UUID' })
   userId?: string;

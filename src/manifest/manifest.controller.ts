@@ -12,7 +12,11 @@ import { Roles } from '../auth/roles.decorator';
 import { RolesGuard } from '../auth/roles.guard';
 import { GetManifestDto } from './dto/get-manifest.dto';
 import { ManifestService } from './manifest.service';
-import { ManifestOfficeInfo, ManifestResponse } from './manifest.types';
+import {
+  ManifestCountryInfo,
+  ManifestOfficeInfo,
+  ManifestResponse,
+} from './manifest.types';
 
 @Controller('manifests')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -21,8 +25,8 @@ export class ManifestController {
   constructor(private readonly manifestService: ManifestService) {}
 
   /**
-   * GET /manifests?fromOfficeId=...&toOfficeId=...
-   * Fetches cargo manifest for a specific route.
+   * GET /manifests?fromCountryId=...&toCountryId=...
+   * Fetches cargo manifest for a specific country-to-country route.
    * Strictly enforces that only orders in "AIRPORT" status are included.
    */
   @Get()
@@ -31,6 +35,16 @@ export class ManifestController {
     @Query() query: GetManifestDto,
   ): Promise<ManifestResponse> {
     return this.manifestService.getManifest(query);
+  }
+
+  /**
+   * GET /manifests/countries
+   * Fetches available countries for origin/destination route selection.
+   */
+  @Get('countries')
+  @HttpCode(HttpStatus.OK)
+  async getCountries(): Promise<ManifestCountryInfo[]> {
+    return this.manifestService.getCountries();
   }
 
   /**

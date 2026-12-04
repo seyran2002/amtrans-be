@@ -2,6 +2,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -21,6 +22,9 @@ import { UpdateOrderDto } from './dto/update-order.dto';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 import { SubmitEstimateDto } from './dto/submit-estimate.dto';
 import { RespondEstimateDto } from './dto/respond-estimate.dto';
+import { BulkDeleteOrdersDto } from './dto/bulk-delete-orders.dto';
+import { SetAdditionalChargeDto } from './dto/set-additional-charge.dto';
+import { AssignDriverDto } from './dto/assign-driver.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -186,5 +190,42 @@ export class OrdersController {
     @UploadedFile() invoice?: Express.Multer.File,
   ) {
     return this.ordersService.update(id, req.user, updateOrderDto, invoice);
+  }
+
+  @Delete()
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.OPERATOR)
+  @HttpCode(HttpStatus.OK)
+  async bulkDelete(
+    @Body() bulkDeleteOrdersDto: BulkDeleteOrdersDto,
+  ): Promise<{ deletedCount: number }> {
+    return this.ordersService.bulkDeleteOrders(bulkDeleteOrdersDto.orderIds);
+  }
+
+  @Post(':orderId/additional-charge')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.OPERATOR)
+  @HttpCode(HttpStatus.OK)
+  async setAdditionalCharge(
+    @Request() req: { user: UserFromJwt },
+    @Param('orderId') orderId: string,
+    @Body() setAdditionalChargeDto: SetAdditionalChargeDto,
+  ) {
+    return this.ordersService.setAdditionalCharge(
+      orderId,
+      req.user,
+      setAdditionalChargeDto,
+    );
+  }
+
+  @Patch(':orderId/driver')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.OPERATOR)
+  @HttpCode(HttpStatus.OK)
+  async assignDriver(
+    @Param('orderId') orderId: string,
+    @Body() assignDriverDto: AssignDriverDto,
+  ) {
+    return this.ordersService.assignDriver(orderId, assignDriverDto);
   }
 }

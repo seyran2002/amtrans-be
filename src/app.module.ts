@@ -18,6 +18,7 @@ import { ContactModule } from './contact/contact.module';
 import { SupportChatModule } from './support-chat/support-chat.module';
 import { PaymentsModule } from './payments/payments.module';
 import { ManifestModule } from './manifest/manifest.module';
+import { DriversModule } from './drivers/drivers.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { ManifestModule } from './manifest/manifest.module';
     SupportChatModule,
     PaymentsModule,
     ManifestModule,
+    DriversModule,
   ],
   controllers: [AppController],
   providers: [AppService],

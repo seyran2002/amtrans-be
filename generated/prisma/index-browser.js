@@ -122,7 +122,9 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 
 exports.Prisma.SystemSettingScalarFieldEnum = {
   id: 'id',
-  volumetricDivisor: 'volumetricDivisor'
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.UserScalarFieldEnum = {
@@ -241,6 +243,9 @@ exports.Prisma.OrderScalarFieldEnum = {
   invoiceUrl: 'invoiceUrl',
   comment: 'comment',
   isNew: 'isNew',
+  additionalCharge: 'additionalCharge',
+  additionalChargeCurrency: 'additionalChargeCurrency',
+  driverId: 'driverId',
   tariffRateAtBooking: 'tariffRateAtBooking',
   rate: 'rate',
   estimatedPrice: 'estimatedPrice',
@@ -284,6 +289,15 @@ exports.Prisma.PaymentScalarFieldEnum = {
   currency: 'currency',
   createdById: 'createdById',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.DriverScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  surname: 'surname',
+  phone: 'phone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -331,6 +345,11 @@ exports.Currency = exports.$Enums.Currency = {
   AMD: 'AMD'
 };
 
+exports.PaymentCurrency = exports.$Enums.PaymentCurrency = {
+  AMD: 'AMD',
+  RUB: 'RUB'
+};
+
 exports.OrderStatus = exports.$Enums.OrderStatus = {
   UNDER_REVIEW: 'UNDER_REVIEW',
   PENDING_ESTIMATE: 'PENDING_ESTIMATE',
@@ -347,11 +366,6 @@ exports.OrderStatus = exports.$Enums.OrderStatus = {
   DELIVERED: 'DELIVERED'
 };
 
-exports.PaymentCurrency = exports.$Enums.PaymentCurrency = {
-  AMD: 'AMD',
-  RUB: 'RUB'
-};
-
 exports.Prisma.ModelName = {
   SystemSetting: 'SystemSetting',
   User: 'User',
@@ -364,7 +378,8 @@ exports.Prisma.ModelName = {
   Order: 'Order',
   OrderPackage: 'OrderPackage',
   OrderProduct: 'OrderProduct',
-  Payment: 'Payment'
+  Payment: 'Payment',
+  Driver: 'Driver'
 };
 
 /**

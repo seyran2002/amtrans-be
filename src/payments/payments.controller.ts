@@ -26,7 +26,7 @@ import {
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class PaymentsController {
-  constructor(private readonly paymentsService: PaymentsService) {}
+  constructor(private readonly paymentsService: PaymentsService) { }
 
   @Post('orders/:orderId/payments')
   @UseGuards(RolesGuard)
@@ -42,11 +42,12 @@ export class PaymentsController {
 
   @Get('admin/cash-desk')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.OPERATOR)
   @HttpCode(HttpStatus.OK)
   async getCashDesk(
+    @Request() req: { user: UserFromJwt },
     @Query() query: GetCashDeskQueryDto,
   ): Promise<CashDeskResponse> {
-    return this.paymentsService.getCashDesk(query);
+    return this.paymentsService.getCashDesk(query, req.user);
   }
 }

@@ -12,7 +12,12 @@ import { ConflictException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomInt } from 'node:crypto';
 import * as QRCode from 'qrcode';
-import { OrderStatus, Prisma, Role } from '../../generated/prisma';
+import { OrderStatus, PaymentCurrency, Prisma, Role } from '../../generated/prisma';
+import {
+  calculateOrderPricing,
+  OrderPaymentInput,
+  OrderPricingInput,
+} from '../common/order-pricing.utils';
 import { CloudinaryService, CloudinaryUploadResult } from '../cloudinary/cloudinary.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { EmailService } from '../email/email.service';
@@ -28,6 +33,8 @@ import { UserFromJwt } from '../auth/jwt.strategy';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OperatorCreateOrderDto } from './dto/operator-create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
+import { SetAdditionalChargeDto } from './dto/set-additional-charge.dto';
+import { AssignDriverDto } from './dto/assign-driver.dto';
 import { roundCurrencyAmount } from '../common/currency.utils';
 import { SubmitEstimateDto } from './dto/submit-estimate.dto';
 import { RespondEstimateDto, EstimateAction } from './dto/respond-estimate.dto';
@@ -146,10 +153,14 @@ export class OrdersService implements OnModuleInit {
       height: number | Prisma.Decimal | string;
     }>,
   ): Promise<number> {
-    const setting = await this.prisma.systemSetting.findFirst();
+    const setting = await this.prisma.systemSetting.findUnique({
+      where: {
+        key: 'volumetricDivisor',
+      },
+    });
     const divisor =
-      setting && setting.volumetricDivisor > 0
-        ? setting.volumetricDivisor
+      setting && Number(setting.value) > 0
+        ? Number(setting.value)
         : 6000;
 
     let totalWinnerWeight = 0;
@@ -1125,6 +1136,23 @@ export class OrdersService implements OnModuleInit {
     }
 
     const updatedOrder = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${id.trim()} FOR UPDATE`;
+
+      const lockedOrder = await tx.order.findUnique({
+        where: { id: id.trim() },
+        select: { status: true },
+      });
+
+      if (!lockedOrder) {
+        throw new NotFoundException(`Order with id "${id}" not found`);
+      }
+
+      const updateData: Prisma.OrderUpdateInput = { ...data };
+      const nextStatus = data.status as OrderStatus | undefined;
+      if (this.shouldClearDriverOnStatusChange(lockedOrder.status, nextStatus)) {
+        updateData.driver = { disconnect: true };
+      }
+
       if (dto.packages !== undefined) {
         await tx.orderPackage.deleteMany({
           where: { orderId: id.trim() },
@@ -1163,7 +1191,7 @@ export class OrdersService implements OnModuleInit {
 
       return tx.order.update({
         where: { id: id.trim() },
-        data,
+        data: updateData,
         include: ORDER_DETAIL_INCLUDE,
       });
     });
@@ -1182,6 +1210,17 @@ export class OrdersService implements OnModuleInit {
     return updatedOrder;
   }
 
+  private shouldClearDriverOnStatusChange(
+    currentStatus: OrderStatus,
+    nextStatus?: OrderStatus,
+  ): boolean {
+    return (
+      currentStatus === OrderStatus.IN_TRANSIT &&
+      nextStatus !== undefined &&
+      nextStatus !== OrderStatus.IN_TRANSIT
+    );
+  }
+
   async updateStatus(id: string, status: OrderStatus) {
     if (!id || !id.trim()) {
       throw new BadRequestException('Order id is required');
@@ -1191,23 +1230,42 @@ export class OrdersService implements OnModuleInit {
       throw new BadRequestException('Status is required');
     }
 
-    const order = await this.prisma.order.findUnique({
-      where: { id: id.trim() },
-    });
+    const trimmedId = id.trim();
 
-    if (!order) {
-      throw new NotFoundException(`Order with id "${id}" not found`);
-    }
+    const { oldStatus, updatedOrder } = await this.prisma.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${trimmedId} FOR UPDATE`;
 
-    this.validateOperatorStatusTransition(order.status, status);
+        const order = await tx.order.findUnique({
+          where: { id: trimmedId },
+        });
 
-    const oldStatus = order.status;
+        if (!order) {
+          throw new NotFoundException(`Order with id "${id}" not found`);
+        }
 
-    const updatedOrder = await this.prisma.order.update({
-      where: { id: id.trim() },
-      data: { status },
-      include: ORDER_DETAIL_INCLUDE,
-    });
+        this.validateOperatorStatusTransition(order.status, status);
+
+        const shouldClearDriver = this.shouldClearDriverOnStatusChange(
+          order.status,
+          status,
+        );
+
+        const updated = await tx.order.update({
+          where: { id: trimmedId },
+          data: {
+            status,
+            ...(shouldClearDriver ? { driverId: null } : {}),
+          },
+          include: ORDER_DETAIL_INCLUDE,
+        });
+
+        return {
+          oldStatus: order.status,
+          updatedOrder: updated,
+        };
+      },
+    );
 
     if (oldStatus !== status) {
       // When status becomes PENDING_ESTIMATE on status update, notify operators via Telegram
@@ -1437,12 +1495,29 @@ export class OrdersService implements OnModuleInit {
     }
   }
 
+  private attachOrderPricing<
+    T extends OrderPricingInput & { payments?: OrderPaymentInput[] },
+  >(order: T) {
+    const pricing = calculateOrderPricing(order, order.payments ?? []);
+
+    return {
+      ...order,
+      price: pricing.basePriceAMD.toFixed(2),
+      additionalCharge: pricing.additionalCharge.toFixed(2),
+      additionalChargeCurrency: pricing.additionalChargeCurrency,
+      additionalChargeAMD: pricing.additionalChargeAMD.toFixed(2),
+      totalPrice: pricing.totalPriceAMD.toFixed(2),
+      totalPaid: pricing.totalPaidAMD.toFixed(2),
+      remainingBalance: pricing.remainingBalanceAMD.toFixed(2),
+    };
+  }
+
   async findByOfficeId(officeId: string) {
     if (!officeId || !officeId.trim()) {
       throw new BadRequestException('officeId is required');
     }
 
-    return this.prisma.order.findMany({
+    const orders = await this.prisma.order.findMany({
       where: {
         OR: [
           { fromOfficeId: officeId.trim() },
@@ -1452,6 +1527,8 @@ export class OrdersService implements OnModuleInit {
       orderBy: { createdAt: 'desc' },
       include: ORDER_DETAIL_INCLUDE,
     });
+
+    return orders.map((order) => this.attachOrderPricing(order));
   }
 
   async findOne(id: string, user: UserFromJwt) {
@@ -1529,7 +1606,7 @@ export class OrdersService implements OnModuleInit {
       throw new ForbiddenException('You do not have permission to view this order');
     }
 
-    return order;
+    return this.attachOrderPricing(order);
   }
 
   async findAll() {
@@ -1589,7 +1666,7 @@ export class OrdersService implements OnModuleInit {
   }
 
   async findMyOrders(userId: string) {
-    return this.prisma.order.findMany({
+    const orders = await this.prisma.order.findMany({
       where: { userId: userId },
       orderBy: { createdAt: 'desc' },
       select: {
@@ -1601,6 +1678,8 @@ export class OrdersService implements OnModuleInit {
         marketName: true,
         tariffRateAtBooking: true,
         price: true,
+        additionalCharge: true,
+        additionalChargeCurrency: true,
         isNew: true,
         packages: {
           orderBy: { sortOrder: 'asc' },
@@ -1644,6 +1723,8 @@ export class OrdersService implements OnModuleInit {
         },
       },
     });
+
+    return orders.map((order) => this.attachOrderPricing(order));
   }
 
   async getOriginOfficeSummary(officeId: string) {
@@ -2161,5 +2242,218 @@ export class OrdersService implements OnModuleInit {
       }
     }
     throw lastError;
+  }
+
+  async bulkDeleteOrders(
+    orderIds: string[],
+  ): Promise<{ deletedCount: number }> {
+    const uniqueOrderIds = Array.from(
+      new Set(
+        (orderIds || [])
+          .map((id) => (typeof id === 'string' ? id.trim() : ''))
+          .filter(Boolean),
+      ),
+    );
+
+    if (uniqueOrderIds.length === 0) {
+      throw new BadRequestException(
+        'orderIds must be a non-empty array of valid order IDs',
+      );
+    }
+
+    const result = await this.prisma.$transaction(async (tx) => {
+      return tx.order.deleteMany({
+        where: {
+          id: { in: uniqueOrderIds },
+        },
+      });
+    });
+
+    return {
+      deletedCount: result.count,
+    };
+  }
+
+  async setAdditionalCharge(
+    orderId: string,
+    user: UserFromJwt,
+    dto: SetAdditionalChargeDto,
+  ) {
+    if (
+      dto.amount === undefined ||
+      dto.amount === null ||
+      Number.isNaN(dto.amount) ||
+      dto.amount < 0
+    ) {
+      throw new BadRequestException({
+        statusCode: 400,
+        error: 'INVALID_ADDITIONAL_CHARGE_AMOUNT',
+        message: 'Additional charge amount must not be negative',
+      });
+    }
+
+    let amountDecimal: Prisma.Decimal;
+    try {
+      amountDecimal = new Prisma.Decimal(dto.amount);
+    } catch {
+      throw new BadRequestException({
+        statusCode: 400,
+        error: 'INVALID_ADDITIONAL_CHARGE_AMOUNT',
+        message: 'Invalid additional charge amount format',
+      });
+    }
+
+    if (amountDecimal.lt(0)) {
+      throw new BadRequestException({
+        statusCode: 400,
+        error: 'INVALID_ADDITIONAL_CHARGE_AMOUNT',
+        message: 'Additional charge amount must not be negative',
+      });
+    }
+
+    if (amountDecimal.gt(0)) {
+      if (!dto.currency) {
+        throw new BadRequestException({
+          statusCode: 400,
+          error: 'ADDITIONAL_CHARGE_CURRENCY_REQUIRED',
+          message: 'currency is required when additional charge is greater than zero',
+        });
+      }
+      if (
+        dto.currency !== PaymentCurrency.AMD &&
+        dto.currency !== PaymentCurrency.RUB
+      ) {
+        throw new BadRequestException({
+          statusCode: 400,
+          error: 'UNSUPPORTED_ADDITIONAL_CHARGE_CURRENCY',
+          message: 'currency must be either AMD or RUB',
+        });
+      }
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${orderId} FOR UPDATE`;
+
+      const order = await tx.order.findUnique({
+        where: { id: orderId },
+        include: {
+          payments: true,
+        },
+      });
+
+      if (!order) {
+        throw new NotFoundException({
+          statusCode: 404,
+          error: 'ORDER_NOT_FOUND',
+          message: 'Order not found',
+        });
+      }
+
+      if (user.role === Role.OPERATOR) {
+        if (!user.officeId) {
+          throw new ForbiddenException({
+            statusCode: 403,
+            message: 'You are not assigned to any office',
+          });
+        }
+        if (
+          order.fromOfficeId !== user.officeId &&
+          order.toOfficeId !== user.officeId
+        ) {
+          throw new ForbiddenException({
+            statusCode: 403,
+            message:
+              'You can only update additional charges for orders involving your office',
+          });
+        }
+      }
+
+      const isClearing = amountDecimal.eq(0);
+      let nextCurrency: PaymentCurrency | null = null;
+      let nextAmount = new Prisma.Decimal(0);
+
+      if (!isClearing) {
+        nextCurrency = dto.currency!;
+        nextAmount = amountDecimal;
+
+        if (nextCurrency === PaymentCurrency.RUB) {
+          if (!order.rate || new Prisma.Decimal(order.rate).lte(0)) {
+            throw new BadRequestException({
+              statusCode: 400,
+              error: 'ORDER_RATE_NOT_AVAILABLE',
+              message: 'Order exchange rate is not available or invalid',
+            });
+          }
+        }
+      }
+
+      const updatedOrder = await tx.order.update({
+        where: { id: order.id },
+        data: {
+          additionalCharge: nextAmount,
+          additionalChargeCurrency: nextCurrency,
+        },
+      });
+
+      const pricing = calculateOrderPricing(updatedOrder, order.payments);
+
+      return {
+        orderId: updatedOrder.id,
+        price: pricing.basePriceAMD.toFixed(2),
+        additionalCharge: pricing.additionalCharge.toFixed(2),
+        additionalChargeCurrency: pricing.additionalChargeCurrency,
+        additionalChargeAMD: pricing.additionalChargeAMD.toFixed(2),
+        totalPrice: pricing.totalPriceAMD.toFixed(2),
+        remainingBalance: pricing.remainingBalanceAMD.toFixed(2),
+      };
+    });
+  }
+
+  async assignDriver(orderId: string, dto: AssignDriverDto) {
+    const trimmedOrderId = orderId?.trim();
+    if (!trimmedOrderId) {
+      throw new BadRequestException('Order id is required');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${trimmedOrderId} FOR UPDATE`;
+
+      const order = await tx.order.findUnique({
+        where: { id: trimmedOrderId },
+      });
+
+      if (!order) {
+        throw new NotFoundException(`Order with id "${trimmedOrderId}" not found`);
+      }
+
+      if (order.status !== OrderStatus.IN_TRANSIT) {
+        throw new BadRequestException(
+          'Driver can only be assigned or unassigned when order status is IN_TRANSIT',
+        );
+      }
+
+      if (dto.driverId !== null) {
+        const driver = await tx.driver.findUnique({
+          where: { id: dto.driverId },
+        });
+
+        if (!driver) {
+          throw new NotFoundException(`Driver with id "${dto.driverId}" not found`);
+        }
+      }
+
+      const updatedOrder = await tx.order.update({
+        where: { id: order.id },
+        data: {
+          driverId: dto.driverId,
+        },
+        include: {
+          ...ORDER_DETAIL_INCLUDE,
+          driver: true,
+        },
+      });
+
+      return this.attachOrderPricing(updatedOrder);
+    });
   }
 }

@@ -8,6 +8,7 @@ import { PaymentCurrency, Prisma, Role } from '../../generated/prisma';
 import { UserFromJwt } from '../auth/jwt.strategy';
 import { PrismaService } from '../prisma/prisma.service';
 import { roundCurrencyAmount } from '../common/currency.utils';
+import { calculateOrderPricing } from '../common/order-pricing.utils';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { GetCashDeskQueryDto } from './dto/get-cash-desk-query.dto';
 
@@ -147,44 +148,16 @@ export class PaymentsService {
         }
       }
 
-      const orderTotalAMD = new Prisma.Decimal(
-        roundCurrencyAmount(order.price ?? 0, 'AMD'),
-      );
+      const pricing = calculateOrderPricing(order, order.payments);
+      const orderTotalAMD = pricing.totalPriceAMD;
+      const existingPaidAMD = pricing.totalPaidAMD;
 
-      // Calculate existing paid AMD using Prisma.Decimal and rounded amounts
-      let existingPaidAMD = new Prisma.Decimal(0);
-      for (const payment of order.payments) {
-        const paymentAmount = new Prisma.Decimal(payment.amount);
-        if (payment.currency === PaymentCurrency.AMD) {
-          existingPaidAMD = existingPaidAMD.add(
-            new Prisma.Decimal(roundCurrencyAmount(paymentAmount.toNumber(), 'AMD')),
-          );
-        } else if (payment.currency === PaymentCurrency.RUB) {
-          if (!order.rate || new Prisma.Decimal(order.rate).lte(0)) {
-            throw new BadRequestException({
-              statusCode: 400,
-              error: 'ORDER_RATE_NOT_AVAILABLE',
-              message: 'Order exchange rate is not available or invalid for calculation',
-            });
-          }
-          const rubRounded = roundCurrencyAmount(paymentAmount.toNumber(), 'RUB');
-          const amdEq = roundCurrencyAmount(
-            new Prisma.Decimal(rubRounded).mul(new Prisma.Decimal(order.rate)).toNumber(),
-            'AMD',
-          );
-          existingPaidAMD = existingPaidAMD.add(new Prisma.Decimal(amdEq));
-        }
-      }
-      existingPaidAMD = new Prisma.Decimal(
-        roundCurrencyAmount(existingPaidAMD.toNumber(), 'AMD'),
-      );
+      const currentRemainingAMD = pricing.remainingBalanceAMD.gt(0)
+        ? pricing.remainingBalanceAMD
+        : new Prisma.Decimal(0);
 
-      const currentRemainingAMD = new Prisma.Decimal(
-        roundCurrencyAmount(Math.max(0, orderTotalAMD.sub(existingPaidAMD).toNumber()), 'AMD'),
-      );
-
-      // Reject if order is already completed
-      if (currentRemainingAMD.lte(0)) {
+      // Reject if order is already completed (or overpaid)
+      if (pricing.remainingBalanceAMD.lte(0)) {
         throw new BadRequestException({
           statusCode: 400,
           error: 'PAYMENT_ALREADY_COMPLETED',
@@ -301,7 +274,10 @@ export class PaymentsService {
     );
   }
 
-  async getCashDesk(query: GetCashDeskQueryDto): Promise<CashDeskResponse> {
+  async getCashDesk(
+    query: GetCashDeskQueryDto,
+    user: UserFromJwt,
+  ): Promise<CashDeskResponse> {
     const { fromDate, toDate, officeId } = query;
 
     // 1. Validate dates if provided
@@ -321,13 +297,30 @@ export class PaymentsService {
       throw new BadRequestException('fromDate cannot be greater than toDate');
     }
 
-    // 2. Validate office if provided
-    if (officeId) {
-      const office = await this.prisma.office.findUnique({
-        where: { id: officeId.trim() },
+    // 2. Resolve office scope based on role
+    let effectiveOfficeId: string | undefined;
+
+    if (user.role === Role.OPERATOR) {
+      const operator = await this.prisma.user.findUnique({
+        where: { id: user.id },
+        select: { officeId: true },
       });
-      if (!office) {
-        throw new NotFoundException(`Office with id "${officeId}" not found`);
+
+      if (!operator?.officeId) {
+        throw new ForbiddenException('You are not assigned to any office');
+      }
+
+      effectiveOfficeId = operator.officeId;
+    } else {
+      effectiveOfficeId = officeId?.trim() || undefined;
+
+      if (effectiveOfficeId) {
+        const office = await this.prisma.office.findUnique({
+          where: { id: effectiveOfficeId },
+        });
+        if (!office) {
+          throw new NotFoundException(`Office with id "${officeId}" not found`);
+        }
       }
     }
 
@@ -357,9 +350,9 @@ export class PaymentsService {
       where.createdAt = createdAtFilter;
     }
 
-    if (officeId) {
+    if (effectiveOfficeId) {
       where.createdBy = {
-        officeId: officeId.trim(),
+        officeId: effectiveOfficeId,
       };
     }
 

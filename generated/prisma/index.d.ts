@@ -73,6 +73,11 @@ export type OrderProduct = $Result.DefaultSelection<Prisma.$OrderProductPayload>
  * 
  */
 export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
+/**
+ * Model Driver
+ * 
+ */
+export type Driver = $Result.DefaultSelection<Prisma.$DriverPayload>
 
 /**
  * Enums
@@ -420,6 +425,16 @@ export class PrismaClient<
     * ```
     */
   get payment(): Prisma.PaymentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.driver`: Exposes CRUD operations for the **Driver** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Drivers
+    * const drivers = await prisma.driver.findMany()
+    * ```
+    */
+  get driver(): Prisma.DriverDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -878,7 +893,8 @@ export namespace Prisma {
     Order: 'Order',
     OrderPackage: 'OrderPackage',
     OrderProduct: 'OrderProduct',
-    Payment: 'Payment'
+    Payment: 'Payment',
+    Driver: 'Driver'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -894,7 +910,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "systemSetting" | "user" | "supportChat" | "supportMessage" | "receiver" | "country" | "office" | "tariff" | "order" | "orderPackage" | "orderProduct" | "payment"
+      modelProps: "systemSetting" | "user" | "supportChat" | "supportMessage" | "receiver" | "country" | "office" | "tariff" | "order" | "orderPackage" | "orderProduct" | "payment" | "driver"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1786,6 +1802,80 @@ export namespace Prisma {
           }
         }
       }
+      Driver: {
+        payload: Prisma.$DriverPayload<ExtArgs>
+        fields: Prisma.DriverFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DriverFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DriverFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>
+          }
+          findFirst: {
+            args: Prisma.DriverFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DriverFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>
+          }
+          findMany: {
+            args: Prisma.DriverFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>[]
+          }
+          create: {
+            args: Prisma.DriverCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>
+          }
+          createMany: {
+            args: Prisma.DriverCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DriverCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>[]
+          }
+          delete: {
+            args: Prisma.DriverDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>
+          }
+          update: {
+            args: Prisma.DriverUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>
+          }
+          deleteMany: {
+            args: Prisma.DriverDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DriverUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DriverUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>[]
+          }
+          upsert: {
+            args: Prisma.DriverUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverPayload>
+          }
+          aggregate: {
+            args: Prisma.DriverAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDriver>
+          }
+          groupBy: {
+            args: Prisma.DriverGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DriverGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DriverCountArgs<ExtArgs>
+            result: $Utils.Optional<DriverCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1921,6 +2011,7 @@ export namespace Prisma {
     orderPackage?: OrderPackageOmit
     orderProduct?: OrderProductOmit
     payment?: PaymentOmit
+    driver?: DriverOmit
   }
 
   /* Types for Logging */
@@ -2273,6 +2364,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type DriverCountOutputType
+   */
+
+  export type DriverCountOutputType = {
+    orders: number
+  }
+
+  export type DriverCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | DriverCountOutputTypeCountOrdersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DriverCountOutputType without action
+   */
+  export type DriverCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverCountOutputType
+     */
+    select?: DriverCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DriverCountOutputType without action
+   */
+  export type DriverCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -2282,58 +2404,52 @@ export namespace Prisma {
 
   export type AggregateSystemSetting = {
     _count: SystemSettingCountAggregateOutputType | null
-    _avg: SystemSettingAvgAggregateOutputType | null
-    _sum: SystemSettingSumAggregateOutputType | null
     _min: SystemSettingMinAggregateOutputType | null
     _max: SystemSettingMaxAggregateOutputType | null
   }
 
-  export type SystemSettingAvgAggregateOutputType = {
-    volumetricDivisor: number | null
-  }
-
-  export type SystemSettingSumAggregateOutputType = {
-    volumetricDivisor: number | null
-  }
-
   export type SystemSettingMinAggregateOutputType = {
     id: string | null
-    volumetricDivisor: number | null
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
   }
 
   export type SystemSettingMaxAggregateOutputType = {
     id: string | null
-    volumetricDivisor: number | null
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
   }
 
   export type SystemSettingCountAggregateOutputType = {
     id: number
-    volumetricDivisor: number
+    key: number
+    value: number
+    updatedAt: number
     _all: number
   }
 
 
-  export type SystemSettingAvgAggregateInputType = {
-    volumetricDivisor?: true
-  }
-
-  export type SystemSettingSumAggregateInputType = {
-    volumetricDivisor?: true
-  }
-
   export type SystemSettingMinAggregateInputType = {
     id?: true
-    volumetricDivisor?: true
+    key?: true
+    value?: true
+    updatedAt?: true
   }
 
   export type SystemSettingMaxAggregateInputType = {
     id?: true
-    volumetricDivisor?: true
+    key?: true
+    value?: true
+    updatedAt?: true
   }
 
   export type SystemSettingCountAggregateInputType = {
     id?: true
-    volumetricDivisor?: true
+    key?: true
+    value?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -2375,18 +2491,6 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Select which fields to average
-    **/
-    _avg?: SystemSettingAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: SystemSettingSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
      * Select which fields to find the minimum value
     **/
     _min?: SystemSettingMinAggregateInputType
@@ -2417,18 +2521,16 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: SystemSettingCountAggregateInputType | true
-    _avg?: SystemSettingAvgAggregateInputType
-    _sum?: SystemSettingSumAggregateInputType
     _min?: SystemSettingMinAggregateInputType
     _max?: SystemSettingMaxAggregateInputType
   }
 
   export type SystemSettingGroupByOutputType = {
     id: string
-    volumetricDivisor: number
+    key: string
+    value: string
+    updatedAt: Date
     _count: SystemSettingCountAggregateOutputType | null
-    _avg: SystemSettingAvgAggregateOutputType | null
-    _sum: SystemSettingSumAggregateOutputType | null
     _min: SystemSettingMinAggregateOutputType | null
     _max: SystemSettingMaxAggregateOutputType | null
   }
@@ -2449,32 +2551,42 @@ export namespace Prisma {
 
   export type SystemSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    volumetricDivisor?: boolean
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
   }, ExtArgs["result"]["systemSetting"]>
 
   export type SystemSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    volumetricDivisor?: boolean
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
   }, ExtArgs["result"]["systemSetting"]>
 
   export type SystemSettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    volumetricDivisor?: boolean
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
   }, ExtArgs["result"]["systemSetting"]>
 
   export type SystemSettingSelectScalar = {
     id?: boolean
-    volumetricDivisor?: boolean
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
   }
 
-  export type SystemSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "volumetricDivisor", ExtArgs["result"]["systemSetting"]>
+  export type SystemSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "key" | "value" | "updatedAt", ExtArgs["result"]["systemSetting"]>
 
   export type $SystemSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SystemSetting"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      volumetricDivisor: number
+      key: string
+      value: string
+      updatedAt: Date
     }, ExtArgs["result"]["systemSetting"]>
     composites: {}
   }
@@ -2899,7 +3011,9 @@ export namespace Prisma {
    */
   interface SystemSettingFieldRefs {
     readonly id: FieldRef<"SystemSetting", 'String'>
-    readonly volumetricDivisor: FieldRef<"SystemSetting", 'Int'>
+    readonly key: FieldRef<"SystemSetting", 'String'>
+    readonly value: FieldRef<"SystemSetting", 'String'>
+    readonly updatedAt: FieldRef<"SystemSetting", 'DateTime'>
   }
     
 
@@ -3099,7 +3213,7 @@ export namespace Prisma {
     /**
      * The data needed to create a SystemSetting.
      */
-    data?: XOR<SystemSettingCreateInput, SystemSettingUncheckedCreateInput>
+    data: XOR<SystemSettingCreateInput, SystemSettingUncheckedCreateInput>
   }
 
   /**
@@ -11595,6 +11709,7 @@ export namespace Prisma {
 
   export type OrderAvgAggregateOutputType = {
     price: Decimal | null
+    additionalCharge: Decimal | null
     tariffRateAtBooking: Decimal | null
     rate: Decimal | null
     estimatedPrice: Decimal | null
@@ -11602,6 +11717,7 @@ export namespace Prisma {
 
   export type OrderSumAggregateOutputType = {
     price: Decimal | null
+    additionalCharge: Decimal | null
     tariffRateAtBooking: Decimal | null
     rate: Decimal | null
     estimatedPrice: Decimal | null
@@ -11634,6 +11750,9 @@ export namespace Prisma {
     invoiceUrl: string | null
     comment: string | null
     isNew: boolean | null
+    additionalCharge: Decimal | null
+    additionalChargeCurrency: $Enums.PaymentCurrency | null
+    driverId: string | null
     tariffRateAtBooking: Decimal | null
     rate: Decimal | null
     estimatedPrice: Decimal | null
@@ -11673,6 +11792,9 @@ export namespace Prisma {
     invoiceUrl: string | null
     comment: string | null
     isNew: boolean | null
+    additionalCharge: Decimal | null
+    additionalChargeCurrency: $Enums.PaymentCurrency | null
+    driverId: string | null
     tariffRateAtBooking: Decimal | null
     rate: Decimal | null
     estimatedPrice: Decimal | null
@@ -11712,6 +11834,9 @@ export namespace Prisma {
     invoiceUrl: number
     comment: number
     isNew: number
+    additionalCharge: number
+    additionalChargeCurrency: number
+    driverId: number
     tariffRateAtBooking: number
     rate: number
     estimatedPrice: number
@@ -11728,6 +11853,7 @@ export namespace Prisma {
 
   export type OrderAvgAggregateInputType = {
     price?: true
+    additionalCharge?: true
     tariffRateAtBooking?: true
     rate?: true
     estimatedPrice?: true
@@ -11735,6 +11861,7 @@ export namespace Prisma {
 
   export type OrderSumAggregateInputType = {
     price?: true
+    additionalCharge?: true
     tariffRateAtBooking?: true
     rate?: true
     estimatedPrice?: true
@@ -11767,6 +11894,9 @@ export namespace Prisma {
     invoiceUrl?: true
     comment?: true
     isNew?: true
+    additionalCharge?: true
+    additionalChargeCurrency?: true
+    driverId?: true
     tariffRateAtBooking?: true
     rate?: true
     estimatedPrice?: true
@@ -11806,6 +11936,9 @@ export namespace Prisma {
     invoiceUrl?: true
     comment?: true
     isNew?: true
+    additionalCharge?: true
+    additionalChargeCurrency?: true
+    driverId?: true
     tariffRateAtBooking?: true
     rate?: true
     estimatedPrice?: true
@@ -11845,6 +11978,9 @@ export namespace Prisma {
     invoiceUrl?: true
     comment?: true
     isNew?: true
+    additionalCharge?: true
+    additionalChargeCurrency?: true
+    driverId?: true
     tariffRateAtBooking?: true
     rate?: true
     estimatedPrice?: true
@@ -11971,6 +12107,9 @@ export namespace Prisma {
     invoiceUrl: string | null
     comment: string | null
     isNew: boolean
+    additionalCharge: Decimal
+    additionalChargeCurrency: $Enums.PaymentCurrency | null
+    driverId: string | null
     tariffRateAtBooking: Decimal | null
     rate: Decimal | null
     estimatedPrice: Decimal | null
@@ -12029,6 +12168,9 @@ export namespace Prisma {
     invoiceUrl?: boolean
     comment?: boolean
     isNew?: boolean
+    additionalCharge?: boolean
+    additionalChargeCurrency?: boolean
+    driverId?: boolean
     tariffRateAtBooking?: boolean
     rate?: boolean
     estimatedPrice?: boolean
@@ -12040,6 +12182,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    driver?: boolean | Order$driverArgs<ExtArgs>
     packages?: boolean | Order$packagesArgs<ExtArgs>
     products?: boolean | Order$productsArgs<ExtArgs>
     payments?: boolean | Order$paymentsArgs<ExtArgs>
@@ -12078,6 +12221,9 @@ export namespace Prisma {
     invoiceUrl?: boolean
     comment?: boolean
     isNew?: boolean
+    additionalCharge?: boolean
+    additionalChargeCurrency?: boolean
+    driverId?: boolean
     tariffRateAtBooking?: boolean
     rate?: boolean
     estimatedPrice?: boolean
@@ -12089,6 +12235,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    driver?: boolean | Order$driverArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -12123,6 +12270,9 @@ export namespace Prisma {
     invoiceUrl?: boolean
     comment?: boolean
     isNew?: boolean
+    additionalCharge?: boolean
+    additionalChargeCurrency?: boolean
+    driverId?: boolean
     tariffRateAtBooking?: boolean
     rate?: boolean
     estimatedPrice?: boolean
@@ -12134,6 +12284,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    driver?: boolean | Order$driverArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -12168,6 +12319,9 @@ export namespace Prisma {
     invoiceUrl?: boolean
     comment?: boolean
     isNew?: boolean
+    additionalCharge?: boolean
+    additionalChargeCurrency?: boolean
+    driverId?: boolean
     tariffRateAtBooking?: boolean
     rate?: boolean
     estimatedPrice?: boolean
@@ -12180,9 +12334,10 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fromOfficeId" | "toOfficeId" | "userId" | "receiverId" | "createdById" | "guestFirstName" | "guestLastName" | "guestPhoneNumber" | "guestEmail" | "guestHyDocumentType" | "guestEnDocumentType" | "guestRuDocumentType" | "guestDocumentNumber" | "guestIsIndividual" | "guestCompanyName" | "guestTaxpayerId" | "guestReceiverFirstName" | "guestReceiverLastName" | "guestReceiverPhoneNumber" | "price" | "currency" | "marketName" | "invoiceUrl" | "comment" | "isNew" | "tariffRateAtBooking" | "rate" | "estimatedPrice" | "estimatedById" | "estimatedAt" | "qrCode" | "trackingNumber" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fromOfficeId" | "toOfficeId" | "userId" | "receiverId" | "createdById" | "guestFirstName" | "guestLastName" | "guestPhoneNumber" | "guestEmail" | "guestHyDocumentType" | "guestEnDocumentType" | "guestRuDocumentType" | "guestDocumentNumber" | "guestIsIndividual" | "guestCompanyName" | "guestTaxpayerId" | "guestReceiverFirstName" | "guestReceiverLastName" | "guestReceiverPhoneNumber" | "price" | "currency" | "marketName" | "invoiceUrl" | "comment" | "isNew" | "additionalCharge" | "additionalChargeCurrency" | "driverId" | "tariffRateAtBooking" | "rate" | "estimatedPrice" | "estimatedById" | "estimatedAt" | "qrCode" | "trackingNumber" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    driver?: boolean | Order$driverArgs<ExtArgs>
     packages?: boolean | Order$packagesArgs<ExtArgs>
     products?: boolean | Order$productsArgs<ExtArgs>
     payments?: boolean | Order$paymentsArgs<ExtArgs>
@@ -12195,6 +12350,7 @@ export namespace Prisma {
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    driver?: boolean | Order$driverArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -12203,6 +12359,7 @@ export namespace Prisma {
   }
   export type OrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | Order$createdByArgs<ExtArgs>
+    driver?: boolean | Order$driverArgs<ExtArgs>
     estimatedBy?: boolean | Order$estimatedByArgs<ExtArgs>
     fromOffice?: boolean | OfficeDefaultArgs<ExtArgs>
     toOffice?: boolean | OfficeDefaultArgs<ExtArgs>
@@ -12214,6 +12371,7 @@ export namespace Prisma {
     name: "Order"
     objects: {
       createdBy: Prisma.$UserPayload<ExtArgs> | null
+      driver: Prisma.$DriverPayload<ExtArgs> | null
       packages: Prisma.$OrderPackagePayload<ExtArgs>[]
       products: Prisma.$OrderProductPayload<ExtArgs>[]
       payments: Prisma.$PaymentPayload<ExtArgs>[]
@@ -12250,6 +12408,9 @@ export namespace Prisma {
       invoiceUrl: string | null
       comment: string | null
       isNew: boolean
+      additionalCharge: Prisma.Decimal
+      additionalChargeCurrency: $Enums.PaymentCurrency | null
+      driverId: string | null
       tariffRateAtBooking: Prisma.Decimal | null
       rate: Prisma.Decimal | null
       estimatedPrice: Prisma.Decimal | null
@@ -12655,6 +12816,7 @@ export namespace Prisma {
   export interface Prisma__OrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     createdBy<T extends Order$createdByArgs<ExtArgs> = {}>(args?: Subset<T, Order$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    driver<T extends Order$driverArgs<ExtArgs> = {}>(args?: Subset<T, Order$driverArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     packages<T extends Order$packagesArgs<ExtArgs> = {}>(args?: Subset<T, Order$packagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     products<T extends Order$productsArgs<ExtArgs> = {}>(args?: Subset<T, Order$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payments<T extends Order$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12718,6 +12880,9 @@ export namespace Prisma {
     readonly invoiceUrl: FieldRef<"Order", 'String'>
     readonly comment: FieldRef<"Order", 'String'>
     readonly isNew: FieldRef<"Order", 'Boolean'>
+    readonly additionalCharge: FieldRef<"Order", 'Decimal'>
+    readonly additionalChargeCurrency: FieldRef<"Order", 'PaymentCurrency'>
+    readonly driverId: FieldRef<"Order", 'String'>
     readonly tariffRateAtBooking: FieldRef<"Order", 'Decimal'>
     readonly rate: FieldRef<"Order", 'Decimal'>
     readonly estimatedPrice: FieldRef<"Order", 'Decimal'>
@@ -13145,6 +13310,25 @@ export namespace Prisma {
      */
     include?: UserInclude<ExtArgs> | null
     where?: UserWhereInput
+  }
+
+  /**
+   * Order.driver
+   */
+  export type Order$driverArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    where?: DriverWhereInput
   }
 
   /**
@@ -16736,6 +16920,1094 @@ export namespace Prisma {
 
 
   /**
+   * Model Driver
+   */
+
+  export type AggregateDriver = {
+    _count: DriverCountAggregateOutputType | null
+    _min: DriverMinAggregateOutputType | null
+    _max: DriverMaxAggregateOutputType | null
+  }
+
+  export type DriverMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    surname: string | null
+    phone: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DriverMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    surname: string | null
+    phone: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DriverCountAggregateOutputType = {
+    id: number
+    name: number
+    surname: number
+    phone: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DriverMinAggregateInputType = {
+    id?: true
+    name?: true
+    surname?: true
+    phone?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DriverMaxAggregateInputType = {
+    id?: true
+    name?: true
+    surname?: true
+    phone?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DriverCountAggregateInputType = {
+    id?: true
+    name?: true
+    surname?: true
+    phone?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DriverAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Driver to aggregate.
+     */
+    where?: DriverWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Drivers to fetch.
+     */
+    orderBy?: DriverOrderByWithRelationInput | DriverOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DriverWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Drivers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Drivers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Drivers
+    **/
+    _count?: true | DriverCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DriverMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DriverMaxAggregateInputType
+  }
+
+  export type GetDriverAggregateType<T extends DriverAggregateArgs> = {
+        [P in keyof T & keyof AggregateDriver]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDriver[P]>
+      : GetScalarType<T[P], AggregateDriver[P]>
+  }
+
+
+
+
+  export type DriverGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DriverWhereInput
+    orderBy?: DriverOrderByWithAggregationInput | DriverOrderByWithAggregationInput[]
+    by: DriverScalarFieldEnum[] | DriverScalarFieldEnum
+    having?: DriverScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DriverCountAggregateInputType | true
+    _min?: DriverMinAggregateInputType
+    _max?: DriverMaxAggregateInputType
+  }
+
+  export type DriverGroupByOutputType = {
+    id: string
+    name: string
+    surname: string | null
+    phone: string
+    createdAt: Date
+    updatedAt: Date
+    _count: DriverCountAggregateOutputType | null
+    _min: DriverMinAggregateOutputType | null
+    _max: DriverMaxAggregateOutputType | null
+  }
+
+  type GetDriverGroupByPayload<T extends DriverGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DriverGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DriverGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DriverGroupByOutputType[P]>
+            : GetScalarType<T[P], DriverGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DriverSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    surname?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    orders?: boolean | Driver$ordersArgs<ExtArgs>
+    _count?: boolean | DriverCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["driver"]>
+
+  export type DriverSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    surname?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["driver"]>
+
+  export type DriverSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    surname?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["driver"]>
+
+  export type DriverSelectScalar = {
+    id?: boolean
+    name?: boolean
+    surname?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DriverOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "surname" | "phone" | "createdAt" | "updatedAt", ExtArgs["result"]["driver"]>
+  export type DriverInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | Driver$ordersArgs<ExtArgs>
+    _count?: boolean | DriverCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type DriverIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type DriverIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $DriverPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Driver"
+    objects: {
+      orders: Prisma.$OrderPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      surname: string | null
+      phone: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["driver"]>
+    composites: {}
+  }
+
+  type DriverGetPayload<S extends boolean | null | undefined | DriverDefaultArgs> = $Result.GetResult<Prisma.$DriverPayload, S>
+
+  type DriverCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DriverFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DriverCountAggregateInputType | true
+    }
+
+  export interface DriverDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Driver'], meta: { name: 'Driver' } }
+    /**
+     * Find zero or one Driver that matches the filter.
+     * @param {DriverFindUniqueArgs} args - Arguments to find a Driver
+     * @example
+     * // Get one Driver
+     * const driver = await prisma.driver.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DriverFindUniqueArgs>(args: SelectSubset<T, DriverFindUniqueArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Driver that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DriverFindUniqueOrThrowArgs} args - Arguments to find a Driver
+     * @example
+     * // Get one Driver
+     * const driver = await prisma.driver.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DriverFindUniqueOrThrowArgs>(args: SelectSubset<T, DriverFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Driver that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverFindFirstArgs} args - Arguments to find a Driver
+     * @example
+     * // Get one Driver
+     * const driver = await prisma.driver.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DriverFindFirstArgs>(args?: SelectSubset<T, DriverFindFirstArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Driver that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverFindFirstOrThrowArgs} args - Arguments to find a Driver
+     * @example
+     * // Get one Driver
+     * const driver = await prisma.driver.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DriverFindFirstOrThrowArgs>(args?: SelectSubset<T, DriverFindFirstOrThrowArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Drivers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Drivers
+     * const drivers = await prisma.driver.findMany()
+     * 
+     * // Get first 10 Drivers
+     * const drivers = await prisma.driver.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const driverWithIdOnly = await prisma.driver.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DriverFindManyArgs>(args?: SelectSubset<T, DriverFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Driver.
+     * @param {DriverCreateArgs} args - Arguments to create a Driver.
+     * @example
+     * // Create one Driver
+     * const Driver = await prisma.driver.create({
+     *   data: {
+     *     // ... data to create a Driver
+     *   }
+     * })
+     * 
+     */
+    create<T extends DriverCreateArgs>(args: SelectSubset<T, DriverCreateArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Drivers.
+     * @param {DriverCreateManyArgs} args - Arguments to create many Drivers.
+     * @example
+     * // Create many Drivers
+     * const driver = await prisma.driver.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DriverCreateManyArgs>(args?: SelectSubset<T, DriverCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Drivers and returns the data saved in the database.
+     * @param {DriverCreateManyAndReturnArgs} args - Arguments to create many Drivers.
+     * @example
+     * // Create many Drivers
+     * const driver = await prisma.driver.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Drivers and only return the `id`
+     * const driverWithIdOnly = await prisma.driver.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DriverCreateManyAndReturnArgs>(args?: SelectSubset<T, DriverCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Driver.
+     * @param {DriverDeleteArgs} args - Arguments to delete one Driver.
+     * @example
+     * // Delete one Driver
+     * const Driver = await prisma.driver.delete({
+     *   where: {
+     *     // ... filter to delete one Driver
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DriverDeleteArgs>(args: SelectSubset<T, DriverDeleteArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Driver.
+     * @param {DriverUpdateArgs} args - Arguments to update one Driver.
+     * @example
+     * // Update one Driver
+     * const driver = await prisma.driver.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DriverUpdateArgs>(args: SelectSubset<T, DriverUpdateArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Drivers.
+     * @param {DriverDeleteManyArgs} args - Arguments to filter Drivers to delete.
+     * @example
+     * // Delete a few Drivers
+     * const { count } = await prisma.driver.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DriverDeleteManyArgs>(args?: SelectSubset<T, DriverDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Drivers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Drivers
+     * const driver = await prisma.driver.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DriverUpdateManyArgs>(args: SelectSubset<T, DriverUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Drivers and returns the data updated in the database.
+     * @param {DriverUpdateManyAndReturnArgs} args - Arguments to update many Drivers.
+     * @example
+     * // Update many Drivers
+     * const driver = await prisma.driver.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Drivers and only return the `id`
+     * const driverWithIdOnly = await prisma.driver.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DriverUpdateManyAndReturnArgs>(args: SelectSubset<T, DriverUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Driver.
+     * @param {DriverUpsertArgs} args - Arguments to update or create a Driver.
+     * @example
+     * // Update or create a Driver
+     * const driver = await prisma.driver.upsert({
+     *   create: {
+     *     // ... data to create a Driver
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Driver we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DriverUpsertArgs>(args: SelectSubset<T, DriverUpsertArgs<ExtArgs>>): Prisma__DriverClient<$Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Drivers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverCountArgs} args - Arguments to filter Drivers to count.
+     * @example
+     * // Count the number of Drivers
+     * const count = await prisma.driver.count({
+     *   where: {
+     *     // ... the filter for the Drivers we want to count
+     *   }
+     * })
+    **/
+    count<T extends DriverCountArgs>(
+      args?: Subset<T, DriverCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DriverCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Driver.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DriverAggregateArgs>(args: Subset<T, DriverAggregateArgs>): Prisma.PrismaPromise<GetDriverAggregateType<T>>
+
+    /**
+     * Group by Driver.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DriverGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DriverGroupByArgs['orderBy'] }
+        : { orderBy?: DriverGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DriverGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDriverGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Driver model
+   */
+  readonly fields: DriverFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Driver.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DriverClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    orders<T extends Driver$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Driver$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Driver model
+   */
+  interface DriverFieldRefs {
+    readonly id: FieldRef<"Driver", 'String'>
+    readonly name: FieldRef<"Driver", 'String'>
+    readonly surname: FieldRef<"Driver", 'String'>
+    readonly phone: FieldRef<"Driver", 'String'>
+    readonly createdAt: FieldRef<"Driver", 'DateTime'>
+    readonly updatedAt: FieldRef<"Driver", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Driver findUnique
+   */
+  export type DriverFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * Filter, which Driver to fetch.
+     */
+    where: DriverWhereUniqueInput
+  }
+
+  /**
+   * Driver findUniqueOrThrow
+   */
+  export type DriverFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * Filter, which Driver to fetch.
+     */
+    where: DriverWhereUniqueInput
+  }
+
+  /**
+   * Driver findFirst
+   */
+  export type DriverFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * Filter, which Driver to fetch.
+     */
+    where?: DriverWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Drivers to fetch.
+     */
+    orderBy?: DriverOrderByWithRelationInput | DriverOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Drivers.
+     */
+    cursor?: DriverWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Drivers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Drivers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Drivers.
+     */
+    distinct?: DriverScalarFieldEnum | DriverScalarFieldEnum[]
+  }
+
+  /**
+   * Driver findFirstOrThrow
+   */
+  export type DriverFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * Filter, which Driver to fetch.
+     */
+    where?: DriverWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Drivers to fetch.
+     */
+    orderBy?: DriverOrderByWithRelationInput | DriverOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Drivers.
+     */
+    cursor?: DriverWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Drivers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Drivers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Drivers.
+     */
+    distinct?: DriverScalarFieldEnum | DriverScalarFieldEnum[]
+  }
+
+  /**
+   * Driver findMany
+   */
+  export type DriverFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * Filter, which Drivers to fetch.
+     */
+    where?: DriverWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Drivers to fetch.
+     */
+    orderBy?: DriverOrderByWithRelationInput | DriverOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Drivers.
+     */
+    cursor?: DriverWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Drivers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Drivers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Drivers.
+     */
+    distinct?: DriverScalarFieldEnum | DriverScalarFieldEnum[]
+  }
+
+  /**
+   * Driver create
+   */
+  export type DriverCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Driver.
+     */
+    data: XOR<DriverCreateInput, DriverUncheckedCreateInput>
+  }
+
+  /**
+   * Driver createMany
+   */
+  export type DriverCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Drivers.
+     */
+    data: DriverCreateManyInput | DriverCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Driver createManyAndReturn
+   */
+  export type DriverCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * The data used to create many Drivers.
+     */
+    data: DriverCreateManyInput | DriverCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Driver update
+   */
+  export type DriverUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Driver.
+     */
+    data: XOR<DriverUpdateInput, DriverUncheckedUpdateInput>
+    /**
+     * Choose, which Driver to update.
+     */
+    where: DriverWhereUniqueInput
+  }
+
+  /**
+   * Driver updateMany
+   */
+  export type DriverUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Drivers.
+     */
+    data: XOR<DriverUpdateManyMutationInput, DriverUncheckedUpdateManyInput>
+    /**
+     * Filter which Drivers to update
+     */
+    where?: DriverWhereInput
+    /**
+     * Limit how many Drivers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Driver updateManyAndReturn
+   */
+  export type DriverUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * The data used to update Drivers.
+     */
+    data: XOR<DriverUpdateManyMutationInput, DriverUncheckedUpdateManyInput>
+    /**
+     * Filter which Drivers to update
+     */
+    where?: DriverWhereInput
+    /**
+     * Limit how many Drivers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Driver upsert
+   */
+  export type DriverUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Driver to update in case it exists.
+     */
+    where: DriverWhereUniqueInput
+    /**
+     * In case the Driver found by the `where` argument doesn't exist, create a new Driver with this data.
+     */
+    create: XOR<DriverCreateInput, DriverUncheckedCreateInput>
+    /**
+     * In case the Driver was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DriverUpdateInput, DriverUncheckedUpdateInput>
+  }
+
+  /**
+   * Driver delete
+   */
+  export type DriverDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+    /**
+     * Filter which Driver to delete.
+     */
+    where: DriverWhereUniqueInput
+  }
+
+  /**
+   * Driver deleteMany
+   */
+  export type DriverDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Drivers to delete
+     */
+    where?: DriverWhereInput
+    /**
+     * Limit how many Drivers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Driver.orders
+   */
+  export type Driver$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Order
+     */
+    select?: OrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Order
+     */
+    omit?: OrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderInclude<ExtArgs> | null
+    where?: OrderWhereInput
+    orderBy?: OrderOrderByWithRelationInput | OrderOrderByWithRelationInput[]
+    cursor?: OrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * Driver without action
+   */
+  export type DriverDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Driver
+     */
+    select?: DriverSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Driver
+     */
+    omit?: DriverOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -16751,7 +18023,9 @@ export namespace Prisma {
 
   export const SystemSettingScalarFieldEnum: {
     id: 'id',
-    volumetricDivisor: 'volumetricDivisor'
+    key: 'key',
+    value: 'value',
+    updatedAt: 'updatedAt'
   };
 
   export type SystemSettingScalarFieldEnum = (typeof SystemSettingScalarFieldEnum)[keyof typeof SystemSettingScalarFieldEnum]
@@ -16894,6 +18168,9 @@ export namespace Prisma {
     invoiceUrl: 'invoiceUrl',
     comment: 'comment',
     isNew: 'isNew',
+    additionalCharge: 'additionalCharge',
+    additionalChargeCurrency: 'additionalChargeCurrency',
+    driverId: 'driverId',
     tariffRateAtBooking: 'tariffRateAtBooking',
     rate: 'rate',
     estimatedPrice: 'estimatedPrice',
@@ -16951,6 +18228,18 @@ export namespace Prisma {
   export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+  export const DriverScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    surname: 'surname',
+    phone: 'phone',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DriverScalarFieldEnum = (typeof DriverScalarFieldEnum)[keyof typeof DriverScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -16995,16 +18284,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
+   * Reference to a field of type 'DateTime'
    */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
   /**
-   * Reference to a field of type 'Int[]'
+   * Reference to a field of type 'DateTime[]'
    */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -17040,20 +18329,6 @@ export namespace Prisma {
    * Reference to a field of type 'UserStatus[]'
    */
   export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'DateTime'
-   */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-  /**
-   * Reference to a field of type 'DateTime[]'
-   */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -17114,6 +18389,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PaymentCurrency'
+   */
+  export type EnumPaymentCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentCurrency'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentCurrency[]'
+   */
+  export type ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentCurrency[]'>
+    
+
+
+  /**
    * Reference to a field of type 'OrderStatus'
    */
   export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -17128,16 +18417,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'PaymentCurrency'
+   * Reference to a field of type 'Int'
    */
-  export type EnumPaymentCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentCurrency'>
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
     
 
 
   /**
-   * Reference to a field of type 'PaymentCurrency[]'
+   * Reference to a field of type 'Int[]'
    */
-  export type ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentCurrency[]'>
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -17163,30 +18452,36 @@ export namespace Prisma {
     OR?: SystemSettingWhereInput[]
     NOT?: SystemSettingWhereInput | SystemSettingWhereInput[]
     id?: StringFilter<"SystemSetting"> | string
-    volumetricDivisor?: IntFilter<"SystemSetting"> | number
+    key?: StringFilter<"SystemSetting"> | string
+    value?: StringFilter<"SystemSetting"> | string
+    updatedAt?: DateTimeFilter<"SystemSetting"> | Date | string
   }
 
   export type SystemSettingOrderByWithRelationInput = {
     id?: SortOrder
-    volumetricDivisor?: SortOrder
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type SystemSettingWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    key?: string
     AND?: SystemSettingWhereInput | SystemSettingWhereInput[]
     OR?: SystemSettingWhereInput[]
     NOT?: SystemSettingWhereInput | SystemSettingWhereInput[]
-    volumetricDivisor?: IntFilter<"SystemSetting"> | number
-  }, "id">
+    value?: StringFilter<"SystemSetting"> | string
+    updatedAt?: DateTimeFilter<"SystemSetting"> | Date | string
+  }, "id" | "key">
 
   export type SystemSettingOrderByWithAggregationInput = {
     id?: SortOrder
-    volumetricDivisor?: SortOrder
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
     _count?: SystemSettingCountOrderByAggregateInput
-    _avg?: SystemSettingAvgOrderByAggregateInput
     _max?: SystemSettingMaxOrderByAggregateInput
     _min?: SystemSettingMinOrderByAggregateInput
-    _sum?: SystemSettingSumOrderByAggregateInput
   }
 
   export type SystemSettingScalarWhereWithAggregatesInput = {
@@ -17194,7 +18489,9 @@ export namespace Prisma {
     OR?: SystemSettingScalarWhereWithAggregatesInput[]
     NOT?: SystemSettingScalarWhereWithAggregatesInput | SystemSettingScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"SystemSetting"> | string
-    volumetricDivisor?: IntWithAggregatesFilter<"SystemSetting"> | number
+    key?: StringWithAggregatesFilter<"SystemSetting"> | string
+    value?: StringWithAggregatesFilter<"SystemSetting"> | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SystemSetting"> | Date | string
   }
 
   export type UserWhereInput = {
@@ -17821,6 +19118,9 @@ export namespace Prisma {
     invoiceUrl?: StringNullableFilter<"Order"> | string | null
     comment?: StringNullableFilter<"Order"> | string | null
     isNew?: BoolFilter<"Order"> | boolean
+    additionalCharge?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: EnumPaymentCurrencyNullableFilter<"Order"> | $Enums.PaymentCurrency | null
+    driverId?: StringNullableFilter<"Order"> | string | null
     tariffRateAtBooking?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     rate?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
@@ -17832,6 +19132,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    driver?: XOR<DriverNullableScalarRelationFilter, DriverWhereInput> | null
     packages?: OrderPackageListRelationFilter
     products?: OrderProductListRelationFilter
     payments?: PaymentListRelationFilter
@@ -17869,6 +19170,9 @@ export namespace Prisma {
     invoiceUrl?: SortOrderInput | SortOrder
     comment?: SortOrderInput | SortOrder
     isNew?: SortOrder
+    additionalCharge?: SortOrder
+    additionalChargeCurrency?: SortOrderInput | SortOrder
+    driverId?: SortOrderInput | SortOrder
     tariffRateAtBooking?: SortOrderInput | SortOrder
     rate?: SortOrderInput | SortOrder
     estimatedPrice?: SortOrderInput | SortOrder
@@ -17880,6 +19184,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdBy?: UserOrderByWithRelationInput
+    driver?: DriverOrderByWithRelationInput
     packages?: OrderPackageOrderByRelationAggregateInput
     products?: OrderProductOrderByRelationAggregateInput
     payments?: PaymentOrderByRelationAggregateInput
@@ -17921,6 +19226,9 @@ export namespace Prisma {
     invoiceUrl?: StringNullableFilter<"Order"> | string | null
     comment?: StringNullableFilter<"Order"> | string | null
     isNew?: BoolFilter<"Order"> | boolean
+    additionalCharge?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: EnumPaymentCurrencyNullableFilter<"Order"> | $Enums.PaymentCurrency | null
+    driverId?: StringNullableFilter<"Order"> | string | null
     tariffRateAtBooking?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     rate?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
@@ -17931,6 +19239,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    driver?: XOR<DriverNullableScalarRelationFilter, DriverWhereInput> | null
     packages?: OrderPackageListRelationFilter
     products?: OrderProductListRelationFilter
     payments?: PaymentListRelationFilter
@@ -17968,6 +19277,9 @@ export namespace Prisma {
     invoiceUrl?: SortOrderInput | SortOrder
     comment?: SortOrderInput | SortOrder
     isNew?: SortOrder
+    additionalCharge?: SortOrder
+    additionalChargeCurrency?: SortOrderInput | SortOrder
+    driverId?: SortOrderInput | SortOrder
     tariffRateAtBooking?: SortOrderInput | SortOrder
     rate?: SortOrderInput | SortOrder
     estimatedPrice?: SortOrderInput | SortOrder
@@ -18015,6 +19327,9 @@ export namespace Prisma {
     invoiceUrl?: StringNullableWithAggregatesFilter<"Order"> | string | null
     comment?: StringNullableWithAggregatesFilter<"Order"> | string | null
     isNew?: BoolWithAggregatesFilter<"Order"> | boolean
+    additionalCharge?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: EnumPaymentCurrencyNullableWithAggregatesFilter<"Order"> | $Enums.PaymentCurrency | null
+    driverId?: StringNullableWithAggregatesFilter<"Order"> | string | null
     tariffRateAtBooking?: DecimalNullableWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     rate?: DecimalNullableWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
@@ -18246,39 +19561,113 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
   }
 
+  export type DriverWhereInput = {
+    AND?: DriverWhereInput | DriverWhereInput[]
+    OR?: DriverWhereInput[]
+    NOT?: DriverWhereInput | DriverWhereInput[]
+    id?: StringFilter<"Driver"> | string
+    name?: StringFilter<"Driver"> | string
+    surname?: StringNullableFilter<"Driver"> | string | null
+    phone?: StringFilter<"Driver"> | string
+    createdAt?: DateTimeFilter<"Driver"> | Date | string
+    updatedAt?: DateTimeFilter<"Driver"> | Date | string
+    orders?: OrderListRelationFilter
+  }
+
+  export type DriverOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    surname?: SortOrderInput | SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    orders?: OrderOrderByRelationAggregateInput
+  }
+
+  export type DriverWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    phone?: string
+    AND?: DriverWhereInput | DriverWhereInput[]
+    OR?: DriverWhereInput[]
+    NOT?: DriverWhereInput | DriverWhereInput[]
+    name?: StringFilter<"Driver"> | string
+    surname?: StringNullableFilter<"Driver"> | string | null
+    createdAt?: DateTimeFilter<"Driver"> | Date | string
+    updatedAt?: DateTimeFilter<"Driver"> | Date | string
+    orders?: OrderListRelationFilter
+  }, "id" | "phone">
+
+  export type DriverOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    surname?: SortOrderInput | SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DriverCountOrderByAggregateInput
+    _max?: DriverMaxOrderByAggregateInput
+    _min?: DriverMinOrderByAggregateInput
+  }
+
+  export type DriverScalarWhereWithAggregatesInput = {
+    AND?: DriverScalarWhereWithAggregatesInput | DriverScalarWhereWithAggregatesInput[]
+    OR?: DriverScalarWhereWithAggregatesInput[]
+    NOT?: DriverScalarWhereWithAggregatesInput | DriverScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Driver"> | string
+    name?: StringWithAggregatesFilter<"Driver"> | string
+    surname?: StringNullableWithAggregatesFilter<"Driver"> | string | null
+    phone?: StringWithAggregatesFilter<"Driver"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Driver"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Driver"> | Date | string
+  }
+
   export type SystemSettingCreateInput = {
     id?: string
-    volumetricDivisor?: number
+    key: string
+    value: string
+    updatedAt?: Date | string
   }
 
   export type SystemSettingUncheckedCreateInput = {
     id?: string
-    volumetricDivisor?: number
+    key: string
+    value: string
+    updatedAt?: Date | string
   }
 
   export type SystemSettingUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    volumetricDivisor?: IntFieldUpdateOperationsInput | number
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SystemSettingUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    volumetricDivisor?: IntFieldUpdateOperationsInput | number
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SystemSettingCreateManyInput = {
     id?: string
-    volumetricDivisor?: number
+    key: string
+    value: string
+    updatedAt?: Date | string
   }
 
   export type SystemSettingUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    volumetricDivisor?: IntFieldUpdateOperationsInput | number
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SystemSettingUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    volumetricDivisor?: IntFieldUpdateOperationsInput | number
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserCreateInput = {
@@ -18975,6 +20364,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -18985,6 +20376,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -19022,6 +20414,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -19059,6 +20454,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19069,6 +20466,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -19106,6 +20504,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19148,6 +20549,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -19182,6 +20586,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19220,6 +20626,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19459,6 +20868,73 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DriverCreateInput = {
+    id?: string
+    name: string
+    surname?: string | null
+    phone: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderCreateNestedManyWithoutDriverInput
+  }
+
+  export type DriverUncheckedCreateInput = {
+    id?: string
+    name: string
+    surname?: string | null
+    phone: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutDriverInput
+  }
+
+  export type DriverUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    surname?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUpdateManyWithoutDriverNestedInput
+  }
+
+  export type DriverUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    surname?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutDriverNestedInput
+  }
+
+  export type DriverCreateManyInput = {
+    id?: string
+    name: string
+    surname?: string | null
+    phone: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    surname?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    surname?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19474,38 +20950,36 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type SystemSettingCountOrderByAggregateInput = {
     id?: SortOrder
-    volumetricDivisor?: SortOrder
-  }
-
-  export type SystemSettingAvgOrderByAggregateInput = {
-    volumetricDivisor?: SortOrder
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type SystemSettingMaxOrderByAggregateInput = {
     id?: SortOrder
-    volumetricDivisor?: SortOrder
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type SystemSettingMinOrderByAggregateInput = {
     id?: SortOrder
-    volumetricDivisor?: SortOrder
-  }
-
-  export type SystemSettingSumOrderByAggregateInput = {
-    volumetricDivisor?: SortOrder
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -19526,20 +21000,18 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
     _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -19585,17 +21057,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type DateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type ReceiverListRelationFilter = {
@@ -19788,20 +21249,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type EnumChatStatusFilter<$PrismaModel = never> = {
@@ -20120,6 +21567,13 @@ export namespace Prisma {
     not?: NestedEnumCurrencyNullableFilter<$PrismaModel> | $Enums.Currency | null
   }
 
+  export type EnumPaymentCurrencyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPaymentCurrencyNullableFilter<$PrismaModel> | $Enums.PaymentCurrency | null
+  }
+
   export type DecimalNullableFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
@@ -20141,6 +21595,11 @@ export namespace Prisma {
   export type UserNullableScalarRelationFilter = {
     is?: UserWhereInput | null
     isNot?: UserWhereInput | null
+  }
+
+  export type DriverNullableScalarRelationFilter = {
+    is?: DriverWhereInput | null
+    isNot?: DriverWhereInput | null
   }
 
   export type OrderPackageListRelationFilter = {
@@ -20195,6 +21654,9 @@ export namespace Prisma {
     invoiceUrl?: SortOrder
     comment?: SortOrder
     isNew?: SortOrder
+    additionalCharge?: SortOrder
+    additionalChargeCurrency?: SortOrder
+    driverId?: SortOrder
     tariffRateAtBooking?: SortOrder
     rate?: SortOrder
     estimatedPrice?: SortOrder
@@ -20209,6 +21671,7 @@ export namespace Prisma {
 
   export type OrderAvgOrderByAggregateInput = {
     price?: SortOrder
+    additionalCharge?: SortOrder
     tariffRateAtBooking?: SortOrder
     rate?: SortOrder
     estimatedPrice?: SortOrder
@@ -20241,6 +21704,9 @@ export namespace Prisma {
     invoiceUrl?: SortOrder
     comment?: SortOrder
     isNew?: SortOrder
+    additionalCharge?: SortOrder
+    additionalChargeCurrency?: SortOrder
+    driverId?: SortOrder
     tariffRateAtBooking?: SortOrder
     rate?: SortOrder
     estimatedPrice?: SortOrder
@@ -20280,6 +21746,9 @@ export namespace Prisma {
     invoiceUrl?: SortOrder
     comment?: SortOrder
     isNew?: SortOrder
+    additionalCharge?: SortOrder
+    additionalChargeCurrency?: SortOrder
+    driverId?: SortOrder
     tariffRateAtBooking?: SortOrder
     rate?: SortOrder
     estimatedPrice?: SortOrder
@@ -20294,6 +21763,7 @@ export namespace Prisma {
 
   export type OrderSumOrderByAggregateInput = {
     price?: SortOrder
+    additionalCharge?: SortOrder
     tariffRateAtBooking?: SortOrder
     rate?: SortOrder
     estimatedPrice?: SortOrder
@@ -20307,6 +21777,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumCurrencyNullableFilter<$PrismaModel>
     _max?: NestedEnumCurrencyNullableFilter<$PrismaModel>
+  }
+
+  export type EnumPaymentCurrencyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPaymentCurrencyNullableWithAggregatesFilter<$PrismaModel> | $Enums.PaymentCurrency | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumPaymentCurrencyNullableFilter<$PrismaModel>
+    _max?: NestedEnumPaymentCurrencyNullableFilter<$PrismaModel>
   }
 
   export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -20333,6 +21813,17 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type OrderScalarRelationFilter = {
@@ -20390,6 +21881,22 @@ export namespace Prisma {
     length?: SortOrder
     width?: SortOrder
     height?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type OrderProductCountOrderByAggregateInput = {
@@ -20492,16 +21999,39 @@ export namespace Prisma {
     _max?: NestedEnumPaymentCurrencyFilter<$PrismaModel>
   }
 
+  export type DriverCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    surname?: SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DriverMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    surname?: SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DriverMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    surname?: SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
   }
 
   export type ReceiverCreateNestedManyWithoutUserInput = {
@@ -20610,10 +22140,6 @@ export namespace Prisma {
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type ReceiverUpdateManyWithoutUserNestedInput = {
@@ -21228,6 +22754,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type DriverCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<DriverCreateWithoutOrdersInput, DriverUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: DriverCreateOrConnectWithoutOrdersInput
+    connect?: DriverWhereUniqueInput
+  }
+
   export type OrderPackageCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderPackageCreateWithoutOrderInput, OrderPackageUncheckedCreateWithoutOrderInput> | OrderPackageCreateWithoutOrderInput[] | OrderPackageUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderPackageCreateOrConnectWithoutOrderInput | OrderPackageCreateOrConnectWithoutOrderInput[]
@@ -21304,6 +22836,10 @@ export namespace Prisma {
     set?: $Enums.Currency | null
   }
 
+  export type NullableEnumPaymentCurrencyFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentCurrency | null
+  }
+
   export type NullableDecimalFieldUpdateOperationsInput = {
     set?: Decimal | DecimalJsLike | number | string | null
     increment?: Decimal | DecimalJsLike | number | string
@@ -21324,6 +22860,16 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreatedOrdersInput, UserUpdateWithoutCreatedOrdersInput>, UserUncheckedUpdateWithoutCreatedOrdersInput>
+  }
+
+  export type DriverUpdateOneWithoutOrdersNestedInput = {
+    create?: XOR<DriverCreateWithoutOrdersInput, DriverUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: DriverCreateOrConnectWithoutOrdersInput
+    upsert?: DriverUpsertWithoutOrdersInput
+    disconnect?: DriverWhereInput | boolean
+    delete?: DriverWhereInput | boolean
+    connect?: DriverWhereUniqueInput
+    update?: XOR<XOR<DriverUpdateToOneWithWhereWithoutOrdersInput, DriverUpdateWithoutOrdersInput>, DriverUncheckedUpdateWithoutOrdersInput>
   }
 
   export type OrderPackageUpdateManyWithoutOrderNestedInput = {
@@ -21462,6 +23008,14 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type OrderUpdateOneRequiredWithoutPackagesNestedInput = {
     create?: XOR<OrderCreateWithoutPackagesInput, OrderUncheckedCreateWithoutPackagesInput>
     connectOrCreate?: OrderCreateOrConnectWithoutPackagesInput
@@ -21516,6 +23070,48 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPaymentsCreatedInput, UserUpdateWithoutPaymentsCreatedInput>, UserUncheckedUpdateWithoutPaymentsCreatedInput>
   }
 
+  export type OrderCreateNestedManyWithoutDriverInput = {
+    create?: XOR<OrderCreateWithoutDriverInput, OrderUncheckedCreateWithoutDriverInput> | OrderCreateWithoutDriverInput[] | OrderUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutDriverInput | OrderCreateOrConnectWithoutDriverInput[]
+    createMany?: OrderCreateManyDriverInputEnvelope
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type OrderUncheckedCreateNestedManyWithoutDriverInput = {
+    create?: XOR<OrderCreateWithoutDriverInput, OrderUncheckedCreateWithoutDriverInput> | OrderCreateWithoutDriverInput[] | OrderUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutDriverInput | OrderCreateOrConnectWithoutDriverInput[]
+    createMany?: OrderCreateManyDriverInputEnvelope
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type OrderUpdateManyWithoutDriverNestedInput = {
+    create?: XOR<OrderCreateWithoutDriverInput, OrderUncheckedCreateWithoutDriverInput> | OrderCreateWithoutDriverInput[] | OrderUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutDriverInput | OrderCreateOrConnectWithoutDriverInput[]
+    upsert?: OrderUpsertWithWhereUniqueWithoutDriverInput | OrderUpsertWithWhereUniqueWithoutDriverInput[]
+    createMany?: OrderCreateManyDriverInputEnvelope
+    set?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    disconnect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    delete?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    update?: OrderUpdateWithWhereUniqueWithoutDriverInput | OrderUpdateWithWhereUniqueWithoutDriverInput[]
+    updateMany?: OrderUpdateManyWithWhereWithoutDriverInput | OrderUpdateManyWithWhereWithoutDriverInput[]
+    deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type OrderUncheckedUpdateManyWithoutDriverNestedInput = {
+    create?: XOR<OrderCreateWithoutDriverInput, OrderUncheckedCreateWithoutDriverInput> | OrderCreateWithoutDriverInput[] | OrderUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: OrderCreateOrConnectWithoutDriverInput | OrderCreateOrConnectWithoutDriverInput[]
+    upsert?: OrderUpsertWithWhereUniqueWithoutDriverInput | OrderUpsertWithWhereUniqueWithoutDriverInput[]
+    createMany?: OrderCreateManyDriverInputEnvelope
+    set?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    disconnect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    delete?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+    update?: OrderUpdateWithWhereUniqueWithoutDriverInput | OrderUpdateWithWhereUniqueWithoutDriverInput[]
+    updateMany?: OrderUpdateManyWithWhereWithoutDriverInput | OrderUpdateManyWithWhereWithoutDriverInput[]
+    deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -21530,15 +23126,15 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -21558,7 +23154,7 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+  export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
     notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -21566,23 +23162,21 @@ export namespace Prisma {
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -21627,17 +23221,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -21710,20 +23293,6 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type NestedEnumChatStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ChatStatus | EnumChatStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
@@ -21792,6 +23361,13 @@ export namespace Prisma {
     not?: NestedEnumCurrencyNullableFilter<$PrismaModel> | $Enums.Currency | null
   }
 
+  export type NestedEnumPaymentCurrencyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPaymentCurrencyNullableFilter<$PrismaModel> | $Enums.PaymentCurrency | null
+  }
+
   export type NestedDecimalNullableFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
@@ -21820,6 +23396,16 @@ export namespace Prisma {
     _max?: NestedEnumCurrencyNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumPaymentCurrencyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentCurrency | EnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PaymentCurrency[] | ListEnumPaymentCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPaymentCurrencyNullableWithAggregatesFilter<$PrismaModel> | $Enums.PaymentCurrency | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumPaymentCurrencyNullableFilter<$PrismaModel>
+    _max?: NestedEnumPaymentCurrencyNullableFilter<$PrismaModel>
+  }
+
   export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
@@ -21844,6 +23430,33 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumPaymentCurrencyFilter<$PrismaModel = never> = {
@@ -21917,6 +23530,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -21927,6 +23542,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -21962,6 +23578,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -22009,6 +23628,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -22018,6 +23639,7 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -22054,6 +23676,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -22101,6 +23726,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -22111,6 +23738,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -22147,6 +23775,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -22331,6 +23962,9 @@ export namespace Prisma {
     invoiceUrl?: StringNullableFilter<"Order"> | string | null
     comment?: StringNullableFilter<"Order"> | string | null
     isNew?: BoolFilter<"Order"> | boolean
+    additionalCharge?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: EnumPaymentCurrencyNullableFilter<"Order"> | $Enums.PaymentCurrency | null
+    driverId?: StringNullableFilter<"Order"> | string | null
     tariffRateAtBooking?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     rate?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: DecimalNullableFilter<"Order"> | Decimal | DecimalJsLike | number | string | null
@@ -22825,6 +24459,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -22835,6 +24471,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -22870,6 +24507,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -23188,6 +24828,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -23198,6 +24840,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -23233,6 +24876,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -23280,6 +24926,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -23290,6 +24938,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
@@ -23325,6 +24974,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -23790,6 +25442,29 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutCreatedOrdersInput, UserUncheckedCreateWithoutCreatedOrdersInput>
   }
 
+  export type DriverCreateWithoutOrdersInput = {
+    id?: string
+    name: string
+    surname?: string | null
+    phone: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    name: string
+    surname?: string | null
+    phone: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverCreateOrConnectWithoutOrdersInput = {
+    where: DriverWhereUniqueInput
+    create: XOR<DriverCreateWithoutOrdersInput, DriverUncheckedCreateWithoutOrdersInput>
+  }
+
   export type OrderPackageCreateWithoutOrderInput = {
     id?: string
     sortOrder?: number
@@ -24206,6 +25881,35 @@ export namespace Prisma {
     paymentsCreated?: PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
+  export type DriverUpsertWithoutOrdersInput = {
+    update: XOR<DriverUpdateWithoutOrdersInput, DriverUncheckedUpdateWithoutOrdersInput>
+    create: XOR<DriverCreateWithoutOrdersInput, DriverUncheckedCreateWithoutOrdersInput>
+    where?: DriverWhereInput
+  }
+
+  export type DriverUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: DriverWhereInput
+    data: XOR<DriverUpdateWithoutOrdersInput, DriverUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type DriverUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    surname?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    surname?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderPackageUpsertWithWhereUniqueWithoutOrderInput = {
     where: OrderPackageWhereUniqueInput
     update: XOR<OrderPackageUpdateWithoutOrderInput, OrderPackageUncheckedUpdateWithoutOrderInput>
@@ -24583,6 +26287,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -24593,6 +26299,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
@@ -24629,6 +26336,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -24681,6 +26391,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -24691,6 +26403,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
@@ -24727,6 +26440,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -24763,6 +26479,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -24773,6 +26491,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     payments?: PaymentCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
@@ -24809,6 +26528,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -24861,6 +26583,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -24871,6 +26595,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
@@ -24907,6 +26632,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -24943,6 +26671,8 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -24953,6 +26683,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    driver?: DriverCreateNestedOneWithoutOrdersInput
     packages?: OrderPackageCreateNestedManyWithoutOrderInput
     products?: OrderProductCreateNestedManyWithoutOrderInput
     estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
@@ -24989,6 +26720,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -25114,6 +26848,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25124,6 +26860,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
@@ -25160,6 +26897,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25253,6 +26993,120 @@ export namespace Prisma {
     supportChat?: SupportChatUncheckedUpdateOneWithoutUserNestedInput
   }
 
+  export type OrderCreateWithoutDriverInput = {
+    id?: string
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutCreatedOrdersInput
+    packages?: OrderPackageCreateNestedManyWithoutOrderInput
+    products?: OrderProductCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    estimatedBy?: UserCreateNestedOneWithoutEstimatedOrdersInput
+    fromOffice: OfficeCreateNestedOneWithoutOrdersFromInput
+    toOffice: OfficeCreateNestedOneWithoutOrdersToInput
+    user?: UserCreateNestedOneWithoutOrdersInput
+    receiver?: ReceiverCreateNestedOneWithoutOrdersInput
+  }
+
+  export type OrderUncheckedCreateWithoutDriverInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    packages?: OrderPackageUncheckedCreateNestedManyWithoutOrderInput
+    products?: OrderProductUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutDriverInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutDriverInput, OrderUncheckedCreateWithoutDriverInput>
+  }
+
+  export type OrderCreateManyDriverInputEnvelope = {
+    data: OrderCreateManyDriverInput | OrderCreateManyDriverInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrderUpsertWithWhereUniqueWithoutDriverInput = {
+    where: OrderWhereUniqueInput
+    update: XOR<OrderUpdateWithoutDriverInput, OrderUncheckedUpdateWithoutDriverInput>
+    create: XOR<OrderCreateWithoutDriverInput, OrderUncheckedCreateWithoutDriverInput>
+  }
+
+  export type OrderUpdateWithWhereUniqueWithoutDriverInput = {
+    where: OrderWhereUniqueInput
+    data: XOR<OrderUpdateWithoutDriverInput, OrderUncheckedUpdateWithoutDriverInput>
+  }
+
+  export type OrderUpdateManyWithWhereWithoutDriverInput = {
+    where: OrderScalarWhereInput
+    data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutDriverInput>
+  }
+
   export type ReceiverCreateManyUserInput = {
     id?: string
     code?: string | null
@@ -25289,6 +27143,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -25327,6 +27184,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -25366,6 +27226,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -25439,6 +27302,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25449,6 +27314,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -25484,6 +27350,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25525,6 +27394,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25559,6 +27431,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25568,6 +27442,7 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -25604,6 +27479,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25645,6 +27523,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25679,6 +27560,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25689,6 +27572,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -25725,6 +27609,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25766,6 +27653,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25863,6 +27753,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -25897,6 +27790,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25907,6 +27802,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -25942,6 +27838,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -25983,6 +27882,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26103,6 +28005,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -26141,6 +28046,9 @@ export namespace Prisma {
     invoiceUrl?: string | null
     comment?: string | null
     isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    driverId?: string | null
     tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: Decimal | DecimalJsLike | number | string | null
@@ -26287,6 +28195,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26297,6 +28207,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -26332,6 +28243,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26373,6 +28287,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26407,6 +28324,8 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26417,6 +28336,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    driver?: DriverUpdateOneWithoutOrdersNestedInput
     packages?: OrderPackageUpdateManyWithoutOrderNestedInput
     products?: OrderProductUpdateManyWithoutOrderNestedInput
     payments?: PaymentUpdateManyWithoutOrderNestedInput
@@ -26452,6 +28372,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26493,6 +28416,9 @@ export namespace Prisma {
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
     comment?: NullableStringFieldUpdateOperationsInput | string | null
     isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    driverId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -26671,6 +28597,176 @@ export namespace Prisma {
     currency?: EnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency
     createdById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderCreateManyDriverInput = {
+    id?: string
+    fromOfficeId: string
+    toOfficeId: string
+    userId?: string | null
+    receiverId?: string | null
+    createdById?: string | null
+    guestFirstName?: string | null
+    guestLastName?: string | null
+    guestPhoneNumber?: string | null
+    guestEmail?: string | null
+    guestHyDocumentType?: string | null
+    guestEnDocumentType?: string | null
+    guestRuDocumentType?: string | null
+    guestDocumentNumber?: string | null
+    guestIsIndividual?: boolean
+    guestCompanyName?: string | null
+    guestTaxpayerId?: string | null
+    guestReceiverFirstName?: string | null
+    guestReceiverLastName?: string | null
+    guestReceiverPhoneNumber?: string | null
+    price?: Decimal | DecimalJsLike | number | string
+    currency?: $Enums.Currency | null
+    marketName?: string | null
+    invoiceUrl?: string | null
+    comment?: string | null
+    isNew?: boolean
+    additionalCharge?: Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: $Enums.PaymentCurrency | null
+    tariffRateAtBooking?: Decimal | DecimalJsLike | number | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: Decimal | DecimalJsLike | number | string | null
+    estimatedById?: string | null
+    estimatedAt?: Date | string | null
+    qrCode?: string | null
+    trackingNumber: string
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderUpdateWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutCreatedOrdersNestedInput
+    packages?: OrderPackageUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    estimatedBy?: UserUpdateOneWithoutEstimatedOrdersNestedInput
+    fromOffice?: OfficeUpdateOneRequiredWithoutOrdersFromNestedInput
+    toOffice?: OfficeUpdateOneRequiredWithoutOrdersToNestedInput
+    user?: UserUpdateOneWithoutOrdersNestedInput
+    receiver?: ReceiverUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: OrderPackageUncheckedUpdateManyWithoutOrderNestedInput
+    products?: OrderProductUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateManyWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromOfficeId?: StringFieldUpdateOperationsInput | string
+    toOfficeId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    receiverId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    guestFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    guestHyDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestEnDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestRuDocumentType?: NullableStringFieldUpdateOperationsInput | string | null
+    guestDocumentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    guestIsIndividual?: BoolFieldUpdateOperationsInput | boolean
+    guestCompanyName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestTaxpayerId?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    guestReceiverPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    marketName?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    isNew?: BoolFieldUpdateOperationsInput | boolean
+    additionalCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additionalChargeCurrency?: NullableEnumPaymentCurrencyFieldUpdateOperationsInput | $Enums.PaymentCurrency | null
+    tariffRateAtBooking?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    estimatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qrCode?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

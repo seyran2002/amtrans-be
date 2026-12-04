@@ -3,6 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { OrderStatus } from '../../generated/prisma';
 import { GetManifestDto } from './dto/get-manifest.dto';
 import {
+  ManifestCountryInfo,
   ManifestItem,
   ManifestOfficeInfo,
   ManifestRecipient,
@@ -16,54 +17,61 @@ export class ManifestService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Fetches cargo manifest for a specific route (fromOfficeId -> toOfficeId).
-   * Strictly enforces that only orders in "AIRPORT" status are included.
+   * Fetches cargo manifest for a specific route (fromCountryId -> toCountryId).
+   * Collects all offices in origin & destination countries and strictly enforces
+   * that only orders in "AIRPORT" status are included.
    */
   async getManifest(dto: GetManifestDto): Promise<ManifestResponse> {
-    const { fromOfficeId, toOfficeId } = dto;
+    const { fromCountryId, toCountryId } = dto;
 
-    // 1. Verify existence of both origin and destination offices
-    const [fromOffice, toOffice] = await Promise.all([
-      this.prisma.office.findUnique({
-        where: { id: fromOfficeId },
-        include: { country: true },
+    // 1. Verify existence of both origin and destination countries and load their offices
+    const [fromCountry, toCountry] = await Promise.all([
+      this.prisma.country.findUnique({
+        where: { id: fromCountryId },
+        include: { offices: { select: { id: true } } },
       }),
-      this.prisma.office.findUnique({
-        where: { id: toOfficeId },
-        include: { country: true },
+      this.prisma.country.findUnique({
+        where: { id: toCountryId },
+        include: { offices: { select: { id: true } } },
       }),
     ]);
 
-    if (!fromOffice) {
-      throw new NotFoundException(`Origin office with id "${fromOfficeId}" not found`);
+    if (!fromCountry) {
+      throw new NotFoundException(`Origin country with id "${fromCountryId}" not found`);
     }
 
-    if (!toOffice) {
-      throw new NotFoundException(`Destination office with id "${toOfficeId}" not found`);
+    if (!toCountry) {
+      throw new NotFoundException(`Destination country with id "${toCountryId}" not found`);
     }
 
-    // 2. Fetch orders strictly with status "AIRPORT" for the specified route
-    const orders = await this.prisma.order.findMany({
-      where: {
-        fromOfficeId,
-        toOfficeId,
-        status: OrderStatus.AIRPORT,
-      },
-      include: {
-        user: true,
-        receiver: true,
-        products: {
-          orderBy: { sortOrder: 'asc' },
-        },
-        packages: {
-          orderBy: { sortOrder: 'asc' },
-        },
-      },
-      orderBy: [
-        { createdAt: 'asc' },
-        { trackingNumber: 'asc' },
-      ],
-    });
+    const originOfficeIds = fromCountry.offices.map((office) => office.id);
+    const destinationOfficeIds = toCountry.offices.map((office) => office.id);
+
+    // 2. Fetch orders strictly with status "AIRPORT" across all matching origin -> destination offices
+    const orders =
+      originOfficeIds.length > 0 && destinationOfficeIds.length > 0
+        ? await this.prisma.order.findMany({
+            where: {
+              fromOfficeId: { in: originOfficeIds },
+              toOfficeId: { in: destinationOfficeIds },
+              status: OrderStatus.AIRPORT,
+            },
+            include: {
+              user: true,
+              receiver: true,
+              products: {
+                orderBy: { sortOrder: 'asc' },
+              },
+              packages: {
+                orderBy: { sortOrder: 'asc' },
+              },
+            },
+            orderBy: [
+              { createdAt: 'asc' },
+              { trackingNumber: 'asc' },
+            ],
+          })
+        : [];
 
     // 3. Map orders to manifest waybill entries
     let totalQuantity = 0;
@@ -125,10 +133,10 @@ export class ManifestService {
       };
     });
 
-    // 4. Return complete manifest response with offices, summary, and waybills
+    // 4. Return complete manifest response with countries, summary, and waybills
     return {
-      fromOffice: this.formatOffice(fromOffice),
-      toOffice: this.formatOffice(toOffice),
+      fromCountry: this.formatCountry(fromCountry),
+      toCountry: this.formatCountry(toCountry),
       status: 'AIRPORT',
       generatedAt: new Date().toISOString(),
       summary: {
@@ -138,6 +146,17 @@ export class ManifestService {
       },
       waybills,
     };
+  }
+
+  /**
+   * Fetches all available countries for route selection.
+   */
+  async getCountries(): Promise<ManifestCountryInfo[]> {
+    const countries = await this.prisma.country.findMany({
+      orderBy: { enName: 'asc' },
+    });
+
+    return countries.map((country) => this.formatCountry(country));
   }
 
   /**
@@ -247,6 +266,19 @@ export class ManifestService {
   }
 
   /**
+   * Formats country into clean DTO.
+   */
+  private formatCountry(country: any): ManifestCountryInfo {
+    return {
+      id: country.id,
+      enName: country.enName?.trim() || null,
+      hyName: country.hyName?.trim() || null,
+      ruName: country.ruName?.trim() || null,
+      icon: country.icon || null,
+    };
+  }
+
+  /**
    * Formats office and country into clean DTO.
    */
   private formatOffice(office: any): ManifestOfficeInfo {
@@ -257,15 +289,7 @@ export class ManifestService {
       postalCode: office.postalCode?.trim() || null,
       fullAddress: office.fullAddress,
       phone: office.phone,
-      country: office.country
-        ? {
-            id: office.country.id,
-            enName: office.country.enName?.trim() || null,
-            hyName: office.country.hyName?.trim() || null,
-            ruName: office.country.ruName?.trim() || null,
-            icon: office.country.icon || null,
-          }
-        : null,
+      country: office.country ? this.formatCountry(office.country) : null,
     };
   }
 
